@@ -65,10 +65,10 @@ export const allProducts = [...enrichedProducts, ...additionalProducts].filter((
 export const families = ['All', 'Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders'];
  
 const categoryImages = {
-  Pumps: '/assets/images/category-pump-representative.png',
-  Valves: '/assets/images/category-hydraulic-valve-representative.png',
-  'Pneumatic Valves': '/assets/images/category-pneumatic-valve-representative.png',
-  Cylinders: '/assets/images/category-cylinder-representative.png'
+  Pumps: '/assets/images/category-pump-representative.webp',
+  Valves: '/assets/images/category-hydraulic-valve-representative.webp',
+  'Pneumatic Valves': '/assets/images/category-pneumatic-valve-representative.webp',
+  Cylinders: '/assets/images/category-cylinder-representative.webp'
 };
 
 const verifiedImagesByFamily = new Map();
