@@ -162,6 +162,12 @@ function replaceTag(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html.replace('</head>', `${replacement}\n  </head>`);
 }
 
+// The imported catalog is its own chunk; catalogue pages hint it so it downloads in parallel.
+const catalogChunk = fs.existsSync(path.join(distDir, 'assets'))
+  ? fs.readdirSync(path.join(distDir, 'assets')).find((file) => /^catalog-data-.*\.js$/.test(file))
+  : undefined;
+const catalogPreload = catalogChunk ? `    <link rel="modulepreload" crossorigin href="/assets/${catalogChunk}" />` : '';
+
 // Mirror of the browser helper: the search snippet for a translated page is its own opening
 // paragraph, which by this point already carries the target language.
 function bodyOpener(bodyHtml, lang) {
@@ -205,6 +211,11 @@ function buildPage(urlPath, lang, bodyHtml) {
   html = replaceTag(html, /<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${escapeHtml(localDescription)}" />`);
   html = replaceTag(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${escapeHtml(image)}" />`);
   if (alternates) html = html.replace('</head>', `${alternates}\n  </head>`);
+  // Catalogue pages need the model data before they hydrate, so let the browser fetch that chunk
+  // alongside the main bundle instead of waiting to discover the dynamic import.
+  if (catalogPreload && (meta.path === '/' || meta.path === '' || meta.path.startsWith('/products'))) {
+    html = html.replace('</head>', `${catalogPreload}\n  </head>`);
+  }
   html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
   return html;
 }
