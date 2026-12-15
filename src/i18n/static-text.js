@@ -99,9 +99,16 @@ export const translateStaticText = (language, value) => {
   // mixed-language noise, so anything longer stays in English until a real phrase entry is added.
   const words = trimmed.split(/\s+/).filter(Boolean);
   if (words.length > 3 || trimmed.length > 32) return value;
+  // Every word has to be known: translating only some of them leaves a half-English label such as
+  // "How nosotros handle" or "المزيد useful context.", which reads worse than a clean English label.
+  const alphabetic = (trimmed.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;
+  let hits = 0;
   const replaced = trimmed.replace(matcher.pattern, (match) => {
     const hit = matcher.tokens[match.toLowerCase()];
-    return hit === undefined ? match : hit;
+    if (hit === undefined) return match;
+    hits += 1;
+    return hit;
   });
+  if (hits === 0 || hits < alphabetic) return value;
   return replaced.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.;:!?、。])/g, '$1').trim();
 };
