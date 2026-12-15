@@ -20,6 +20,55 @@ const { productSlugOf, withLang, LANGUAGE_CODES, DEFAULT_LANGUAGE } = await impo
 const { resolveMeta, canonicalFor, alternatesFor, SITE_URL } = await import(asUrl('src/seo.js'));
 const { render } = await import(pathToFileURL(ssrEntry).href);
 
+// The page components render their own English copy, so translation for the emitted HTML happens here:
+// every text node of the rendered body goes through the same dictionary the browser uses.
+const { registerDictionary, translateStaticText, STATIC_TEXT } = await import(asUrl('src/i18n/static-text.js'));
+const { dictionaryFor } = await import(asUrl('src/i18n/translations/registry.js'));
+
+const escapeText = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const unescapeText = (value) =>
+  String(value)
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+
+// Translates the visible text of already rendered markup. Script and style bodies are parked in
+// placeholders first so code is never rewritten, and each text run keeps its surrounding whitespace.
+const translateMarkup = (markup, language) => {
+  if (language === DEFAULT_LANGUAGE) return markup;
+  const parked = [];
+  const protectedMarkup = markup.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, (block) => {
+    parked.push(block);
+    return `\u0000${parked.length - 1}\u0000`;
+  });
+  const translated = protectedMarkup
+    .split(/(<[^>]+>)/)
+    .map((part) => {
+      if (!part || part.startsWith('<')) return part;
+      const match = part.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      const core = unescapeText(match[2]);
+      if (!core.trim()) return part;
+      const result = translateStaticText(language, core.trim());
+      if (result === core.trim()) return part;
+      return `${match[1]}${escapeText(result)}${match[3]}`;
+    })
+    .join('');
+  return translated.replace(/\u0000(\d+)\u0000/g, (_, index) => parked[Number(index)]);
+};
+
+const loadLanguage = async (language) => {
+  if (language === DEFAULT_LANGUAGE) return;
+  const { default: table } = await import(asUrl(`src/i18n/translations/${language}.js`));
+  registerDictionary(language, {
+    ...STATIC_TEXT[language],
+    ...dictionaryFor(language),
+    ...(table || {})
+  });
+};
+
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
 const STATIC_PATHS = [
@@ -98,12 +147,13 @@ function writePage(urlPath, lang, bodyHtml) {
 
 const written = [];
 for (const lang of LANGUAGE_CODES) {
+  await loadLanguage(lang);
   const paths = lang === DEFAULT_LANGUAGE ? [...STATIC_PATHS, ...productPaths] : STATIC_PATHS;
   for (const urlPath of paths) {
     const full = withLang(lang, urlPath);
     let body = '';
     try {
-      body = render(full);
+      body = translateMarkup(render(full), lang);
     } catch (error) {
       console.warn(`render failed for ${full}: ${error.message}`);
     }

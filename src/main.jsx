@@ -7,6 +7,8 @@ import { applyRouteMeta, isKnownRoute } from './seo.js';
 import { specsForModel } from './product-specs.js';
 import { initAnalytics, trackPageView, trackEvent } from './analytics.js';
 import { DEFAULT_LANGUAGE, productPath, productSlugOf, slugifyModel, splitLang, withLang } from './routing.js';
+import { translateStaticText } from './i18n/static-text.js';
+import { ensureDictionary } from './i18n/dictionary.js';
 import './styles.css';
 
 const LangContext = createContext(DEFAULT_LANGUAGE);
@@ -99,32 +101,6 @@ const PRODUCT_UI = {
 const productUi = (language) => PRODUCT_UI[language] || PRODUCT_UI.en;
 const localizedFamilyLabel = (family, language) => { const ui = productUi(language); return ({ All:ui.all, Pumps:ui.pumps, Valves:ui.valves, 'Solenoid Valves':ui.solenoid, 'Pneumatic Valves':ui.pneumatic, Cylinders:ui.cylinders }[family] || familyLabel(family)); };
 const localizeProduct = (item, language) => { const ui = productUi(language); if (language === 'en') return item; return { ...item, name: `${localizedFamilyLabel(item.family, language)} · ${item.model} ${ui.component}`, fit: ui.application }; };
-const STATIC_TEXT = {
-  es: { 'B2B PRODUCT SOLUTIONS':'SOLUCIONES DE PRODUCTOS B2B','PRODUCT FAMILY':'FAMILIA DE PRODUCTOS','Open category':'Abrir categoría','View More':'Ver más','Show less':'Mostrar menos','Open detail':'Abrir detalle','Products':'Productos','Product detail':'Detalle del producto','About Us':'Sobre nosotros','Solutions':'Soluciones','Discover':'Descubrir','Contact Us':'Contacto','Request a quote':'Solicitar cotización','Explore products':'Explorar productos','Open inquiry':'Abrir consulta','Start an inquiry':'Iniciar consulta','Browse the catalog':'Ver catálogo','A practical source for':'Una fuente práctica para','global machinery buyers.':'compradores de maquinaria global.','Clear information.':'Información clara.','Better sourcing.':'Mejor abastecimiento.','From catalog':'Del catálogo','to conversation.':'a la conversación.','PRODUCT SYSTEMS':'SISTEMAS DE PRODUCTOS','GLOBAL INQUIRIES':'CONSULTAS GLOBALES','DIRECT INQUIRY':'CONSULTA DIRECTA','What should you include?':'¿Qué debe incluir?','Send inquiry':'Enviar consulta','Close':'Cerrar' },
-  pt: { 'B2B PRODUCT SOLUTIONS':'SOLUÇÕES DE PRODUTOS B2B','PRODUCT FAMILY':'FAMÍLIA DE PRODUTOS','Open category':'Abrir categoria','View More':'Ver mais','Show less':'Mostrar menos','Open detail':'Abrir detalhes','Products':'Produtos','Product detail':'Detalhes do produto','About Us':'Sobre nós','Solutions':'Soluções','Discover':'Descobrir','Contact Us':'Contato','Request a quote':'Solicitar cotação','Explore products':'Explorar produtos','Open inquiry':'Abrir consulta','Start an inquiry':'Iniciar consulta','Browse the catalog':'Ver catálogo','A practical source for':'Uma fonte prática para','global machinery buyers.':'compradores globais de máquinas.','Clear information.':'Informação clara.','Better sourcing.':'Melhor fornecimento.','From catalog':'Do catálogo','to conversation.':'à conversa.','PRODUCT SYSTEMS':'SISTEMAS DE PRODUTOS','GLOBAL INQUIRIES':'CONSULTAS GLOBAIS','DIRECT INQUIRY':'CONSULTA DIRETA','What should you include?':'O que deve incluir?','Send inquiry':'Enviar consulta','Close':'Fechar' },
-  fr: { 'B2B PRODUCT SOLUTIONS':'SOLUTIONS PRODUITS B2B','PRODUCT FAMILY':'FAMILLE DE PRODUITS','Open category':'Ouvrir la catégorie','View More':'Voir plus','Show less':'Voir moins','Open detail':'Ouvrir le détail','Products':'Produits','Product detail':'Détail du produit','About Us':'À propos','Solutions':'Solutions','Discover':'Découvrir','Contact Us':'Contact','Request a quote':'Demander un devis','Explore products':'Voir les produits','Open inquiry':'Ouvrir une demande','Start an inquiry':'Démarrer une demande','Browse the catalog':'Voir le catalogue','A practical source for':'Une source pratique pour','global machinery buyers.':'les acheteurs de machines du monde entier.','Clear information.':'Des informations claires.','Better sourcing.':'Un meilleur approvisionnement.','From catalog':'Du catalogue','to conversation.':'à la conversation.','PRODUCT SYSTEMS':'SYSTÈMES PRODUITS','GLOBAL INQUIRIES':'DEMANDES INTERNATIONALES','DIRECT INQUIRY':'DEMANDE DIRECTE','What should you include?':'Que faut-il inclure ?','Send inquiry':'Envoyer la demande','Close':'Fermer' },
-  de: { 'B2B PRODUCT SOLUTIONS':'B2B-PRODUKTLÖSUNGEN','PRODUCT FAMILY':'PRODUKTFAMILIE','Open category':'Kategorie öffnen','View More':'Mehr anzeigen','Show less':'Weniger anzeigen','Open detail':'Details öffnen','Products':'Produkte','Product detail':'Produktdetails','About Us':'Über uns','Solutions':'Lösungen','Discover':'Entdecken','Contact Us':'Kontakt','Request a quote':'Angebot anfordern','Explore products':'Produkte ansehen','Open inquiry':'Anfrage öffnen','Start an inquiry':'Anfrage starten','Browse the catalog':'Katalog ansehen','A practical source for':'Eine praktische Quelle für','global machinery buyers.':'globale Maschinenkäufer.','Clear information.':'Klare Informationen.','Better sourcing.':'Bessere Beschaffung.','From catalog':'Vom Katalog','to conversation.':'zum Gespräch.','PRODUCT SYSTEMS':'PRODUKTSYSTEME','GLOBAL INQUIRIES':'GLOBALE ANFRAGEN','DIRECT INQUIRY':'DIREKTE ANFRAGE','What should you include?':'Was sollte enthalten sein?','Send inquiry':'Anfrage senden','Close':'Schließen' },
-  ja: { 'B2B PRODUCT SOLUTIONS':'B2B製品ソリューション','PRODUCT FAMILY':'製品ファミリー','Open category':'カテゴリーを開く','View More':'もっと見る','Show less':'閉じる','Open detail':'詳細を開く','Products':'製品','Product detail':'製品詳細','About Us':'会社概要','Solutions':'ソリューション','Discover':'詳しく見る','Contact Us':'お問い合わせ','Request a quote':'見積もりを依頼','Explore products':'製品を見る','Open inquiry':'問い合わせを開く','Start an inquiry':'問い合わせを開始','Browse the catalog':'カタログを見る','A practical source for':'世界の機械バイヤー向け','global machinery buyers.':'実用的な調達ソース。','Clear information.':'明確な情報。','Better sourcing.':'より良い調達。','From catalog':'カタログから','to conversation.':'相談へ。','PRODUCT SYSTEMS':'製品システム','GLOBAL INQUIRIES':'グローバル問い合わせ','DIRECT INQUIRY':'直接問い合わせ','What should you include?':'何を含めますか？','Send inquiry':'問い合わせを送信','Close':'閉じる' },
-  ko: { 'B2B PRODUCT SOLUTIONS':'B2B 제품 솔루션','PRODUCT FAMILY':'제품군','Open category':'카테고리 열기','View More':'더 보기','Show less':'접기','Open detail':'상세 보기','Products':'제품','Product detail':'제품 상세','About Us':'회사 소개','Solutions':'솔루션','Discover':'둘러보기','Contact Us':'문의하기','Request a quote':'견적 요청','Explore products':'제품 보기','Open inquiry':'문의 열기','Start an inquiry':'문의 시작','Browse the catalog':'카탈로그 보기','A practical source for':'글로벌 기계 구매자를 위한','global machinery buyers.':'실용적인 공급처입니다.','Clear information.':'명확한 정보.','Better sourcing.':'더 나은 조달.','From catalog':'카탈로그에서','to conversation.':'상담으로.','PRODUCT SYSTEMS':'제품 시스템','GLOBAL INQUIRIES':'글로벌 문의','DIRECT INQUIRY':'직접 문의','What should you include?':'무엇을 포함해야 하나요?','Send inquiry':'문의 보내기','Close':'닫기' },
-  ru: { 'B2B PRODUCT SOLUTIONS':'B2B-РЕШЕНИЯ ДЛЯ ПРОДУКТОВ','PRODUCT FAMILY':'КАТЕГОРИЯ ПРОДУКТА','Open category':'Открыть категорию','View More':'Показать ещё','Show less':'Свернуть','Open detail':'Открыть детали','Products':'Продукты','Product detail':'Детали продукта','About Us':'О компании','Solutions':'Решения','Discover':'Обзор','Contact Us':'Контакты','Request a quote':'Запросить цену','Explore products':'Смотреть продукты','Open inquiry':'Открыть запрос','Start an inquiry':'Начать запрос','Browse the catalog':'Открыть каталог','A practical source for':'Практичный источник для','global machinery buyers.':'глобальных покупателей техники.','Clear information.':'Понятная информация.','Better sourcing.':'Лучший подбор.','From catalog':'От каталога','to conversation.':'к диалогу.','PRODUCT SYSTEMS':'СИСТЕМЫ ПРОДУКТОВ','GLOBAL INQUIRIES':'ГЛОБАЛЬНЫЕ ЗАПРОСЫ','DIRECT INQUIRY':'ПРЯМОЙ ЗАПРОС','What should you include?':'Что нужно указать?','Send inquiry':'Отправить запрос','Close':'Закрыть' },
-  it: { 'B2B PRODUCT SOLUTIONS':'SOLUZIONI PRODOTTI B2B','PRODUCT FAMILY':'FAMIGLIA PRODOTTO','Open category':'Apri categoria','View More':'Vedi altro','Show less':'Mostra meno','Open detail':'Apri dettagli','Products':'Prodotti','Product detail':'Dettaglio prodotto','About Us':'Chi siamo','Solutions':'Soluzioni','Discover':'Scopri','Contact Us':'Contatti','Request a quote':'Richiedi un preventivo','Explore products':'Esplora prodotti','Open inquiry':'Apri richiesta','Start an inquiry':'Inizia richiesta','Browse the catalog':'Vedi catalogo','A practical source for':'Una fonte pratica per','global machinery buyers.':'gli acquirenti globali di macchinari.','Clear information.':'Informazioni chiare.','Better sourcing.':'Migliore approvvigionamento.','From catalog':'Dal catalogo','to conversation.':'alla conversazione.','PRODUCT SYSTEMS':'SISTEMI PRODOTTO','GLOBAL INQUIRIES':'RICHIESTE GLOBALI','DIRECT INQUIRY':'RICHIESTA DIRETTA','What should you include?':'Cosa includere?','Send inquiry':'Invia richiesta','Close':'Chiudi' }
-};
-const TOKEN_TEXT = {
-  es: { hydraulic:'hidráulico', hydraulics:'hidráulica', pneumatic:'neumático', pump:'bomba', pumps:'bombas', valve:'válvula', valves:'válvulas', solenoid:'solenoide', cylinder:'cilindro', cylinders:'cilindros', actuator:'actuador', actuators:'actuadores', product:'producto', products:'productos', family:'familia', detail:'detalle', application:'aplicación', model:'modelo', source:'fuente', reference:'referencia', request:'solicitud', quotation:'cotización', quote:'cotización', inquiry:'consulta', contact:'contacto', category:'categoría', component:'componente', components:'componentes', factory:'fábrica', direct:'directo', industrial:'industrial', mobile:'móvil', machinery:'maquinaria', equipment:'equipo', global:'global', image:'imagen', images:'imágenes', actual:'real', representative:'representativa', visual:'visual', open:'abrir', close:'cerrar', view:'ver', more:'más', search:'buscar', clear:'limpiar', price:'precio', quantity:'cantidad', destination:'destino', company:'empresa', name:'nombre', email:'correo', phone:'teléfono', requirement:'requisito', send:'enviar', information:'información', specification:'especificación', technical:'técnico', quality:'calidad', support:'soporte', solutions:'soluciones', industries:'industrias', cases:'casos', certifications:'certificaciones', about:'sobre', browse:'explorar', catalog:'catálogo', start:'iniciar', conversation:'conversación', records:'registros', systems:'sistemas', 'on request':'bajo consulta', 'not provided':'no indicado' },
-  pt: { hydraulic:'hidráulico', pneumatic:'pneumático', pump:'bomba', pumps:'bombas', valve:'válvula', valves:'válvulas', solenoid:'solenoide', cylinder:'cilindro', cylinders:'cilindros', actuator:'atuador', product:'produto', products:'produtos', family:'família', detail:'detalhe', application:'aplicação', model:'modelo', source:'fonte', request:'solicitação', quotation:'cotação', quote:'cotação', inquiry:'consulta', contact:'contato', category:'categoria', component:'componente', components:'componentes', factory:'fábrica', direct:'direto', industrial:'industrial', mobile:'móvel', machinery:'máquinas', equipment:'equipamento', global:'global', image:'imagem', images:'imagens', actual:'real', representative:'representativa', open:'abrir', close:'fechar', view:'ver', more:'mais', search:'buscar', price:'preço', quantity:'quantidade', destination:'destino', company:'empresa', name:'nome', email:'email', phone:'telefone', requirement:'requisito', send:'enviar', information:'informação', technical:'técnico', quality:'qualidade', support:'suporte', solutions:'soluções', industries:'indústrias', cases:'casos', certifications:'certificações', about:'sobre', browse:'explorar', catalog:'catálogo', start:'iniciar', conversation:'conversa', records:'registros', systems:'sistemas' },
-  fr: { hydraulic:'hydraulique', pneumatic:'pneumatique', pump:'pompe', pumps:'pompes', valve:'vanne', valves:'vannes', solenoid:'solénoïde', cylinder:'vérin', cylinders:'vérins', actuator:'actionneur', product:'produit', products:'produits', family:'famille', detail:'détail', application:'application', model:'modèle', source:'source', request:'demande', quotation:'devis', quote:'devis', inquiry:'demande', contact:'contact', category:'catégorie', component:'composant', components:'composants', factory:'usine', direct:'direct', industrial:'industriel', mobile:'mobile', machinery:'machines', equipment:'équipement', global:'mondial', image:'image', images:'images', actual:'réelle', representative:'représentative', open:'ouvrir', close:'fermer', view:'voir', more:'plus', search:'rechercher', price:'prix', quantity:'quantité', destination:'destination', company:'entreprise', name:'nom', email:'email', phone:'téléphone', requirement:'besoin', send:'envoyer', information:'information', technical:'technique', quality:'qualité', support:'support', solutions:'solutions', industries:'industries', cases:'cas', certifications:'certifications', about:'à propos', browse:'parcourir', catalog:'catalogue', start:'démarrer', conversation:'conversation', records:'enregistrements', systems:'systèmes' },
-  de: { hydraulic:'Hydraulik', pneumatic:'Pneumatik', pump:'Pumpe', pumps:'Pumpen', valve:'Ventil', valves:'Ventile', solenoid:'Magnet', cylinder:'Zylinder', cylinders:'Zylinder', actuator:'Antrieb', product:'Produkt', products:'Produkte', family:'Familie', detail:'Details', application:'Anwendung', model:'Modell', source:'Quelle', request:'Anfrage', quotation:'Angebot', quote:'Angebot', inquiry:'Anfrage', contact:'Kontakt', category:'Kategorie', component:'Komponente', components:'Komponenten', factory:'Werk', direct:'direkt', industrial:'industriell', mobile:'mobil', machinery:'Maschinen', equipment:'Ausrüstung', global:'global', image:'Bild', images:'Bilder', actual:'echt', representative:'repräsentativ', open:'öffnen', close:'schließen', view:'ansehen', more:'mehr', search:'suchen', price:'Preis', quantity:'Menge', destination:'Zielort', company:'Unternehmen', name:'Name', email:'E-Mail', phone:'Telefon', requirement:'Anforderung', send:'senden', information:'Information', technical:'technisch', quality:'Qualität', support:'Support', solutions:'Lösungen', industries:'Branchen', cases:'Fälle', certifications:'Zertifizierungen', about:'Über uns', browse:'durchsuchen', catalog:'Katalog', start:'starten', conversation:'Gespräch', records:'Datensätze', systems:'Systeme' },
-  it: { hydraulic:'idraulico', pneumatic:'pneumatico', pump:'pompa', pumps:'pompe', valve:'valvola', valves:'valvole', solenoid:'solenoide', cylinder:'cilindro', cylinders:'cilindri', actuator:'attuatore', product:'prodotto', products:'prodotti', family:'famiglia', detail:'dettaglio', application:'applicazione', model:'modello', source:'fonte', request:'richiesta', quotation:'preventivo', quote:'preventivo', inquiry:'richiesta', contact:'contatto', category:'categoria', component:'componente', components:'componenti', factory:'fabbrica', direct:'diretto', industrial:'industriale', mobile:'mobile', machinery:'macchinari', equipment:'attrezzatura', global:'globale', image:'immagine', images:'immagini', actual:'reale', representative:'rappresentativa', open:'apri', close:'chiudi', view:'vedi', more:'altro', search:'cerca', price:'prezzo', quantity:'quantità', destination:'destinazione', company:'azienda', name:'nome', email:'email', phone:'telefono', requirement:'necessità', send:'invia', information:'informazione', technical:'tecnico', quality:'qualità', support:'supporto', solutions:'soluzioni', industries:'settori', cases:'casi', certifications:'certificazioni', about:'chi siamo', browse:'esplora', catalog:'catalogo', start:'inizia', conversation:'conversazione', records:'record', systems:'sistemi' }
-};
-const translateStaticText = (language, value) => {
-  const trimmed = String(value || '').trim();
-  const exact = STATIC_TEXT[language]?.[trimmed];
-  if (exact) return exact;
-  const tokens = TOKEN_TEXT[language];
-  if (!tokens || !trimmed) return value;
-  const pattern = new RegExp(`\\\\b(${Object.keys(tokens).sort((a,b) => b.length - a.length).map((key) => key.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')).join('|')})\\\\b`, 'gi');
-  return trimmed.replace(pattern, (match) => tokens[match.toLowerCase()] || match);
-};
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 
@@ -476,6 +452,15 @@ function NotFoundPage({ language, setLanguage, t }) {
 function App({ language, setLanguage }) {
   const location = useLocation();
   const routePath = splitLang(location.pathname).path;
+  // The language dictionary is a separate chunk; bump a counter once it arrives so the
+  // rewritten text and the render both pick up the full vocabulary.
+  const [dictionaryVersion, setDictionaryVersion] = useState(0);
+  useEffect(() => {
+    if (language === 'en') return undefined;
+    let alive = true;
+    ensureDictionary(language).then(() => { if (alive) setDictionaryVersion((value) => value + 1); });
+    return () => { alive = false; };
+  }, [language]);
   useEffect(() => {
     const root = document.getElementById('root');
     if (!root) return undefined;
@@ -485,11 +470,18 @@ function App({ language, setLanguage }) {
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
         if (!parent || ['SCRIPT','STYLE','INPUT','TEXTAREA'].includes(parent.tagName)) continue;
-        const raw = originalTextNodes.get(node) ?? node.nodeValue;
-        originalTextNodes.set(node, raw);
+        const current = node.nodeValue;
+        if (!current || !current.trim()) continue;
+        // Cache entry = { raw, out }: raw is the English source, out is what we last wrote. A node still
+        // holding `out` keeps its source even after the dictionary grows, so an early low-coverage pass can
+        // be upgraded to a full phrase translation instead of being mistaken for original text.
+        const cached = originalTextNodes.get(node);
+        const raw = cached && cached.out === current ? cached.raw : current;
         const translated = translateStaticText(language, raw.trim());
+        const next = translated === raw.trim() ? raw : raw.replace(raw.trim(), translated);
+        originalTextNodes.set(node, { raw, out: next });
         // Write back even when the target text equals the source, so switching back to English restores it.
-        if (raw.trim() && translated !== node.nodeValue) node.nodeValue = raw.replace(raw.trim(), translated);
+        if (next !== current) node.nodeValue = next;
       }
       root.querySelectorAll('[aria-label],[placeholder],[title]').forEach((element) => {
         for (const attribute of ['aria-label','placeholder','title']) {
@@ -502,9 +494,21 @@ function App({ language, setLanguage }) {
         }
       });
     };
-    const frame = requestAnimationFrame(translate);
-    return () => cancelAnimationFrame(frame);
-  }, [language, routePath, location.search]);
+    // Late-mounted sections, lazy images and React re-renders keep producing fresh English nodes, so the
+    // rewrite has to keep running rather than fire once. The mutation observer makes it self-healing:
+    // any new or reset node is translated on the next frame, and the writes we make ourselves converge
+    // because unchanged text is never rewritten.
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; translate(); });
+    };
+    translate();
+    const observer = new MutationObserver(schedule);
+    observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
+    const heartbeat = setInterval(schedule, 1500);
+    return () => { observer.disconnect(); clearInterval(heartbeat); if (frame) cancelAnimationFrame(frame); };
+  }, [language, routePath, location.search, dictionaryVersion]);
   const navigate = useNavigate();
   // Old query-string product URLs (?model= / ?k=) become real paths so every product keeps one canonical URL.
   useEffect(() => {
