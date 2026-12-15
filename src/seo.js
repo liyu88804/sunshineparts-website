@@ -2,6 +2,8 @@
 // Keeps title / description / canonical / Open Graph in sync with the current route
 // so shared links and search results show the right information.
 
+import { productsWithImages } from './catalog.js';
+
 export const SITE_URL = 'https://www.sphyd.com';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/images/homepage-banner-01.jpg`;
 const BRAND = 'SUNSHINE PARTS';
@@ -82,10 +84,23 @@ function resolveMeta(pathname, search) {
   if (pathname === '/products/detail') {
     const params = new URLSearchParams(search);
     const model = (params.get('model') || '').trim();
+    const key = (params.get('k') || '').trim();
+    if (!model && key) {
+      const product = productsWithImages.find((item) => item.key === key);
+      if (product) {
+        return {
+          title: `${product.name} | ${BRAND}`,
+          description: `${product.name} from SUNSHINE PARTS. Send the application, quantity and destination for model matching, price and lead time.`,
+          path: `/products/detail?k=${encodeURIComponent(key)}`
+        };
+      }
+    }
     if (model) {
+      const product = productsWithImages.find((item) => item.model && item.model.toLowerCase() === model.toLowerCase());
+      const label = product ? `${model} ${product.name}` : model;
       return {
-        title: `${model} · Hydraulic Component Quotation | ${BRAND}`,
-        description: `Request a quotation for ${model} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
+        title: `${label} · Quotation | ${BRAND}`,
+        description: `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
         path: `/products/detail?model=${encodeURIComponent(model)}`
       };
     }

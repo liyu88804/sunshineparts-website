@@ -24,15 +24,16 @@ const staticPages = [
   ['/terms', '0.2', 'yearly']
 ];
 
-const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders'];
+const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Turbocharger', 'Motors'];
 
 const isPlaceholder = (model) => !model || /^(verify model|unknown model|model to be confirmed)$/i.test(String(model).trim());
 
 const seen = new Set();
 const productUrls = productsWithImages
-  .filter((item) => !isPlaceholder(item.model))
-  .map((item) => `/products/detail?model=${encodeURIComponent(item.model.trim())}`)
-  .filter((url) => (seen.has(url) ? false : seen.add(url)))
+  .map((item) => (isPlaceholder(item.model)
+    ? (item.key ? `/products/detail?k=${encodeURIComponent(item.key)}` : null)
+    : `/products/detail?model=${encodeURIComponent(item.model.trim())}`))
+  .filter((url) => url && (seen.has(url) ? false : seen.add(url)))
   .slice(0, 2000);
 
 const urlEntry = (path, priority, changefreq) =>
