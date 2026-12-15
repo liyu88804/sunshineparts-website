@@ -415,6 +415,54 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/products/detail?model=Bm2</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=PC200</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=6208</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=7K%2C%2001120</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=0b%2C%201b%2C%202b</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=Ma72</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=Zx200%2C%205g%2C%20Zx225%2C%20Zx210</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?model=PC1250</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/products/detail?model=3V210-08-5f</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -523,19 +571,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.sphyd.com/products/detail?model=K3V112dt</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.sphyd.com/products/detail?model=K3V63dt%2C%20K3V112dt%2C%20K5V80dt</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.sphyd.com/products/detail?model=K3V63dt</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -680,12 +716,6 @@
   </url>
   <url>
     <loc>https://www.sphyd.com/products/detail?model=A10vso10</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.sphyd.com/products/detail?model=La4sg500HD</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2852,6 +2882,12 @@
   </url>
   <url>
     <loc>https://www.sphyd.com/products/detail?k=ktSRgWOKMjrd</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/products/detail?k=aGRUTBwKaOpn</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
