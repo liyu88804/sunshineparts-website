@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import { BrowserRouter, Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Menu, Search, X, Upload, MessageCircle, ShieldCheck, Crosshair, Boxes, Globe2, ChevronDown } from 'lucide-react';
-import { productsWithImages, families } from './catalog.js';
+import { productsWithImages, families, hydrateCatalog, isCatalogComplete } from './catalog.js';
 import { applyRouteMeta, isKnownRoute } from './seo.js';
 import { specsForModel } from './product-specs.js';
 import { initAnalytics, trackPageView, trackEvent } from './analytics.js';
@@ -68,7 +68,10 @@ const modelMatches = (candidate, requested) => {
 const modelLabel = (item) => isPlaceholderModel(item?.model) ? (item?.name || 'Product model to be confirmed') : item.model;
 const detailHref = (item) => productPath(item);
 
-const productSlugs = new Set(
+// Routes whose markup is built from the imported catalogue: they wait for it before hydrating so
+// the DOM React attaches to matches the prerendered HTML.
+const routeNeedsCatalog = (routePath) => routePath === '/' || routePath.startsWith('/products');
+const catalogSlugs = () => new Set(
   productsWithImages.flatMap((item) => [productSlugOf(item), ...(item.variants || []).map((variant) => productSlugOf(variant))])
 );
 const productSlugFromPath = (routePath) => {
@@ -466,6 +469,15 @@ function App({ language, setLanguage }) {
     ensureDictionary(language).then(() => { if (alive) setDictionaryVersion((value) => value + 1); });
     return () => { alive = false; };
   }, [language]);
+  // Catalogue pages need the full model list; content pages load it only once the visitor actually
+  // walks into a product route, so they never pay for the 1.6 MB data file.
+  const [catalogVersion, setCatalogVersion] = useState(0);
+  useEffect(() => {
+    if (isCatalogComplete() || !routeNeedsCatalog(routePath)) return undefined;
+    let alive = true;
+    hydrateCatalog().then(() => { if (alive) setCatalogVersion((value) => value + 1); });
+    return () => { alive = false; };
+  }, [routePath]);
   useEffect(() => {
     const root = document.getElementById('root');
     if (!root) return undefined;
@@ -560,7 +572,7 @@ function App({ language, setLanguage }) {
     observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
     const heartbeat = setInterval(schedule, 1500);
     return () => { observer.disconnect(); clearInterval(heartbeat); if (frame) cancelAnimationFrame(frame); };
-  }, [language, routePath, location.search, dictionaryVersion]);
+  }, [language, routePath, location.search, dictionaryVersion, catalogVersion]);
   const navigate = useNavigate();
   // Old query-string product URLs (?model= / ?k=) become real paths so every product keeps one canonical URL.
   useEffect(() => {
@@ -575,7 +587,7 @@ function App({ language, setLanguage }) {
   useEffect(() => {
     applyRouteMeta(location.pathname, location.search);
     trackPageView(`${location.pathname}${location.search}`);
-  }, [routePath, location.search, language]);
+  }, [routePath, location.search, language, catalogVersion]);
   useEffect(() => {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -652,9 +664,13 @@ function App({ language, setLanguage }) {
   const openGeneral = () => setSelected({ model: '', name: 'General sourcing request' });
   const openProductDetail = (item) => navigate(detailHref(item));
   const openProductGroup = (group) => openProductDetail(group.primary);
+  const productSlugs = useMemo(catalogSlugs, [catalogVersion]);
   if (routePath.startsWith('/products/detail/') || routePath.startsWith('/products/item/')) {
     const slug = productSlugFromPath(routePath);
-    if (!slug || !productSlugs.has(slug)) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
+    if (!slug) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
+    // While the catalogue is still arriving an unknown slug is not a 404 yet.
+    if (!productSlugs.has(slug) && !isCatalogComplete()) return <div className="standalone-page"><section className="standalone-hero"><h1>Loading the model…</h1></section></div>;
+    if (!productSlugs.has(slug)) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
     return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
   }
   if (routePath === '/products/detail') return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
@@ -699,7 +715,14 @@ const rootElement = typeof document !== 'undefined' ? document.getElementById('r
 if (rootElement) {
   const tree = <BrowserRouter><AppShell /></BrowserRouter>;
   // Prerendered pages arrive with markup already inside #root, so attach instead of replacing it.
-  if (rootElement.hasChildNodes()) hydrateRoot(rootElement, tree);
-  else createRoot(rootElement).render(tree);
+  if (!rootElement.hasChildNodes()) createRoot(rootElement).render(tree);
+  else {
+    // Catalogue pages were prerendered from the full model list, so the data has to be in place
+    // before React attaches or the family counts and product cards would not match.
+    const start = () => hydrateRoot(rootElement, tree);
+    if (routeNeedsCatalog(splitLang(window.location.pathname).path)) hydrateCatalog().then(start, start);
+    else start();
+  }
 }
+
 

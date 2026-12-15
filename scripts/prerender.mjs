@@ -15,7 +15,10 @@ const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 const asUrl = (relative) => pathToFileURL(path.join(root, relative)).href;
 
-const { productsWithImages } = await import(asUrl('src/catalog.js'));
+const { productsWithImages, hydrateCatalog } = await import(asUrl('src/catalog.js'));
+// The imported catalogue arrives on demand in the browser; here it must be complete before the
+// product URLs are listed and before any page is rendered.
+await hydrateCatalog();
 const { productSlugOf, withLang, LANGUAGE_CODES, DEFAULT_LANGUAGE } = await import(asUrl('src/routing.js'));
 const { resolveMeta, canonicalFor, alternatesFor, SITE_URL } = await import(asUrl('src/seo.js'));
 const { render } = await import(pathToFileURL(ssrEntry).href);
@@ -231,7 +234,7 @@ for (const lang of LANGUAGE_CODES) {
     const full = withLang(lang, urlPath);
     let body = '';
     try {
-      body = translateMarkup(render(full), lang);
+      body = translateMarkup(await render(full), lang);
     } catch (error) {
       console.warn(`render failed for ${full}: ${error.message}`);
     }
@@ -239,4 +242,11 @@ for (const lang of LANGUAGE_CODES) {
   }
 }
 
+// A short model list would silently ship a site with missing product pages, so fail loudly instead.
+if (productsWithImages.length < 600) {
+  console.error(`catalog incomplete: only ${productsWithImages.length} products`);
+  process.exit(1);
+}
+
 console.log(`prerendered ${written.length} pages (${productsWithImages.length} product URLs in ${DEFAULT_LANGUAGE})`);
+

@@ -4,7 +4,9 @@
 import { writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { productsWithImages } from '../src/catalog.js';
+import { productsWithImages, hydrateCatalog } from '../src/catalog.js';
+
+await hydrateCatalog();
 import { productSlugOf, withLang, LANGUAGE_CODES } from '../src/routing.js';
 
 const SITE = 'https://www.sphyd.com';
