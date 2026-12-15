@@ -7,7 +7,8 @@ import { applyRouteMeta, isKnownRoute } from './seo.js';
 import { specsForModel } from './product-specs.js';
 import { initAnalytics, trackPageView, trackEvent } from './analytics.js';
 import { DEFAULT_LANGUAGE, productPath, productSlugOf, slugifyModel, splitLang, withLang } from './routing.js';
-import { translateStaticText } from './i18n/static-text.js';
+import { translateStaticText, hasStaticText } from './i18n/static-text.js';
+import { splitHeading } from './i18n/heading-split.js';
 import { ensureDictionary } from './i18n/dictionary.js';
 import './styles.css';
 
@@ -103,6 +104,10 @@ const localizedFamilyLabel = (family, language) => { const ui = productUi(langua
 const localizeProduct = (item, language) => { const ui = productUi(language); if (language === 'en') return item; return { ...item, name: `${localizedFamilyLabel(item.family, language)} · ${item.model} ${ui.component}`, fit: ui.application }; };
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
+// Headings are translated as one sentence and then split back over their lines; these two maps keep the
+// heading nodes out of the word-level pass and remember each heading's English source.
+const headingTextNodes = new WeakSet();
+const headingSource = new WeakMap();
 
 // Downscale an uploaded photo in the browser before sending. Phone photos are often
 // 4–8 MB, which exceeds the serverless body limit, so we resize to 1600 px JPEG.
@@ -465,11 +470,58 @@ function App({ language, setLanguage }) {
     const root = document.getElementById('root');
     if (!root) return undefined;
     const translate = () => {
+      // Headings first: a <h1>/<h2> is often cut by <br /> + <em>, and translating those halves one by one
+      // produced lines like "Less searching. more useful context.". The whole sentence is looked up and
+      // then placed back on the original lines, exactly like the prerendered HTML does it.
+      const translateHeading = (heading) => {
+        const nodes = [];
+        const inner = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = inner.nextNode())) {
+          if (textNode.nodeValue && textNode.nodeValue.trim()) nodes.push(textNode);
+        }
+        if (!nodes.length) return;
+        nodes.forEach((n) => headingTextNodes.add(n));
+        // The English source is re-read whenever the heading no longer holds our own output, so a React
+        // re-render or a language switch starts again from the English text instead of a stale source.
+        // A <br /> leaves no whitespace between the two text nodes, so the parts are joined with a space to
+        // recover the sentence that the table stores.
+        const currentText = nodes.map((n) => n.nodeValue.trim()).filter(Boolean).join(' ');
+        if (!currentText) return;
+        const firstCache = originalTextNodes.get(nodes[0]);
+        if (!(firstCache && firstCache.out === nodes[0].nodeValue)) headingSource.set(heading, currentText);
+        const source = headingSource.get(heading) || currentText;
+        if (!hasStaticText(language, source)) return;
+        const translated = translateStaticText(language, source);
+        const firstRaw = originalTextNodes.get(nodes[0]);
+        const headLength = (firstRaw && firstRaw.raw ? firstRaw.raw : nodes[0].nodeValue).trim().length;
+        const ratio = nodes.length > 1 && headLength < source.length ? headLength / source.length : 0.5;
+        const [first, second] = splitHeading(translated, ratio);
+        // A two-line heading needs both lines; if the split cannot fill them the heading keeps its English
+        // text instead of showing one translated line above one English line.
+        if (nodes.length > 1 && !(first && second)) return;
+        const written = nodes.length > 1 ? [first, second] : [translated.replace(/\|\|/g, ' ').trim(), ''];
+        nodes.forEach((target, index) => {
+          const current = target.nodeValue;
+          const cached = originalTextNodes.get(target);
+          const raw = cached && cached.out === current ? cached.raw : current;
+          const body = written[index] ?? '';
+          const lead = raw.match(/^\s*/)[0];
+          const trail = raw.match(/\s*$/)[0];
+          const next = body ? `${lead}${body}${trail}` : raw;
+          originalTextNodes.set(target, { raw, out: next });
+          if (next !== current) target.nodeValue = next;
+        });
+      };
+      root.querySelectorAll('h1,h2,h3,h4').forEach((heading) => {
+        translateHeading(heading);
+      });
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
         if (!parent || ['SCRIPT','STYLE','INPUT','TEXTAREA'].includes(parent.tagName)) continue;
+        if (headingTextNodes.has(node)) continue;
         const current = node.nodeValue;
         if (!current || !current.trim()) continue;
         // Cache entry = { raw, out }: raw is the English source, out is what we last wrote. A node still

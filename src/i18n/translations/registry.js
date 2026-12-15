@@ -16,8 +16,14 @@ import { LONG_COPY_9 } from './longform-9.js';
 import { LONG_COPY_10 } from './longform-10.js';
 import { LONG_COPY_11 } from './longform-11.js';
 import { LONG_COPY_12 } from './longform-12.js';
+import { LONG_COPY_13 } from './longform-13.js';
+import { LONG_COPY_14 } from './longform-14.js';
+import { LONG_COPY_15 } from './longform-15.js';
+import { LONG_COPY_16 } from './longform-16.js';
+import { LONG_COPY_17 } from './longform-17.js';
+import { LONG_COPY_18 } from './longform-18.js';
 
-export const MATRICES = [UI_TERMS, PAGES_COPY, BODY_COPY, LONG_COPY_1, LONG_COPY_2, LONG_COPY_3, LONG_COPY_4, LONG_COPY_5, LONG_COPY_6, LONG_COPY_7, LONG_COPY_8, LONG_COPY_9, LONG_COPY_10, LONG_COPY_11, LONG_COPY_12];
+export const MATRICES = [UI_TERMS, PAGES_COPY, BODY_COPY, LONG_COPY_1, LONG_COPY_2, LONG_COPY_3, LONG_COPY_4, LONG_COPY_5, LONG_COPY_6, LONG_COPY_7, LONG_COPY_8, LONG_COPY_9, LONG_COPY_10, LONG_COPY_11, LONG_COPY_12, LONG_COPY_13, LONG_COPY_14, LONG_COPY_15, LONG_COPY_16, LONG_COPY_17, LONG_COPY_18];
 
 export const transpose = (rows, language) => {
   const table = {};

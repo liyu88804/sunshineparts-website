@@ -75,6 +75,15 @@ const applyUnit = (row, unit) => {
   return row.units[key] || unit;
 };
 
+// True when the language table already covers this exact string, even if the translation happens to be
+// written the same way (for example "Application" in French). Callers use it to tell "no entry" apart
+// from "entry that reads like the source".
+export const hasStaticText = (language, value) => {
+  const trimmed = String(value || '').trim();
+  if (!trimmed) return false;
+  return Boolean(ALL_TEXT[language]?.[trimmed] ?? normalizedTable(language)[normalizeKey(trimmed)]);
+};
+
 export const translateStaticText = (language, value) => {
   const trimmed = String(value || '').trim();
   if (!trimmed) return value;
@@ -95,10 +104,11 @@ export const translateStaticText = (language, value) => {
 
   const matcher = tokenMatcher(language);
   if (!matcher) return value;
-  // Word-level substitution is a fallback for short labels only. Applied to a full sentence it reads as
-  // mixed-language noise, so anything longer stays in English until a real phrase entry is added.
+  // Word-level substitution is a last resort for a single short label. Two or three English words almost
+  // never keep their order in another language ("Direct contact" became "directo contacto"), so anything
+  // longer waits for a real phrase entry instead of being rewritten word by word.
   const words = trimmed.split(/\s+/).filter(Boolean);
-  if (words.length > 3 || trimmed.length > 32) return value;
+  if (words.length !== 1 || trimmed.length > 24) return value;
   // Every word has to be known: translating only some of them leaves a half-English label such as
   // "How nosotros handle" or "المزيد useful context.", which reads worse than a clean English label.
   const alphabetic = (trimmed.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;

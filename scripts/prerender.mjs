@@ -22,7 +22,8 @@ const { render } = await import(pathToFileURL(ssrEntry).href);
 
 // The page components render their own English copy, so translation for the emitted HTML happens here:
 // every text node of the rendered body goes through the same dictionary the browser uses.
-const { registerDictionary, translateStaticText, STATIC_TEXT } = await import(asUrl('src/i18n/static-text.js'));
+const { registerDictionary, translateStaticText, hasStaticText, STATIC_TEXT } = await import(asUrl('src/i18n/static-text.js'));
+const { splitByRatio, splitHeading } = await import(asUrl('src/i18n/heading-split.js'));
 const { dictionaryFor } = await import(asUrl('src/i18n/translations/registry.js'));
 
 const escapeText = (value) =>
@@ -44,12 +45,31 @@ const unescapeText = (value) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
 
-// A heading is often split across <br /> and <em>, so each fragment is looked up separately. When a
-// fragment has no entry the whole heading stays in English: half-translated headings ("Less searching.
-// more useful context.") read worse than a clean English line.
+// A heading is often split across <br /> and <em>, so the sentence entry is matched first and then put
+// back onto those two lines. When the sentence has no entry the whole heading stays in English:
+// half-translated headings ("Less searching. more useful context.") read worse than a clean English line.
 const translateHeadingInner = (inner, language) => {
   let complete = true;
   if (/\u0000\d+\u0000/.test(inner)) return null;
+  // A sentence entry can carry a "||" line break so the two-line heading design survives while the
+  // wording stays grammatical in the target language.
+  const plain = unescapeText(inner.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  if (plain) {
+    const covered = hasStaticText(language, plain);
+    const sentence = translateStaticText(language, plain);
+    // The heading may be split in the source (<br /> before an <em> tail). The sentence entry then has no
+    // "||" of its own, so the break is re-created from where the source line broke.
+    const breakAt = inner.search(/<br\s*\/?>/i);
+    if (covered) {
+      const head = breakAt > -1
+        ? unescapeText(inner.slice(0, breakAt).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+        : '';
+      const ratio = head && head.length < plain.length ? head.length / plain.length : 0.5;
+      const [first, second] = splitHeading(sentence, ratio);
+      if (first && second) return `${escapeText(first)}<br /><em>${escapeText(second)}</em>`;
+      if (first) return escapeText(first);
+    }
+  }
   const rebuilt = inner
     .split(/(<[^>]+>)/)
     .map((part) => {
@@ -58,9 +78,9 @@ const translateHeadingInner = (inner, language) => {
       const core = unescapeText(match[2]);
       if (!core.trim()) return part;
       const out = translateStaticText(language, core.trim());
-      // A fragment that is already localized (for example a product family label injected by the
-      // page) has no English left and does not make the heading incomplete.
-      if (out === core.trim() && /[A-Za-z]{2,}/.test(out)) complete = false;
+      // A fragment is only a problem when the table has no entry for it. An entry that happens to be
+      // spelled like the source (French "Application", Dutch "Direct contact") is a real translation.
+      if (!hasStaticText(language, core.trim()) && /[A-Za-z]{2,}/.test(out)) complete = false;
       return `${match[1]}${escapeText(out)}${match[3]}`;
     })
     .join('');
