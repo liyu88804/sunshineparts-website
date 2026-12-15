@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { productsWithImages } from '../src/catalog.js';
+import { productSlugOf, withLang, LANGUAGE_CODES } from '../src/routing.js';
 
 const SITE = 'https://www.sphyd.com';
 const today = new Date().toISOString().slice(0, 10);
@@ -26,13 +27,11 @@ const staticPages = [
 
 const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Turbocharger', 'Motors'];
 
-const isPlaceholder = (model) => !model || /^(verify model|unknown model|model to be confirmed)$/i.test(String(model).trim());
-
 const seen = new Set();
 const productUrls = productsWithImages
-  .map((item) => (isPlaceholder(item.model)
-    ? (item.key ? `/products/detail?k=${encodeURIComponent(item.key)}` : null)
-    : `/products/detail?model=${encodeURIComponent(item.model.trim())}`))
+  .map((item) => (String(item.model || '').trim()
+    ? `/products/detail/${productSlugOf(item)}`
+    : (item.key ? `/products/item/${item.key}` : null)))
   .filter((url) => url && (seen.has(url) ? false : seen.add(url)))
   .slice(0, 2000);
 
@@ -41,6 +40,10 @@ const urlEntry = (path, priority, changefreq) =>
 
 const entries = [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(path, priority, changefreq)),
+  // Non-English home and catalog pages live under a real path prefix.
+  ...LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) =>
+    staticPages.slice(0, 3).map(([path, priority, changefreq]) => urlEntry(withLang(code, path), '0.5', changefreq))
+  ),
   ...families.map((family) => urlEntry(`/products?family=${encodeURIComponent(family)}`, '0.7', 'weekly')),
   ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly'))
 ];

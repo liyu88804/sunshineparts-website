@@ -1,12 +1,22 @@
-﻿import React, { useEffect, useMemo, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, useLocation, useNavigate } from 'react-router-dom';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { hydrateRoot, createRoot } from 'react-dom/client';
+import { BrowserRouter, Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Menu, Search, X, Upload, MessageCircle, ShieldCheck, Crosshair, Boxes, Globe2, ChevronDown } from 'lucide-react';
 import { productsWithImages, families } from './catalog.js';
 import { applyRouteMeta, isKnownRoute } from './seo.js';
 import { specsForModel } from './product-specs.js';
 import { initAnalytics, trackPageView, trackEvent } from './analytics.js';
+import { DEFAULT_LANGUAGE, productPath, productSlugOf, slugifyModel, splitLang, withLang } from './routing.js';
 import './styles.css';
+
+const LangContext = createContext(DEFAULT_LANGUAGE);
+
+// Every internal link keeps the active language prefix.
+function Link({ to, ...rest }) {
+  const lang = useContext(LangContext);
+  const target = typeof to === 'string' && to.startsWith('/') ? withLang(lang, to) : to;
+  return <RouterLink to={target} {...rest} />;
+}
 
 const WHATSAPP = '8613382230654';
 // Single place to swap the public contact address (e.g. to inquiry@sphyd.com).
@@ -53,12 +63,7 @@ const modelMatches = (candidate, requested) => {
   return right.some((token) => left.includes(token)) || left.some((token) => right.includes(token));
 };
 const modelLabel = (item) => isPlaceholderModel(item?.model) ? (item?.name || 'Product model to be confirmed') : item.model;
-const detailHref = (item) => {
-  const base = !isPlaceholderModel(item?.model)
-    ? `/products/detail?model=${encodeURIComponent(item.model)}`
-    : `/products/detail?k=${encodeURIComponent(item?.key || '')}`;
-  return `${base}${item?.image ? `&image=${encodeURIComponent(item.image)}` : ''}`;
-};
+const detailHref = (item) => productPath(item);
 const usableModels = (items) => items.filter((item) => !isPlaceholderModel(item?.model));
 const familyLabel = (family) => ({ Pumps: 'Hydraulic Pumps', Valves: 'Hydraulic Valves', 'Pneumatic Valves': 'Pneumatic Valves', Cylinders: 'Cylinders & Actuators', 'Solenoid Valves': 'Solenoid Valves' }[family] || family);
 const PRODUCT_UI = {
@@ -246,12 +251,18 @@ function ProductDetailPage({ language, setLanguage, t }) {
     window.scrollTo(0, 0);
   }, [location.search]);
   const params = new URLSearchParams(location.search);
+  const routePath = splitLang(location.pathname).path;
+  const slugQuery = routePath.startsWith('/products/detail/') ? decodeURIComponent(routePath.slice('/products/detail/'.length)) : '';
+  const itemSlug = routePath.startsWith('/products/item/') ? decodeURIComponent(routePath.slice('/products/item/'.length)) : '';
   const modelQuery = params.get('model') || '';
   const keyQuery = params.get('k') || '';
   const imageQuery = params.get('image') || '';
+  const slugMatch = (slugQuery || itemSlug)
+    ? productsWithImages.filter((product) => productSlugOf(product) === (slugQuery || itemSlug) || product.variants?.some((variant) => productSlugOf(variant) === (slugQuery || itemSlug)))
+    : [];
   const matchedByKey = keyQuery ? productsWithImages.filter((product) => product.key === keyQuery || product.variants?.some((variant) => variant.key === keyQuery)) : [];
-  const matchingProducts = matchedByKey.length ? matchedByKey : productsWithImages.filter((product) => !isPlaceholderModel(modelQuery) && (modelMatches(product.model, modelQuery) || product.variants?.some((variant) => modelMatches(variant.model, modelQuery))));
-  const parent = matchedByKey[0] || matchingProducts.find((product) => imageQuery && product.image === imageQuery) || matchingProducts.find((product) => product.gallery?.length) || productsWithImages.find((product) => imageQuery && product.image === imageQuery) || matchingProducts[0] || productsWithImages[0];
+  const matchingProducts = slugMatch.length ? slugMatch : (matchedByKey.length ? matchedByKey : productsWithImages.filter((product) => !isPlaceholderModel(modelQuery) && (modelMatches(product.model, modelQuery) || product.variants?.some((variant) => modelMatches(variant.model, modelQuery)))));
+  const parent = slugMatch[0] || matchedByKey[0] || matchingProducts.find((product) => imageQuery && product.image === imageQuery) || matchingProducts.find((product) => product.gallery?.length) || productsWithImages.find((product) => imageQuery && product.image === imageQuery) || matchingProducts[0] || productsWithImages[0];
   const variant = modelMatches(parent?.model, modelQuery) ? parent : parent?.variants?.find((item) => modelMatches(item.model, modelQuery)) || parent;
   const product = localizeProduct({ ...parent, ...variant, image: parent?.image, family: parent?.family, fit: variant?.fit || parent?.fit, sourceTitle: variant?.sourceTitle || parent?.sourceTitle }, language);
   const visibleModel = modelLabel(product);
@@ -450,9 +461,9 @@ function NotFoundPage({ language, setLanguage, t }) {
   return <div className="site-shell"><SiteHeader language={language} setLanguage={setLanguage} t={t} /><main className="standalone-page"><section className="standalone-hero"><div className="eyebrow amber"><span></span> 404 / PAGE NOT FOUND</div><h1>This page is not<br /><em>in the catalog.</em></h1><p>The address may have changed. Start from the product catalog, or send us the model and we will point you to the right page.</p><div className="standalone-actions"><Link className="button primary" to="/products">{t.explore} <ArrowUpRight size={17} /></Link><Link className="button secondary" to="/quote">{t.quote} <MessageCircle size={17} /></Link></div></section></main></div>;
 }
 
-function App() {
-  const [language, setLanguage] = useState('en');
+function App({ language, setLanguage }) {
   const location = useLocation();
+  const routePath = splitLang(location.pathname).path;
   useEffect(() => {
     const root = document.getElementById('root');
     if (!root) return undefined;
@@ -465,7 +476,8 @@ function App() {
         const raw = originalTextNodes.get(node) ?? node.nodeValue;
         originalTextNodes.set(node, raw);
         const translated = translateStaticText(language, raw.trim());
-        if (translated !== raw.trim() && raw.trim()) node.nodeValue = raw.replace(raw.trim(), translated);
+        // Write back even when the target text equals the source, so switching back to English restores it.
+        if (raw.trim() && translated !== node.nodeValue) node.nodeValue = raw.replace(raw.trim(), translated);
       }
       root.querySelectorAll('[aria-label],[placeholder],[title]').forEach((element) => {
         for (const attribute of ['aria-label','placeholder','title']) {
@@ -480,18 +492,27 @@ function App() {
     };
     const frame = requestAnimationFrame(translate);
     return () => cancelAnimationFrame(frame);
-  }, [language, location.pathname, location.search]);
+  }, [language, routePath, location.search]);
   const navigate = useNavigate();
+  // Old query-string product URLs (?model= / ?k=) become real paths so every product keeps one canonical URL.
+  useEffect(() => {
+    if (routePath !== '/products/detail') return;
+    const params = new URLSearchParams(location.search);
+    const model = params.get('model') || '';
+    const key = params.get('k') || '';
+    if (!model && !key) return;
+    navigate(withLang(language, model ? `/products/detail/${encodeURIComponent(slugifyModel(model))}` : `/products/item/${encodeURIComponent(key)}`), { replace: true });
+  }, [routePath, location.search, language]);
   useEffect(() => { initAnalytics(); }, []);
   useEffect(() => {
     applyRouteMeta(location.pathname, location.search);
     trackPageView(`${location.pathname}${location.search}`);
-  }, [location.pathname, location.search]);
+  }, [routePath, location.search, language]);
   useEffect(() => {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
     window.scrollTo(0, 0);
-  }, [location.pathname, location.search]);
+  }, [routePath, location.search]);
   const [activeFamily, setActiveFamily] = useState('All');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
@@ -563,12 +584,12 @@ function App() {
   const openGeneral = () => setSelected({ model: '', name: 'General sourcing request' });
   const openProductDetail = (item) => navigate(detailHref(item));
   const openProductGroup = (group) => openProductDetail(group.primary);
-  if (location.pathname === '/products/detail') return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
-  if (location.pathname === '/products') return <ProductsPage language={language} setLanguage={setLanguage} t={t} />;
-  if (location.pathname === '/quote') return <QuotePage language={language} setLanguage={setLanguage} t={t} />;
-  if (['/about','/solutions','/discover','/industries','/cases','/certifications','/contact'].includes(location.pathname)) return <StructuredPage type={location.pathname.slice(1)} language={language} setLanguage={setLanguage} t={t} />;
-  if (location.pathname === '/privacy' || location.pathname === '/terms') return <LegalPage type={location.pathname.slice(1)} language={language} setLanguage={setLanguage} t={t} />;
-  if (location.pathname !== '/' && !isKnownRoute(location.pathname)) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath === '/products/detail' || routePath.startsWith('/products/detail/') || routePath.startsWith('/products/item/')) return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath === '/products') return <ProductsPage language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath === '/quote') return <QuotePage language={language} setLanguage={setLanguage} t={t} />;
+  if (['/about','/solutions','/discover','/industries','/cases','/certifications','/contact'].includes(routePath)) return <StructuredPage type={routePath.slice(1)} language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath === '/privacy' || routePath === '/terms') return <LegalPage type={routePath.slice(1)} language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath !== '/' && !isKnownRoute(routePath)) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
   return <div className="site-shell">
      <SiteHeader language={language} setLanguage={setLanguage} t={t} />
      <main id="top">
@@ -589,5 +610,23 @@ function App() {
   </div>;
 }
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>);
+export function AppShell() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { lang, path } = splitLang(location.pathname);
+  const setLanguage = (next) => {
+    if (!next || next === lang) return;
+    navigate(`${withLang(next, path)}${location.search}`);
+  };
+  // Keyed by language: switching language remounts the tree so no rewritten text survives.
+  return <LangContext.Provider value={lang}><App key={lang} language={lang} setLanguage={setLanguage} /></LangContext.Provider>;
+}
+
+const rootElement = typeof document !== 'undefined' ? document.getElementById('root') : null;
+if (rootElement) {
+  const tree = <BrowserRouter><AppShell /></BrowserRouter>;
+  // Prerendered pages arrive with markup already inside #root, so attach instead of replacing it.
+  if (rootElement.hasChildNodes()) hydrateRoot(rootElement, tree);
+  else createRoot(rootElement).render(tree);
+}
 

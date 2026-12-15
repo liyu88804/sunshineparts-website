@@ -1,8 +1,9 @@
 // Per-route document metadata for the single-page app.
-// Keeps title / description / canonical / Open Graph in sync with the current route
-// so shared links and search results show the right information.
+// Keeps title / description / canonical / hreflang / Open Graph in sync with the current route
+// so shared links and search results show the right information in the right language.
 
 import { productsWithImages } from './catalog.js';
+import { DEFAULT_LANGUAGE, LANGUAGE_CODES, productSlugOf, splitLang, withLang } from './routing.js';
 
 export const SITE_URL = 'https://www.sphyd.com';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/images/homepage-banner-01.jpg`;
@@ -69,6 +70,56 @@ const NOT_FOUND_META = {
   noindex: true
 };
 
+function productMeta(slug) {
+  const decoded = decodeURIComponent(slug || '');
+  const product = productsWithImages.find(
+    (item) => productSlugOf(item) === decoded || item.variants?.some((variant) => productSlugOf(variant) === decoded)
+  );
+  if (!product) return null;
+  const model = String(product.model || '').trim();
+  const label = model ? `${model} ${product.name}` : product.name;
+  return {
+    title: `${label} · Quotation | ${BRAND}`,
+    description: `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
+    path: model ? `/products/detail/${productSlugOf(product)}` : `/products/item/${productSlugOf(product)}`,
+    image: product.image ? `${SITE_URL}${product.image.startsWith('/') ? '' : '/'}${product.image}` : undefined
+  };
+}
+
+// pathname may be prefixed with a language code; the result always carries the bare path.
+function resolveMeta(pathname, search = '') {
+  const { lang, path } = splitLang(pathname || '/');
+  const clean = path.replace(/\/$/, '') || '/';
+
+  if (STATIC_META[clean]) return { ...STATIC_META[clean], path: clean, lang };
+  if (clean === '/') return { ...STATIC_META['/'], path: '/', lang };
+
+  if (clean.startsWith('/products/detail/')) {
+    const meta = productMeta(clean.slice('/products/detail/'.length));
+    if (meta) return { ...meta, lang };
+  }
+  if (clean.startsWith('/products/item/')) {
+    const meta = productMeta(clean.slice('/products/item/'.length));
+    if (meta) return { ...meta, lang };
+  }
+
+  // Legacy query-string URLs keep working until they are redirected client side.
+  if (clean === '/products/detail') {
+    const params = new URLSearchParams(search);
+    const model = (params.get('model') || '').trim();
+    const key = (params.get('k') || '').trim();
+    const product = model
+      ? productsWithImages.find((item) => item.model && item.model.toLowerCase() === model.toLowerCase())
+      : productsWithImages.find((item) => item.key === key);
+    const slug = product ? productSlugOf(product) : model ? model.toLowerCase() : key;
+    const path = slug ? `/products/detail/${encodeURIComponent(slug)}` : '/products';
+    const meta = productMeta(slug || '');
+    if (meta) return { ...meta, path, lang };
+  }
+
+  return { ...NOT_FOUND_META, path: clean, lang };
+}
+
 function setMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
   if (!element) {
@@ -78,47 +129,25 @@ function setMeta(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
 }
 
-function resolveMeta(pathname, search) {
-  if (STATIC_META[pathname]) return { ...STATIC_META[pathname], path: pathname };
+export function canonicalFor(path, lang = DEFAULT_LANGUAGE) {
+  return `${SITE_URL}${withLang(lang, path)}`;
+}
 
-  if (pathname === '/products/detail') {
-    const params = new URLSearchParams(search);
-    const model = (params.get('model') || '').trim();
-    const key = (params.get('k') || '').trim();
-    if (!model && key) {
-      const product = productsWithImages.find((item) => item.key === key);
-      if (product) {
-        return {
-          title: `${product.name} | ${BRAND}`,
-          description: `${product.name} from SUNSHINE PARTS. Send the application, quantity and destination for model matching, price and lead time.`,
-          path: `/products/detail?k=${encodeURIComponent(key)}`
-        };
-      }
-    }
-    if (model) {
-      const product = productsWithImages.find((item) => item.model && item.model.toLowerCase() === model.toLowerCase());
-      const label = product ? `${model} ${product.name}` : model;
-      return {
-        title: `${label} · Quotation | ${BRAND}`,
-        description: `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
-        path: `/products/detail?model=${encodeURIComponent(model)}`
-      };
-    }
-  }
-
-  if (STATIC_META[pathname.replace(/\/$/, '') || '/']) {
-    return { ...STATIC_META[pathname.replace(/\/$/, '') || '/'], path: pathname };
-  }
-
-  return { ...NOT_FOUND_META, path: pathname };
+// Language alternates for the same page, plus x-default for the English version.
+export function alternatesFor(path) {
+  const list = LANGUAGE_CODES.map((code) => ({ lang: code, href: canonicalFor(path, code) }));
+  list.push({ lang: 'x-default', href: canonicalFor(path, DEFAULT_LANGUAGE) });
+  return list;
 }
 
 export function applyRouteMeta(pathname, search = '') {
   if (typeof document === 'undefined') return;
   const meta = resolveMeta(pathname, search);
-  const canonical = `${SITE_URL}${meta.path}`;
+  const canonical = canonicalFor(meta.path, meta.lang || DEFAULT_LANGUAGE);
+  const image = meta.image || DEFAULT_IMAGE;
 
   document.title = meta.title;
+  document.documentElement.lang = meta.lang || DEFAULT_LANGUAGE;
 
   setMeta('meta[name="description"]', { name: 'description', content: meta.description });
   setMeta('link[rel="canonical"]', { rel: 'canonical', href: canonical });
@@ -129,15 +158,30 @@ export function applyRouteMeta(pathname, search = '') {
   setMeta('meta[property="og:url"]', { property: 'og:url', content: canonical });
   setMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' });
   setMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: BRAND });
-  setMeta('meta[property="og:image"]', { property: 'og:image', content: DEFAULT_IMAGE });
+  setMeta('meta[property="og:image"]', { property: 'og:image', content: image });
   setMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
   setMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: meta.title });
   setMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: meta.description });
-  setMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: DEFAULT_IMAGE });
+  setMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image });
+
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
+  if (!meta.noindex) {
+    alternatesFor(meta.path).forEach((alternate) => {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', alternate.lang);
+      link.setAttribute('href', alternate.href);
+      document.head.appendChild(link);
+    });
+  }
 
   return meta;
 }
 
+// Called with the language prefix already stripped by the router.
 export function isKnownRoute(pathname) {
   return Boolean(STATIC_META[pathname]) || pathname === '/products/detail';
 }
+
+export { resolveMeta };
+export const staticRoutes = Object.keys(STATIC_META);

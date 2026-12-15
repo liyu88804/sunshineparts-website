@@ -7,3 +7,4 @@ dist
 .DS_Store
 preview.log*
 preview*.log
+dist-ssr
