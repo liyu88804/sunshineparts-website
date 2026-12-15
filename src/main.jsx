@@ -64,6 +64,18 @@ const modelMatches = (candidate, requested) => {
 };
 const modelLabel = (item) => isPlaceholderModel(item?.model) ? (item?.name || 'Product model to be confirmed') : item.model;
 const detailHref = (item) => productPath(item);
+
+const productSlugs = new Set(
+  productsWithImages.flatMap((item) => [productSlugOf(item), ...(item.variants || []).map((variant) => productSlugOf(variant))])
+);
+const productSlugFromPath = (routePath) => {
+  const prefix = routePath.startsWith('/products/item/') ? '/products/item/' : '/products/detail/';
+  try {
+    return decodeURIComponent(routePath.slice(prefix.length));
+  } catch {
+    return '';
+  }
+};
 const usableModels = (items) => items.filter((item) => !isPlaceholderModel(item?.model));
 const familyLabel = (family) => ({ Pumps: 'Hydraulic Pumps', Valves: 'Hydraulic Valves', 'Pneumatic Valves': 'Pneumatic Valves', Cylinders: 'Cylinders & Actuators', 'Solenoid Valves': 'Solenoid Valves' }[family] || family);
 const PRODUCT_UI = {
@@ -584,7 +596,12 @@ function App({ language, setLanguage }) {
   const openGeneral = () => setSelected({ model: '', name: 'General sourcing request' });
   const openProductDetail = (item) => navigate(detailHref(item));
   const openProductGroup = (group) => openProductDetail(group.primary);
-  if (routePath === '/products/detail' || routePath.startsWith('/products/detail/') || routePath.startsWith('/products/item/')) return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath.startsWith('/products/detail/') || routePath.startsWith('/products/item/')) {
+    const slug = productSlugFromPath(routePath);
+    if (!slug || !productSlugs.has(slug)) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
+    return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
+  }
+  if (routePath === '/products/detail') return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
   if (routePath === '/products') return <ProductsPage language={language} setLanguage={setLanguage} t={t} />;
   if (routePath === '/quote') return <QuotePage language={language} setLanguage={setLanguage} t={t} />;
   if (['/about','/solutions','/discover','/industries','/cases','/certifications','/contact'].includes(routePath)) return <StructuredPage type={routePath.slice(1)} language={language} setLanguage={setLanguage} t={t} />;
