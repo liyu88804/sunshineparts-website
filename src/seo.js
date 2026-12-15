@@ -2,6 +2,7 @@
 // Keeps title / description / canonical / hreflang / Open Graph in sync with the current route
 // so shared links and search results show the right information in the right language.
 
+import { descriptionFor } from './i18n/description.js';
 import { productsWithImages } from './catalog.js';
 import { DEFAULT_LANGUAGE, LANGUAGE_CODES, productSlugOf, splitLang, withLang } from './routing.js';
 
@@ -146,22 +147,24 @@ export function applyRouteMeta(pathname, search = '') {
   const canonical = canonicalFor(meta.path, meta.lang || DEFAULT_LANGUAGE);
   const image = meta.image || DEFAULT_IMAGE;
 
+  const description = descriptionFor(meta.lang || DEFAULT_LANGUAGE, meta.description);
+
   document.title = meta.title;
   document.documentElement.lang = meta.lang || DEFAULT_LANGUAGE;
 
-  setMeta('meta[name="description"]', { name: 'description', content: meta.description });
+  setMeta('meta[name="description"]', { name: 'description', content: description });
   setMeta('link[rel="canonical"]', { rel: 'canonical', href: canonical });
   setMeta('meta[name="robots"]', { name: 'robots', content: meta.noindex ? 'noindex, follow' : 'index, follow' });
 
   setMeta('meta[property="og:title"]', { property: 'og:title', content: meta.title });
-  setMeta('meta[property="og:description"]', { property: 'og:description', content: meta.description });
+  setMeta('meta[property="og:description"]', { property: 'og:description', content: description });
   setMeta('meta[property="og:url"]', { property: 'og:url', content: canonical });
   setMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' });
   setMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: BRAND });
   setMeta('meta[property="og:image"]', { property: 'og:image', content: image });
   setMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
   setMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: meta.title });
-  setMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: meta.description });
+  setMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: description });
   setMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image });
 
   document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());

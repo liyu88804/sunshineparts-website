@@ -24,6 +24,7 @@ const { render } = await import(pathToFileURL(ssrEntry).href);
 // every text node of the rendered body goes through the same dictionary the browser uses.
 const { registerDictionary, translateStaticText, hasStaticText, STATIC_TEXT } = await import(asUrl('src/i18n/static-text.js'));
 const { splitByRatio, splitHeading } = await import(asUrl('src/i18n/heading-split.js'));
+const { clipDescription, pickOpener } = await import(asUrl('src/i18n/description.js'));
 const { dictionaryFor } = await import(asUrl('src/i18n/translations/registry.js'));
 
 const escapeText = (value) =>
@@ -158,9 +159,27 @@ function replaceTag(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html.replace('</head>', `${replacement}\n  </head>`);
 }
 
+// Mirror of the browser helper: the search snippet for a translated page is its own opening
+// paragraph, which by this point already carries the target language.
+function bodyOpener(bodyHtml, lang) {
+  const headingEnd = bodyHtml.indexOf('</h1>');
+  if (headingEnd === -1) return '';
+  const rest = bodyHtml.slice(headingEnd, headingEnd + 12000);
+  const texts = [];
+  const pattern = /<p[^>]*>([\s\S]*?)<\/p>/g;
+  let match = pattern.exec(rest);
+  while (match && texts.length < 12) {
+    texts.push(unescapeText(match[1].replace(/<[^>]*>/g, ' ')));
+    match = pattern.exec(rest);
+  }
+  return pickOpener(texts, lang);
+}
+
 function buildPage(urlPath, lang, bodyHtml) {
   const meta = resolveMeta(urlPath);
   const localTitle = lang === DEFAULT_LANGUAGE ? meta.title : translateStaticText(lang, meta.title);
+  const localDescription =
+    lang === DEFAULT_LANGUAGE ? meta.description : clipDescription(bodyOpener(bodyHtml, lang)) || meta.description;
   const canonical = canonicalFor(meta.path, lang);
   const image = meta.image || `${SITE_URL}/assets/images/homepage-banner-01.jpg`;
   const alternates = meta.noindex
@@ -172,15 +191,15 @@ function buildPage(urlPath, lang, bodyHtml) {
   let html = template;
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`);
   html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(localTitle)}</title>`);
-  html = replaceTag(html, /<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${escapeHtml(meta.description)}" />`);
+  html = replaceTag(html, /<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${escapeHtml(localDescription)}" />`);
   html = replaceTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${escapeHtml(canonical)}" />`);
   html = replaceTag(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow'}" />`);
   html = replaceTag(html, /<meta\s+property="og:title"[\s\S]*?\/>/, `<meta property="og:title" content="${escapeHtml(localTitle)}" />`);
-  html = replaceTag(html, /<meta\s+property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${escapeHtml(meta.description)}" />`);
+  html = replaceTag(html, /<meta\s+property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${escapeHtml(localDescription)}" />`);
   html = replaceTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${escapeHtml(canonical)}" />`);
   html = replaceTag(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${escapeHtml(image)}" />`);
   html = replaceTag(html, /<meta\s+name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${escapeHtml(localTitle)}" />`);
-  html = replaceTag(html, /<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`);
+  html = replaceTag(html, /<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${escapeHtml(localDescription)}" />`);
   html = replaceTag(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${escapeHtml(image)}" />`);
   if (alternates) html = html.replace('</head>', `${alternates}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);

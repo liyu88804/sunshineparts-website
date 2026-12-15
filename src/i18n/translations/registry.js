@@ -22,8 +22,10 @@ import { LONG_COPY_15 } from './longform-15.js';
 import { LONG_COPY_16 } from './longform-16.js';
 import { LONG_COPY_17 } from './longform-17.js';
 import { LONG_COPY_18 } from './longform-18.js';
+import { LONG_COPY_19 } from './longform-19.js';
+import { LONG_COPY_20 } from './longform-20.js';
 
-export const MATRICES = [UI_TERMS, PAGES_COPY, BODY_COPY, LONG_COPY_1, LONG_COPY_2, LONG_COPY_3, LONG_COPY_4, LONG_COPY_5, LONG_COPY_6, LONG_COPY_7, LONG_COPY_8, LONG_COPY_9, LONG_COPY_10, LONG_COPY_11, LONG_COPY_12, LONG_COPY_13, LONG_COPY_14, LONG_COPY_15, LONG_COPY_16, LONG_COPY_17, LONG_COPY_18];
+export const MATRICES = [UI_TERMS, PAGES_COPY, BODY_COPY, LONG_COPY_1, LONG_COPY_2, LONG_COPY_3, LONG_COPY_4, LONG_COPY_5, LONG_COPY_6, LONG_COPY_7, LONG_COPY_8, LONG_COPY_9, LONG_COPY_10, LONG_COPY_11, LONG_COPY_12, LONG_COPY_13, LONG_COPY_14, LONG_COPY_15, LONG_COPY_16, LONG_COPY_17, LONG_COPY_18, LONG_COPY_19, LONG_COPY_20];
 
 export const transpose = (rows, language) => {
   const table = {};
@@ -36,3 +38,4 @@ export const transpose = (rows, language) => {
 export const dictionaryFor = (language) => Object.assign({}, ...MATRICES.map((matrix) => transpose(matrix, language)));
 
 export const countRows = () => MATRICES.reduce((total, matrix) => total + Object.keys(matrix || {}).length, 0);
+

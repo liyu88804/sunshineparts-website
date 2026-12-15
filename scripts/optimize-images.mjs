@@ -9,7 +9,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const imagesDir = join(root, 'public/assets/images');
+const imagesDir = join(root, 'docs/asset-originals');
+const outDir = join(root, 'public/assets/images');
 const MAX_WIDTH = 1600;
 
 const targets = [
@@ -37,7 +38,7 @@ for (const file of targets) {
     console.log(`skip (missing): ${file}`);
     continue;
   }
-  const target = source.replace(/\.(png|jpe?g)$/i, '.webp');
+  const target = join(outDir, file.replace(/\.(png|jpe?g)$/i, '.webp'));
   const info = await sharp(source)
     .rotate()
     .resize({ width: MAX_WIDTH, withoutEnlargement: true })
