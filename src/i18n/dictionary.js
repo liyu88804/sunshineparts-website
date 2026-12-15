@@ -5,7 +5,7 @@
 // generated/<lang>.js holds the same rows already collapsed to one locale, so a visitor only
 // downloads their own language.
 
-import { registerDictionary } from './static-text.js';
+import { registerDictionary, registerTokens } from './static-text.js';
 
 const MODULES = import.meta.glob('./translations/{es,pt,fr,de,it,nl,ru,ar,ja,ko,hi,th,tr,vi,id}.js');
 const GENERATED = import.meta.glob('./translations/generated/*.js');
@@ -22,8 +22,10 @@ export const ensureDictionary = (language) => {
   if (!load && !loadGenerated) return Promise.resolve();
   PENDING[language] = Promise.all([load ? load() : Promise.resolve({}), loadGenerated ? loadGenerated() : Promise.resolve({})])
     .then(([languageModule, generatedModule]) => {
+      const generated = generatedModule.default || {};
+      registerTokens(language, generated.tokens || {});
       registerDictionary(language, {
-        ...(generatedModule.default || {}),
+        ...(generated.exact || {}),
         ...(languageModule.default || {})
       });
       READY.add(language);

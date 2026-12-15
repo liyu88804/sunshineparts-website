@@ -25,7 +25,10 @@ const { render } = await import(pathToFileURL(ssrEntry).href);
 
 // The page components render their own English copy, so translation for the emitted HTML happens here:
 // every text node of the rendered body goes through the same dictionary the browser uses.
-const { registerDictionary, translateStaticText, hasStaticText, STATIC_TEXT } = await import(asUrl('src/i18n/static-text.js'));
+const { registerDictionary, registerTokens, translateStaticText, hasStaticText } = await import(asUrl('src/i18n/static-text.js'));
+// The label tables and word lists themselves are server-side data: the browser receives its own
+// language through src/i18n/translations/generated/<lang>.js.
+const { STATIC_TEXT, TOKEN_TEXT } = await import(asUrl('src/i18n/translations/base-text.js'));
 const { splitByRatio, splitHeading } = await import(asUrl('src/i18n/heading-split.js'));
 const { clipDescription, pickOpener } = await import(asUrl('src/i18n/description.js'));
 const { dictionaryFor } = await import(asUrl('src/i18n/translations/registry.js'));
@@ -129,6 +132,8 @@ const loadLanguage = async (language) => {
     ...dictionaryFor(language),
     ...(table || {})
   });
+  // Word-level fallbacks live beside the base labels in translations/base-text.js.
+  registerTokens(language, TOKEN_TEXT[language] || {});
 };
 
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
