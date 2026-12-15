@@ -205,10 +205,11 @@ fs.writeFileSync(IMP, impOut, 'utf8');
 const curSrc = fs.readFileSync(CUR, 'utf8');
 const startMark = 'export const products = [';
 const s = curSrc.indexOf(startMark);
-const e = curSrc.indexOf('\n];', s);
+const arrStart = curSrc.indexOf('[', s);
+const e = curSrc.indexOf('];', arrStart);
 let curStats = { count: 0, renamed: 0 };
-if (s >= 0 && e > s) {
-  const literal = curSrc.slice(s + 'export const products = '.length, e + 2);
+if (s >= 0 && e > arrStart) {
+  const literal = curSrc.slice(arrStart, e + 1);
   let arr = null;
   try { arr = eval(literal); } catch (err) { console.error('catalog.js parse failed:', err.message); }
   if (Array.isArray(arr)) {
@@ -221,7 +222,7 @@ if (s >= 0 && e > s) {
       item.key = item.key || `curated-${norm(model) || arr.indexOf(item)}`;
       if (item.name !== before) curStats.renamed++;
     }
-    const newSrc = curSrc.slice(0, s) + 'export const products = ' + JSON.stringify(arr) + curSrc.slice(e + 2);
+    const newSrc = curSrc.slice(0, arrStart) + JSON.stringify(arr) + curSrc.slice(e + 1);
     fs.writeFileSync(CUR, newSrc, 'utf8');
   }
 }
