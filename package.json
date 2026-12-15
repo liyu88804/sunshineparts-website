@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/build-dictionaries.mjs",
+    "prebuild": "node scripts/build-dictionaries.mjs",
     "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/build-ssr.mjs && node scripts/prerender.mjs",
     "preview": "vite preview",
     "sitemap": "node scripts/generate-sitemap.mjs",
+    "dictionaries": "node scripts/build-dictionaries.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
