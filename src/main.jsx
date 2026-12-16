@@ -65,7 +65,11 @@ const modelMatches = (candidate, requested) => {
   const right = modelTokens(requested);
   return right.some((token) => left.includes(token)) || left.some((token) => right.includes(token));
 };
-const modelLabel = (item) => isPlaceholderModel(item?.model) ? (item?.name || 'Product model to be confirmed') : item.model;
+const modelLabel = (item) => {
+  if (isPlaceholderModel(item?.model)) return item?.name || 'Product model to be confirmed';
+  const brand = item?.brand && !String(item.model).toLowerCase().startsWith(String(item.brand).toLowerCase()) ? `${item.brand} ` : '';
+  return `${brand}${item.model}`;
+};
 const detailHref = (item) => productPath(item);
 
 // Routes whose markup is built from the imported catalogue: they wait for it before hydrating so
@@ -104,6 +108,7 @@ const PRODUCT_UI = {
 };
 const productUi = (language) => PRODUCT_UI[language] || PRODUCT_UI.en;
 const PROCESS_FAMILY_LABELS = { en:'Process Control Valves', es:'Válvulas de control de proceso', pt:'Válvulas de controle de processo', fr:'Vannes de régulation', ru:'Регулирующая арматура', it:'Valvole di regolazione', de:'Stellventile', nl:'Regelkleppen', ar:'صمامات التحكم في العمليات', ko:'공정 제어 밸브', ja:'プロセス制御弁', hi:'प्रोसेस कंट्रोल वाल्व', th:'วาล์วควบคุมกระบวนการ', tr:'Proses kontrol vanaları', vi:'Van điều khiển quá trình', id:'Katup kontrol proses' };
+const BRAND_ROW = { en:'Brand', es:'Marca', pt:'Marca', fr:'Marque', ru:'Бренд', it:'Marca', de:'Marke', nl:'Merk', ar:'العلامة', ko:'브랜드', ja:'ブランド', hi:'ब्रांड', th:'แบรนด์', tr:'Marka', vi:'Thương hiệu', id:'Merek' };
 const BRAND_LABELS = { en:'Brands we supply', es:'Marcas que suministramos', pt:'Marcas que fornecemos', fr:'Marques que nous fournissons', ru:'Поставляемые бренды', it:'Marchi che forniamo', de:'Marken, die wir liefern', nl:'Merken die wij leveren', ar:'العلامات التي نورّدها', ko:'공급 브랜드', ja:'取扱ブランド', hi:'हम जो ब्रांड आपूर्ति करते हैं', th:'แบรนด์ที่เราจัดหา', tr:'Tedarik ettiğimiz markalar', vi:'Thương hiệu chúng tôi cung cấp', id:'Merek yang kami sediakan' };
 
 function FamilyBrandStrip({ family, language, compact }) {
@@ -274,7 +279,7 @@ function ProductDetailPage({ language, setLanguage, t }) {
   const whatsappText = encodeURIComponent(`Hello SUNSHINE PARTS, I would like a quotation for ${visibleModel}.`);
   const relatedProducts = productsWithImages.filter((item) => item.family === product.family && item.image !== product.image && item.key !== parent?.key).slice(0, 4);
   const galleryImages = [product.image, ...(product.gallery || [])].filter(Boolean).filter((image, index, list) => list.indexOf(image) === index).slice(0, 6);
-  const specRows = [[ui.productFamily, localizedFamilyLabel(product.family, language)], [ui.modelSeries, visibleModel], [ui.fit, product.fit || ui.notProvided], [ui.moq, product.moq || ui.onRequest], [ui.fob, product.price || ui.onRequest]];
+  const specRows = [[ui.productFamily, localizedFamilyLabel(product.family, language)], [ui.modelSeries, visibleModel], [BRAND_ROW[language] || 'Brand', product.brand || 'OEM cross-reference'], [ui.fit, product.fit || ui.notProvided], [ui.moq, product.moq || ui.onRequest], [ui.fob, product.price || ui.onRequest]];
   const technicalSpecs = specsForModel(parent?.model).length
     ? specsForModel(parent?.model)
     : (specsForModel(modelQuery).length ? specsForModel(modelQuery) : specsForModel(product.model));
