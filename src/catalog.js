@@ -107,14 +107,15 @@ export function hydrateCatalog() {
 // Brand coverage per family, shown on category pages and family headings.
 // These are the makes buyers ask for by name; each part is supplied and shipped by SUNSHINE PARTS.
 export const familyBrands = {
-  Pumps: ['Rexroth', 'Kawasaki', 'Parker', 'Danfoss', 'Eaton', 'Yuken', 'Nachi', 'Linde'],
+  Pumps: ['Rexroth', 'Kawasaki', 'Parker', 'Danfoss', 'Eaton', 'Yuken', 'Nachi', 'Linde', 'KYB'],
   Valves: ['Rexroth', 'Yuken', 'Atos', 'Vickers', 'HAWE', 'Wandfluh', 'Parker', 'Moog', 'Hydac', 'Sun Hydraulics', 'Daikin', 'Tokyo Keiki'],
-  'Solenoid Valves': ['ASCO', 'Rexroth', 'Parker', 'Bürkert', 'Danfoss', 'ODE', 'SMC', 'Festo', 'CKD', 'MAC', 'Norgren', 'AVENTICS', 'Atos'],
-  'Pneumatic Valves': ['ASCO', 'AVENTICS', 'SMC', 'Festo', 'AirTAC', 'CKD', 'MAC', 'Norgren', 'Parker'],
+  'Solenoid Valves': ['ASCO', 'Rexroth', 'Parker', 'Bürkert', 'Danfoss', 'ODE', 'SMC', 'Festo', 'CKD', 'Mindman', 'MAC', 'Norgren', 'AVENTICS', 'Atos'],
+  'Pneumatic Valves': ['ASCO', 'AVENTICS', 'SMC', 'Festo', 'AirTAC', 'CKD', 'Mindman', 'MAC', 'Norgren', 'Parker'],
   Cylinders: ['Festo', 'SMC', 'AirTAC', 'Parker', 'CKD', 'AVENTICS', 'Rexroth', 'Eaton', 'HYVA', 'Hengli', 'Rotork', 'Bray'],
-  Turbocharger: ['Holset', 'Garrett', 'BorgWarner', 'IHI', 'Mitsubishi', 'Cummins', 'Caterpillar'],
+  Turbocharger: ['Holset', 'Garrett', 'BorgWarner', 'IHI', 'Mitsubishi', 'Komatsu', 'Cummins', 'Caterpillar'],
   Motors: ['Rexroth', 'Kawasaki', 'Danfoss', 'Parker', 'Eaton', 'Linde', 'Nabtesco', 'KYB', 'Doosan', 'Bonfiglioli', 'Comer', 'White', 'M+S Hydraulic', 'Hägglunds', 'Staffa', 'SAI', 'Poclain'],
   'Process Control Valves': ['ABB', 'Siemens', 'Fisher', 'GO Switch'],
   'Industrial Instruments': ['Rosemount', 'Emerson', 'Endress+Hauser', 'Yokogawa', 'Siemens', 'ABB', 'Krohne', 'Honeywell']
 };
+
 
