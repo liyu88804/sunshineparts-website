@@ -27,7 +27,7 @@ const staticPages = [
   ['/terms', '0.2', 'yearly']
 ];
 
-const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Turbocharger', 'Motors'];
+const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Process Control Valves', 'Turbocharger', 'Motors'];
 
 const seen = new Set();
 const productUrls = productsWithImages
