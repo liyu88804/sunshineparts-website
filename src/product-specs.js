@@ -88,6 +88,126 @@ export const PRODUCT_SPECS = {
     ['Working pressure', '0.15–1.0 MPa (1.5–10 bar)'],
     ['Working medium', 'Air filtered through 40 μm element'],
     ['Cushioning', 'Adjustable both ends']
+  ],
+
+  // Wind power line-up. Values are typical configuration ranges for each power class — they are
+  // reference figures, not a published data sheet, so every page repeats "confirm at quotation".
+  '10kwhawt': [
+    ['Rated power', '10 kW at 11 m/s'],
+    ['Rotor diameter', '7.8 m'],
+    ['Rotor type', 'Three-blade, upwind horizontal axis, fixed pitch'],
+    ['Start-up wind speed', '3.0 m/s'],
+    ['Rated wind speed', '11 m/s'],
+    ['Cut-out wind speed', '25 m/s with furling / brake'],
+    ['Generator', 'Direct-drive permanent magnet synchronous generator'],
+    ['Electrical output', 'Three-phase AC through controller; 48 / 96 / 220 V DC charging options'],
+    ['Tower', '6–12 m steel pole or lattice tower, site dependent'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  '5kwhawt': [
+    ['Rated power', '5 kW at 11 m/s'],
+    ['Rotor diameter', '5.6 m'],
+    ['Rotor type', 'Three-blade, upwind horizontal axis, fixed pitch'],
+    ['Start-up wind speed', '3.0 m/s'],
+    ['Rated wind speed', '11 m/s'],
+    ['Cut-out wind speed', '25 m/s with furling / brake'],
+    ['Generator', 'Direct-drive permanent magnet synchronous generator'],
+    ['Electrical output', 'Three-phase AC through controller; 48 / 96 / 220 V DC charging options'],
+    ['Tower', '6–9 m steel pole tower, site dependent'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  '20kwhawt': [
+    ['Rated power', '20 kW at 11 m/s'],
+    ['Rotor diameter', '10 m'],
+    ['Rotor type', 'Three-blade, upwind horizontal axis, fixed pitch'],
+    ['Start-up wind speed', '3.0 m/s'],
+    ['Rated wind speed', '11 m/s'],
+    ['Cut-out wind speed', '25 m/s with furling / brake'],
+    ['Generator', 'Direct-drive permanent magnet synchronous generator'],
+    ['Electrical output', 'Three-phase AC 380 / 400 V through controller, grid-tie or off-grid'],
+    ['Tower', '12–18 m steel pole or lattice tower, site dependent'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  '50kwhawt': [
+    ['Rated power', '50 kW at 12 m/s'],
+    ['Rotor diameter', '15 m'],
+    ['Rotor type', 'Three-blade, upwind horizontal axis, fixed pitch'],
+    ['Start-up wind speed', '3.0 m/s'],
+    ['Rated wind speed', '12 m/s'],
+    ['Cut-out wind speed', '25 m/s with pitch / brake control'],
+    ['Generator', 'Permanent magnet synchronous generator'],
+    ['Electrical output', 'Three-phase AC 380 / 400 V 50 Hz, grid-tie controller'],
+    ['Tower', '18–30 m lattice or tube tower, site dependent'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  'htypevawt': [
+    ['Rated power', '3–10 kW depending on model'],
+    ['Rotor diameter', '3.0 m'],
+    ['Rotor height', '3.5 m'],
+    ['Rotor type', 'H-type vertical axis, three straight blades, omnidirectional'],
+    ['Start-up wind speed', '2.5 m/s'],
+    ['Rated wind speed', '10 m/s'],
+    ['Cut-out wind speed', '25 m/s'],
+    ['Generator', 'Permanent magnet synchronous generator, low speed'],
+    ['Electrical output', 'Three-phase AC through controller; DC battery charging available'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  'helicalvawt': [
+    ['Rated power', '1–3 kW depending on model'],
+    ['Rotor diameter', '2.2 m'],
+    ['Rotor height', '2.8 m'],
+    ['Rotor type', 'Helical (twisted) blade vertical axis, omnidirectional'],
+    ['Start-up wind speed', '2.5 m/s'],
+    ['Rated wind speed', '10 m/s'],
+    ['Cut-out wind speed', '25 m/s'],
+    ['Generator', 'Permanent magnet synchronous generator, low speed'],
+    ['Noise', 'Low-noise spiral blade profile for residential areas'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  '5kwvawtmppt': [
+    ['System rated power', '5 kW wind turbine input'],
+    ['Rotor type', 'Vertical axis, omnidirectional, no yaw system required'],
+    ['Controller', 'MPPT wind charge controller with dump load'],
+    ['Battery bank', '48 V DC, capacity sized to load profile'],
+    ['Inverter', 'Off-grid inverter, 220 / 230 V AC output'],
+    ['Hybrid input', 'Solar PV can be paralleled on the same battery bank'],
+    ['Start-up wind speed', '2.5 m/s'],
+    ['Rated wind speed', '10 m/s'],
+    ['Typical loads', 'Lighting, refrigerator, TV, washing machine, small pump'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
+  ],
+  '110kwvawt': [
+    ['Rated power', '1 / 2 / 3 / 5 / 10 kW models'],
+    ['Rotor type', 'Vertical axis, omnidirectional, modular blade set'],
+    ['Generator', 'Permanent magnet synchronous generator'],
+    ['Start-up wind speed', '2.5 m/s'],
+    ['Rated wind speed', '10–11 m/s'],
+    ['Cut-out wind speed', '25 m/s'],
+    ['Electrical output', 'Three-phase AC through controller; DC charging available'],
+    ['Mounting', 'Ground pole, rooftop frame or tower, model dependent'],
+    ['Specification status', 'Series reference values — final values confirmed at quotation']
+  ],
+  '500w5kwpmsg': [
+    ['Rated power', '500 W / 1 kW / 2 kW / 3 kW / 5 kW'],
+    ['Generator type', 'Axial flux, coreless (ironless) permanent magnet generator'],
+    ['Phase', 'Three-phase AC'],
+    ['Rated speed', '200–500 rpm, model dependent'],
+    ['Feature', 'Low RPM, high torque, low cogging for small wind rotors'],
+    ['Cooling', 'Natural air cooling, no external fan'],
+    ['Mounting', 'Flange or foot mounting with shaft coupling'],
+    ['Maintenance', 'Bearing service only, no brushes or slip rings'],
+    ['Specification status', 'Series reference values — final values confirmed at quotation']
+  ],
+  'discpmdg': [
+    ['Generator type', 'Disc-type permanent magnet generator, direct drive'],
+    ['Rated power', '1–10 kW depending on model'],
+    ['Phase', 'Three-phase AC'],
+    ['Rated speed', '100–300 rpm, low-speed rotor coupling'],
+    ['Construction', 'Finned aluminium housing, sealed terminal box'],
+    ['Cooling', 'Natural air cooling through housing fins'],
+    ['Mounting', 'Foot-mounted with keyed shaft'],
+    ['Application', 'Wind turbine integration and low-speed direct drive systems'],
+    ['Specification status', 'Reference configuration — final values confirmed at quotation']
   ]
 };
 
