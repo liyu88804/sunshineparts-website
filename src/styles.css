@@ -382,3 +382,15 @@ button,a,input,textarea{min-width:0}
 .structured-footer-brand img{width:auto;height:44px}
 .structured-footer-brand .brand-wordmark{font-size:20px}
 @media(max-width:720px){.structured-footer-brand img{height:38px}.structured-footer-brand .brand-wordmark{font-size:18px}}
+
+/* ===== Floating Inquiry / WhatsApp actions: stronger visibility ===== */
+.global-float-actions{right:24px;bottom:24px;gap:12px;z-index:70}
+.global-float-actions a,.global-float-actions button{min-height:58px;padding:0 26px!important;gap:11px;border-radius:11px!important;font:800 14px/1 system-ui,sans-serif!important;letter-spacing:.01em;box-shadow:0 4px 0 #06172b26,0 18px 36px #06172b3d!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.global-float-actions a svg,.global-float-actions button svg{width:19px;height:19px;stroke-width:2.4;flex:0 0 auto}
+.global-inquiry-float{border:2px solid #fff!important;background:linear-gradient(180deg,#ffa72f,#ec7c12)!important;color:#08131f!important;box-shadow:0 4px 0 #a9530a66,0 18px 36px #f28c2859!important}
+.global-whatsapp-float{border:2px solid #ffffffd6!important;background:linear-gradient(180deg,#1cae70,#0d6b44)!important;color:#fff!important;box-shadow:0 4px 0 #073c26,0 18px 36px #0a5c3c59!important}
+.global-float-actions a:hover,.global-float-actions button:hover{transform:translateY(-3px) scale(1.015);filter:brightness(1.08)}
+.global-float-actions a:active,.global-float-actions button:active{transform:translateY(0) scale(.995)}
+.global-float-actions a:focus-visible,.global-float-actions button:focus-visible{outline:3px solid #ffd089;outline-offset:3px}
+@media(max-width:720px){.global-float-actions{right:12px;bottom:14px;gap:9px}.global-float-actions a,.global-float-actions button{min-height:52px;padding:0 19px!important;font-size:13.5px!important;border-radius:10px!important}}
+@media(max-width:420px){.global-float-actions a,.global-float-actions button{min-height:50px;padding:0 16px!important;font-size:13px!important}}
