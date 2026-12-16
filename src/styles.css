@@ -403,3 +403,14 @@ button,a,input,textarea{min-width:0}
   .global-float-actions a:hover,.global-float-actions button:hover{transform:none;filter:brightness(1.06)}
   .global-float-actions a:active,.global-float-actions button:active{transform:translateY(1px)}
 }
+
+/* ===== Family brand coverage strip ===== */
+.family-brands{max-width:1280px;margin:0 auto 16px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 16px;background:#fff;border:1px solid #dbe4ec;border-left:3px solid #e87524;border-radius:6px}
+.family-brands-label{flex:0 0 auto;color:#b7600f;font:800 10px/1.2 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.family-brand-list{display:flex;flex-wrap:wrap;gap:6px}
+.brand-chip{padding:5px 9px;border:1px solid #d7e0e8;background:#f6f9fc;color:#1c2b38;font-size:12px;font-weight:700;border-radius:3px;transition:border-color .16s ease,color .16s ease,background .16s ease}
+.brand-chip:hover{border-color:#f28c28;color:#a9530a;background:#fff6ec}
+.family-brands.compact{margin:11px 0 0;padding:0;border:0;background:none;gap:9px;align-items:flex-start}
+.family-brands.compact .family-brands-label{font-size:9.5px;padding-top:4px}
+.family-brands.compact .brand-chip{font-size:11px;font-weight:600;padding:3px 7px;background:#fff}
+@media(max-width:720px){.family-brands{margin:0 16px 14px;padding:10px 12px;gap:8px}.family-brands-label{font-size:9px}.brand-chip{font-size:11px;padding:4px 7px}.family-brands.compact{margin:10px 0 0;padding:0;border:0;background:none}}
