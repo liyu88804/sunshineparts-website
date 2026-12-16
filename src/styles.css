@@ -408,8 +408,13 @@ button,a,input,textarea{min-width:0}
 .family-brands{max-width:1280px;margin:0 auto 16px;display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 16px;background:#fff;border:1px solid #dbe4ec;border-left:3px solid #e87524;border-radius:6px}
 .family-brands-label{flex:0 0 auto;color:#b7600f;font:800 10px/1.2 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .family-brand-list{display:flex;flex-wrap:wrap;gap:6px}
-.brand-chip{padding:5px 9px;border:1px solid #d7e0e8;background:#f6f9fc;color:#1c2b38;font-size:12px;font-weight:700;border-radius:3px;transition:border-color .16s ease,color .16s ease,background .16s ease}
+.brand-chip{padding:5px 9px;border:1px solid #d7e0e8;background:#f6f9fc;color:#1c2b38;font-size:12px;font-weight:700;border-radius:3px;transition:border-color .16s ease,color .16s ease,background .16s ease;display:inline-flex;align-items:center;gap:4px;text-decoration:none;cursor:pointer}
 .brand-chip:hover{border-color:#f28c28;color:#a9530a;background:#fff6ec}
+.brand-chip.active,.brand-chip.active:hover{border-color:#e87524;background:#e87524;color:#fff}
+.brand-chip:focus-visible{outline:2px solid #f28c28;outline-offset:2px}
+.active-brand-note{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:3px;background:#fdf1e4;border:1px solid #f6cba5;color:#a9530a;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.active-brand-note a{color:#a9530a;text-decoration:none;font-size:13px;line-height:1;padding:0 1px}
+.active-brand-note a:hover{color:#7c3a05}
 .family-brands.compact{margin:11px 0 0;padding:0;border:0;background:none;gap:9px;align-items:flex-start}
 .family-brands.compact .family-brands-label{font-size:9.5px;padding-top:4px}
 .family-brands.compact .brand-chip{font-size:11px;font-weight:600;padding:3px 7px;background:#fff}
