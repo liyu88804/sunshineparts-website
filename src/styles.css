@@ -394,3 +394,12 @@ button,a,input,textarea{min-width:0}
 .global-float-actions a:focus-visible,.global-float-actions button:focus-visible{outline:3px solid #ffd089;outline-offset:3px}
 @media(max-width:720px){.global-float-actions{right:12px;bottom:14px;gap:9px}.global-float-actions a,.global-float-actions button{min-height:52px;padding:0 19px!important;font-size:13.5px!important;border-radius:10px!important}}
 @media(max-width:420px){.global-float-actions a,.global-float-actions button{min-height:50px;padding:0 16px!important;font-size:13px!important}}
+
+/* ===== Mobile: Inquiry / WhatsApp as a persistent bottom bar ===== */
+@media(max-width:620px){
+  body{padding-bottom:80px}
+  .global-float-actions{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:45;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:9px;margin:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));background:#06172bf2;border-top:1px solid #ffffff2b;box-shadow:0 -8px 24px #06172b4d;backdrop-filter:blur(8px)}
+  .global-float-actions a,.global-float-actions button{flex:1 1 0;min-width:0;min-height:50px;padding:0 8px!important;font-size:13px!important;border-radius:8px!important;justify-content:center;box-shadow:0 2px 0 #06172b40!important;border-width:1px!important;letter-spacing:.01em}
+  .global-float-actions a:hover,.global-float-actions button:hover{transform:none;filter:brightness(1.06)}
+  .global-float-actions a:active,.global-float-actions button:active{transform:translateY(1px)}
+}
