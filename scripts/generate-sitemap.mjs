@@ -27,7 +27,7 @@ const staticPages = [
   ['/terms', '0.2', 'yearly']
 ];
 
-const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Process Control Valves', 'Turbocharger', 'Motors'];
+const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Process Control Valves', 'Industrial Instruments', 'Turbocharger', 'Motors'];
 
 const seen = new Set();
 const productUrls = productsWithImages
@@ -54,3 +54,4 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 
 writeFileSync(resolve(root, 'public/sitemap.xml'), xml, 'utf8');
 console.log(`sitemap.xml written: ${entries.length} urls (${productUrls.length} product pages)`);
+

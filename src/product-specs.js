@@ -173,9 +173,83 @@ export const PRODUCT_SPECS = {
     ['Working pressure', '0.15–1.0 MPa (1.5–10 bar)'],
     ['Working medium', 'Air filtered through 40 μm element'],
     ['Cushioning', 'Adjustable both ends']
+  ],
+  // Instrumentation — radar level, pressure, temperature, flow
+  rosemount1208: [
+    ['Measuring principle', '80 GHz FMCW non-contacting radar'],
+    ['Measuring range', 'Up to 15 m'],
+    ['Reference accuracy', '±2 mm'],
+    ['Functions', 'Level, open-channel flow, Smart Echo Supervision'],
+    ['Process connection', 'Threaded; confirm size and material at order'],
+    ['Enclosure protection', 'IP66 / IP68']
+  ],
+  rosemount2088g: [
+    ['Type', 'Gauge pressure transmitter'],
+    ['Pressure ranges', '−14.7 to 30 / 150 / 800 / 4,000 / 10,000 psig (five range codes)'],
+    ['Output', '4–20 mA with HART communication'],
+    ['Local display', 'Optional LCD with local operator interface'],
+    ['Process connection', '1/2 NPT male, G1/2 male, or flange (optional)'],
+    ['Mounting', 'Direct mount or bracket mount']
+  ],
+  rosemount21202130: [
+    ['Type', 'Vibrating fork liquid level switch'],
+    ['Function', 'High and low level alarm, overflow and pump dry-run protection'],
+    ['Switching delay', 'Adjustable, to avoid false alarm from liquid agitation'],
+    ['Diagnostics', 'Continuous self-check with LED status (normal / alarm / fault)'],
+    ['Installation', 'Top or side mounted, threaded or flanged'],
+    ['Output', 'Relay / switch contact; confirm variant at order']
+  ],
+  rosemount3051sf: [
+    ['Type', 'Integral differential pressure flowmeter'],
+    ['Primary element', 'Annubar averaging pitot (3051SFA) or compact orifice (3051SFC)'],
+    ['Accuracy', 'Up to ±0.75% of flow rate'],
+    ['Turndown', 'Up to 14:1'],
+    ['Output', '4–20 mA with HART communication'],
+    ['Media', 'Steam, gas and liquid'],
+    ['Compensation', 'Optional pressure and temperature compensation for mass flow']
+  ],
+  rosemount5300: [
+    ['Measuring principle', 'Guided wave radar (TDR), time of flight'],
+    ['Measured values', 'Level and interface (for example oil/water, hydrocarbon/water)'],
+    ['Process temperature', '−196 to 400 °C (configuration dependent)'],
+    ['Process pressure', 'Full vacuum to 345 bar (configuration dependent)'],
+    ['Probe types', 'Rod, cable or coaxial probe'],
+    ['Output', '4–20 mA with HART communication'],
+    ['Diagnostics', 'Echo strength and signal quality monitoring']
+  ],
+  rosemount5408: [
+    ['Measuring principle', '26 GHz FMCW non-contacting radar'],
+    ['Media', 'Liquids, slurries and bulk solids'],
+    ['Safety option', '5408:SIS, SIL 2/3 capable'],
+    ['Output', '4–20 mA with HART; optional FOUNDATION Fieldbus or WirelessHART'],
+    ['Process conditions', 'Tolerant of vapour, dust, foam and surface agitation'],
+    ['Mounting', 'Flanged or threaded, horn or lens antenna']
+  ],
+  rosemount644: [
+    ['Type', 'Temperature transmitter: head-mount, field-mount or DIN rail'],
+    ['Input', 'RTD and thermocouple'],
+    ['Output', '4–20 mA with HART communication'],
+    ['Sensor matching', 'Compatible with a range of RTD and thermocouple types'],
+    ['Diagnostics', 'Sensor drift alert, open and short circuit detection'],
+    ['Display', 'Optional integral LCD']
+  ],
+  rosemount8600d: [
+    ['Measuring principle', 'Karman vortex shedding'],
+    ['Media', 'Steam, gas and liquid'],
+    ['Moving parts', 'None'],
+    ['Temperature range', 'Wide process temperature range; confirm sensor and liner selection'],
+    ['Output', '4–20 mA and pulse with HART; confirm variant at order'],
+    ['Application', 'Utility and industrial flow measurement']
+  ],
+  rosemount8750w: [
+    ['Measuring principle', 'Electromagnetic induction (Faraday law)'],
+    ['Accuracy', '±0.5% of rate ±1 mm/s'],
+    ['Output', '4–20 mA with HART communication'],
+    ['Media', 'Conductive liquids, water and wastewater'],
+    ['Line size', 'DN15 and above; confirm at order'],
+    ['Lining and electrodes', 'Selected to suit the medium']
   ]
 };
-
 const specKey = (model) => String(model || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export const specsForModel = (model) => PRODUCT_SPECS[specKey(model)] || [];
