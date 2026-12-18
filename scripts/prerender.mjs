@@ -379,7 +379,9 @@ function writePage(urlPath, lang, bodyHtml) {
 const written = [];
 for (const lang of LANGUAGE_CODES) {
   await loadLanguage(lang);
-  const paths = lang === DEFAULT_LANGUAGE ? [...STATIC_PATHS, ...productPaths] : STATIC_PATHS;
+  // Product pages are rendered in every language: a localized catalog that only exists after JavaScript
+  // runs is invisible to search, and the alternates in each page's head already point at all of them.
+  const paths = [...STATIC_PATHS, ...productPaths];
   for (const urlPath of paths) {
     const full = withLang(lang, urlPath);
     let body = '';

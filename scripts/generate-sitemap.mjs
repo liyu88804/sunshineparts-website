@@ -42,12 +42,14 @@ const urlEntry = (path, priority, changefreq) =>
 
 const entries = [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(path, priority, changefreq)),
-  // Non-English home and catalog pages live under a real path prefix.
-  ...LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) =>
-    staticPages.slice(0, 3).map(([path, priority, changefreq]) => urlEntry(withLang(code, path), '0.5', changefreq))
-  ),
   ...families.map((family) => urlEntry(`/products?family=${encodeURIComponent(family)}`, '0.7', 'weekly')),
-  ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly'))
+  ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly')),
+  // Every language ships the same page set under a real path prefix, so the localized URLs are listed
+  // too — each page already carries its own hreflang cluster in the head.
+  ...LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
+    ...staticPages.map(([path, priority, changefreq]) => urlEntry(withLang(code, path), priority, changefreq)),
+    ...productUrls.map((path) => urlEntry(withLang(code, path), '0.5', 'monthly'))
+  ])
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
