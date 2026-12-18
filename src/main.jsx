@@ -4,6 +4,7 @@ import { BrowserRouter, Link as RouterLink, useLocation, useNavigate } from 'rea
 import { ArrowUpRight, Menu, Search, X, Upload, MessageCircle, ShieldCheck, Crosshair, Boxes, Globe2, ChevronDown } from 'lucide-react';
 import { productsWithImages, families, familyBrands, hydrateCatalog, isCatalogComplete } from './catalog.js';
 import { applyRouteMeta, isKnownRoute } from './seo.js';
+import { POSTS, postBySlug, postHref } from './blog.js';
 import { specsForModel } from './product-specs.js';
 import { initAnalytics, trackPageView, trackEvent } from './analytics.js';
 import { DEFAULT_LANGUAGE, productPath, productSlugOf, slugifyModel, splitLang, withLang } from './routing.js';
@@ -453,7 +454,7 @@ const STRUCTURED_PAGE_DATA = {
 };
 
 function StructuredFooter() {
-  return <footer className="structured-footer"><div className="structured-footer-brand"><img src="/assets/images/sunshine-parts-mark.png" alt="SUNSHINE PARTS logo" /><span className="brand-wordmark"><em>SUNSHINE</em> PARTS</span><p>Hydraulic and pneumatic component sourcing for global machinery buyers.</p></div><div><b>Explore</b><Link to="/products">Products</Link><Link to="/solutions">Solutions</Link><Link to="/industries">Industries</Link><Link to="/cases">Application pathways</Link></div><div><b>Quality &amp; support</b><Link to="/about">About Us</Link><Link to="/certifications">Quality information</Link><Link to="/contact">Contact Us</Link><Link to="/quote">Request a Quote</Link></div><div><b>Direct contact</b><a href="mailto:wxldpack@gmail.com">wxldpack@gmail.com</a><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">+86 133 8223 0654</a><a href={WECHAT_LINK} target="_blank" rel="noreferrer">WeChat</a><small>Use the model, quantity and destination when possible.</small></div></footer>;
+  return <footer className="structured-footer"><div className="structured-footer-brand"><img src="/assets/images/sunshine-parts-mark.png" alt="SUNSHINE PARTS logo" /><span className="brand-wordmark"><em>SUNSHINE</em> PARTS</span><p>Hydraulic and pneumatic component sourcing for global machinery buyers.</p></div><div><b>Explore</b><Link to="/products">Products</Link><Link to="/solutions">Solutions</Link><Link to="/industries">Industries</Link><Link to="/blog">Buyer notes</Link><Link to="/cases">Application pathways</Link></div><div><b>Quality &amp; support</b><Link to="/about">About Us</Link><Link to="/certifications">Quality information</Link><Link to="/contact">Contact Us</Link><Link to="/quote">Request a Quote</Link></div><div><b>Direct contact</b><a href="mailto:wxldpack@gmail.com">wxldpack@gmail.com</a><a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">+86 133 8223 0654</a><a href={WECHAT_LINK} target="_blank" rel="noreferrer">WeChat</a><small>Use the model, quantity and destination when possible.</small></div></footer>;
 }
 
 function ProfessionalExtras({ type, data, openInquiry, t }) {
@@ -521,6 +522,15 @@ function LegalPage({ type, language, setLanguage, t }) {
 
 function NotFoundPage({ language, setLanguage, t }) {
   return <div className="site-shell"><SiteHeader language={language} setLanguage={setLanguage} t={t} /><main className="standalone-page"><section className="standalone-hero"><div className="eyebrow amber"><span></span> 404 / PAGE NOT FOUND</div><h1>This page is not<br /><em>in the catalog.</em></h1><p>The address may have changed. Start from the product catalog, or send us the model and we will point you to the right page.</p><div className="standalone-actions"><Link className="button primary" to="/products">{t.explore} <ArrowUpRight size={17} /></Link><Link className="button secondary" to="/quote">{t.quote} <MessageCircle size={17} /></Link></div></section></main></div>;
+}
+
+function BlogIndexPage({ language, setLanguage, t }) {
+  return <div className="site-shell"><SiteHeader language={language} setLanguage={setLanguage} t={t} /><main className="blog-page"><section className="blog-hero"><div className="eyebrow amber"><span></span> BUYER NOTES</div><h1>What buyers ask<br /><em>before they order.</em></h1><p>Short, practical notes on identifying a component, checking whether a replacement fits and preparing a quotation request. Written from sourcing work, not from a keyword list.</p></section><section className="blog-list">{POSTS.map((post) => <article className="blog-card" key={post.slug}><div className="blog-card-meta"><span>{post.kicker}</span><time dateTime={post.date}>{post.date}</time></div><h2><Link to={postHref(post)}>{post.title}</Link></h2><p>{post.description}</p><Link className="text-action" to={postHref(post)}>Read the note <ArrowUpRight size={15} /></Link></article>)}</section></main><StructuredFooter /></div>;
+}
+
+function BlogPostPage({ post, language, setLanguage, t }) {
+  const others = POSTS.filter((item) => item.slug !== post.slug).slice(0, 2);
+  return <div className="site-shell"><SiteHeader language={language} setLanguage={setLanguage} t={t} /><main className="blog-post"><div className="detail-breadcrumb"><Link to="/blog">Buyer notes</Link><span>›</span><strong>{post.kicker}</strong></div><article><header className="blog-post-head"><div className="blog-card-meta"><span>{post.kicker}</span><time dateTime={post.date}>{post.date}</time></div><h1>{post.title}</h1><p className="blog-post-intro">{post.intro}</p></header>{post.sections.map((section) => <section className="blog-section" key={section.heading}><h2>{section.heading}</h2>{(section.paragraphs || []).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}</section>)}<section className="blog-faq"><h2>Questions this note usually raises</h2>{post.faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={18} /></summary><p>{answer}</p></details>)}</section><section className="blog-related"><h2>Where to go next</h2><div className="blog-related-links">{post.related.map((item) => <Link className="button secondary" key={item.href} to={item.href}>{item.label} <ArrowUpRight size={15} /></Link>)}</div></section></article>{others.length > 0 && <section className="blog-more"><h2>Other notes</h2><div className="blog-list">{others.map((item) => <article className="blog-card" key={item.slug}><div className="blog-card-meta"><span>{item.kicker}</span><time dateTime={item.date}>{item.date}</time></div><h3><Link to={postHref(item)}>{item.title}</Link></h3><p>{item.description}</p></article>)}</div></section>}</main><StructuredFooter /></div>;
 }
 
 function App({ language, setLanguage }) {
@@ -741,6 +751,11 @@ function App({ language, setLanguage }) {
   }
   if (routePath === '/products/detail') return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
   if (routePath === '/products') return <ProductsPage language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath === '/blog') return <BlogIndexPage language={language} setLanguage={setLanguage} t={t} />;
+  if (routePath.startsWith('/blog/')) {
+    const post = postBySlug(routePath.slice('/blog/'.length));
+    return post ? <BlogPostPage post={post} language={language} setLanguage={setLanguage} t={t} /> : <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
+  }
   if (routePath === '/quote') return <QuotePage language={language} setLanguage={setLanguage} t={t} />;
   if (['/about','/solutions','/discover','/industries','/cases','/certifications','/contact'].includes(routePath)) return <StructuredPage type={routePath.slice(1)} language={language} setLanguage={setLanguage} t={t} />;
   if (routePath === '/privacy' || routePath === '/terms') return <LegalPage type={routePath.slice(1)} language={language} setLanguage={setLanguage} t={t} />;

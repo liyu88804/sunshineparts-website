@@ -141,6 +141,7 @@ const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 const STATIC_PATHS = [
   '/',
   '/products',
+  '/blog',
   '/quote',
   '/about',
   '/solutions',
@@ -155,6 +156,9 @@ const STATIC_PATHS = [
 const productPaths = productsWithImages.map((item) =>
   String(item.model || '').trim() ? `/products/detail/${productSlugOf(item)}` : `/products/item/${productSlugOf(item)}`
 );
+
+const { POSTS } = await import(asUrl('src/blog.js'));
+const blogPaths = POSTS.map((post) => `/blog/${post.slug}`);
 
 // Slug → record, so the structured data describes the same product the page shows.
 const productBySlug = new Map();
@@ -201,7 +205,26 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
   const href = (path) => `${SITE_URL}${withLang(lang, path)}`;
   const crumbs = [{ name: 'Home', url: href('/') }];
 
-  if (meta.path !== '/') crumbs.push({ name: PAGE_LABELS[meta.path] || 'Catalog', url: href(meta.path) });
+  if (meta.path !== '/' && meta.path.startsWith('/blog/')) {
+    crumbs.push({ name: 'Buyer notes', url: href('/blog') });
+    crumbs.push({ name: meta.title.replace(/\s*\|.*$/, ''), url: canonical });
+    const post = POSTS.find((entry) => `/blog/${entry.slug}` === meta.path);
+    if (post) {
+      graph.push({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.date,
+        mainEntityOfPage: canonical,
+        image: [absoluteImage('/assets/images/homepage-banner-01.jpg')],
+        author: { '@type': 'Organization', name: 'SUNSHINE PARTS', url: SITE_URL },
+        publisher: { '@type': 'Organization', name: 'Sunshinepower (Wuxi) Co., Ltd.', url: SITE_URL }
+      });
+    }
+  } else if (meta.path !== '/') {
+    crumbs.push({ name: PAGE_LABELS[meta.path] || 'Catalog', url: href(meta.path) });
+  }
 
   const isProduct = meta.path.startsWith('/products/detail/') || meta.path.startsWith('/products/item/');
   let product = null;
@@ -381,7 +404,7 @@ for (const lang of LANGUAGE_CODES) {
   await loadLanguage(lang);
   // Product pages are rendered in every language: a localized catalog that only exists after JavaScript
   // runs is invisible to search, and the alternates in each page's head already point at all of them.
-  const paths = [...STATIC_PATHS, ...productPaths];
+  const paths = [...STATIC_PATHS, ...blogPaths, ...productPaths];
   for (const urlPath of paths) {
     const full = withLang(lang, urlPath);
     let body = '';

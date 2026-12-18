@@ -13,9 +13,13 @@ const SITE = 'https://www.sphyd.com';
 const today = new Date().toISOString().slice(0, 10);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
+const { POSTS } = await import('../src/blog.js');
+const blogPaths = POSTS.map((post) => `/blog/${post.slug}`);
+
 const staticPages = [
   ['/', '1.0', 'weekly'],
   ['/products', '0.9', 'weekly'],
+  ['/blog', '0.8', 'weekly'],
   ['/quote', '0.8', 'monthly'],
   ['/about', '0.6', 'monthly'],
   ['/solutions', '0.6', 'monthly'],
@@ -43,11 +47,13 @@ const urlEntry = (path, priority, changefreq) =>
 const entries = [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(path, priority, changefreq)),
   ...families.map((family) => urlEntry(`/products?family=${encodeURIComponent(family)}`, '0.7', 'weekly')),
+  ...blogPaths.map((path) => urlEntry(path, '0.7', 'monthly')),
   ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly')),
   // Every language ships the same page set under a real path prefix, so the localized URLs are listed
   // too — each page already carries its own hreflang cluster in the head.
   ...LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
     ...staticPages.map(([path, priority, changefreq]) => urlEntry(withLang(code, path), priority, changefreq)),
+    ...blogPaths.map((path) => urlEntry(withLang(code, path), '0.5', 'monthly')),
     ...productUrls.map((path) => urlEntry(withLang(code, path), '0.5', 'monthly'))
   ])
 ];

@@ -4,6 +4,7 @@
 
 import { descriptionFor } from './i18n/description.js';
 import { productsWithImages } from './catalog.js';
+import { postBySlug } from './blog.js';
 import { DEFAULT_LANGUAGE, LANGUAGE_CODES, productSlugOf, splitLang, withLang } from './routing.js';
 
 export const SITE_URL = 'https://www.sphyd.com';
@@ -55,6 +56,11 @@ const STATIC_META = {
     title: `Contact ${BRAND} · Email, WhatsApp, Quotation`,
     description: 'Contact SUNSHINE PARTS by email or WhatsApp, or send an inquiry with the model, quantity and destination.'
   },
+  '/blog': {
+    title: `Buyer notes · Model matching and replacement sourcing | ${BRAND}`,
+    description:
+      'Short practical notes on identifying hydraulic, pneumatic and process components: nameplates, fit details, flowmeter selection and preparing a quotation request.'
+  },
   '/privacy': {
     title: `Privacy Policy | ${BRAND}`,
     description: 'How SUNSHINE PARTS collects and uses inquiry information submitted through this website.'
@@ -102,6 +108,18 @@ function resolveMeta(pathname, search = '') {
   if (clean.startsWith('/products/item/')) {
     const meta = productMeta(clean.slice('/products/item/'.length));
     if (meta) return { ...meta, lang };
+  }
+
+  if (clean.startsWith('/blog/')) {
+    const post = postBySlug(clean.slice('/blog/'.length));
+    if (post) {
+      return {
+        title: `${post.title} | ${BRAND}`,
+        description: post.description,
+        path: `/blog/${post.slug}`,
+        lang
+      };
+    }
   }
 
   // Legacy query-string URLs keep working until they are redirected client side.
@@ -183,7 +201,9 @@ export function applyRouteMeta(pathname, search = '') {
 
 // Called with the language prefix already stripped by the router.
 export function isKnownRoute(pathname) {
-  return Boolean(STATIC_META[pathname]) || pathname === '/products/detail';
+  if (STATIC_META[pathname] || pathname === '/products/detail') return true;
+  if (pathname.startsWith('/blog/')) return Boolean(postBySlug(pathname.slice('/blog/'.length)));
+  return false;
 }
 
 export { resolveMeta };

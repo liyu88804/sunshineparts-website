@@ -13,6 +13,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -118,6 +124,24 @@
     <loc>https://www.sphyd.com/products?family=Motors</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
@@ -4165,6 +4189,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/es/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/es/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -4217,6 +4247,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/es/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/es/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/es/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/es/products/detail/k5v80</loc>
@@ -8263,6 +8311,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/pt/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/pt/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -8315,6 +8369,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/pt/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/pt/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/pt/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/pt/products/detail/k5v80</loc>
@@ -12361,6 +12433,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/fr/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/fr/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -12413,6 +12491,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/fr/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/fr/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/fr/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/fr/products/detail/k5v80</loc>
@@ -16459,6 +16555,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/ru/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/ru/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -16511,6 +16613,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ru/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ru/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ru/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/ru/products/detail/k5v80</loc>
@@ -20557,6 +20677,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/it/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/it/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -20609,6 +20735,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/it/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/it/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/it/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/it/products/detail/k5v80</loc>
@@ -24655,6 +24799,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/de/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/de/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -24707,6 +24857,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/de/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/de/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/de/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/de/products/detail/k5v80</loc>
@@ -28753,6 +28921,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/nl/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/nl/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -28805,6 +28979,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/nl/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/nl/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/nl/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/nl/products/detail/k5v80</loc>
@@ -32851,6 +33043,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/ar/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/ar/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -32903,6 +33101,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ar/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ar/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ar/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/ar/products/detail/k5v80</loc>
@@ -36949,6 +37165,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/ko/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/ko/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -37001,6 +37223,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ko/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ko/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ko/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/ko/products/detail/k5v80</loc>
@@ -41047,6 +41287,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/ja/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/ja/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -41099,6 +41345,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ja/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ja/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/ja/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/ja/products/detail/k5v80</loc>
@@ -45145,6 +45409,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/hi/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/hi/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -45197,6 +45467,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/hi/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/hi/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/hi/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/hi/products/detail/k5v80</loc>
@@ -49243,6 +49531,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/th/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/th/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -49295,6 +49589,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/th/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/th/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/th/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/th/products/detail/k5v80</loc>
@@ -53341,6 +53653,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/tr/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/tr/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -53393,6 +53711,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/tr/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/tr/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/tr/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/tr/products/detail/k5v80</loc>
@@ -57439,6 +57775,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/vi/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/vi/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -57491,6 +57833,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/vi/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/vi/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/vi/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/vi/products/detail/k5v80</loc>
@@ -61537,6 +61897,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/id/blog</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/id/quote</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -61589,6 +61955,24 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/id/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/id/blog/hydraulic-pump-replacement-five-details-that-decide-fit</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/id/blog/electromagnetic-flowmeter-selection-checklist</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.sphyd.com/id/products/detail/k5v80</loc>

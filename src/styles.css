@@ -438,3 +438,39 @@ button,a,input,textarea{min-width:0}
 .contact-wechat-card span{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:7px}
 .contact-wechat-card a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#07884d}
 @media(max-width:620px){.contact-wechat-card{align-items:flex-start}.contact-wechat-card img{width:88px;height:88px}}
+
+/* Buyer notes (/blog) */
+.blog-page,.blog-post{background:#f4f7f9}
+.blog-hero{background:#0b1c2c;color:#fff;padding:72px max(24px,calc((100vw - 1100px)/2)) 64px;border-bottom:6px solid var(--orange)}
+.blog-hero .eyebrow{color:#a9bbc6}
+.blog-hero h1{font:700 clamp(44px,5vw,68px)/.95 Display,Arial Narrow,sans-serif;margin:0 0 20px;color:#fff}
+.blog-hero h1 em{font-style:normal;color:var(--orange)}
+.blog-hero p{max-width:620px;color:#c3d2db;font-size:16px;margin:0}
+.blog-list{max-width:1100px;margin:0 auto;padding:56px 24px;display:grid;gap:18px}
+.blog-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 28px;box-shadow:0 8px 20px #0b1c2c10}
+.blog-card h2,.blog-card h3{margin:10px 0 12px;font:700 clamp(24px,2.4vw,32px)/1.12 Display,Arial Narrow,sans-serif;color:var(--navy)}
+.blog-card h2 a:hover,.blog-card h3 a:hover{color:#c36d17}
+.blog-card p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.blog-card-meta{display:flex;gap:14px;align-items:center;font:700 11px Consolas,monospace;letter-spacing:.08em;color:#9a5a00;text-transform:uppercase}
+.blog-card-meta time{color:#7c8f9d;letter-spacing:.04em}
+.blog-post{padding-bottom:64px}
+.blog-post .detail-breadcrumb{max-width:860px}
+.blog-post article{max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:44px 48px;box-shadow:0 10px 26px #0b1c2c12}
+.blog-post-head h1{font:700 clamp(30px,3.6vw,44px)/1.08 Display,Arial Narrow,sans-serif;color:var(--navy);margin:14px 0 16px}
+.blog-post-intro{color:#3f5468;font-size:17px;margin:0 0 8px;padding-bottom:22px;border-bottom:1px solid #e4ebf0}
+.blog-section{padding-top:26px}
+.blog-section h2{font:700 24px/1.2 Display,Arial Narrow,sans-serif;color:var(--navy);margin:0 0 12px}
+.blog-section p{color:#3d5062;font-size:15px;line-height:1.65;margin:0 0 14px}
+.blog-section ul{margin:0 0 14px;padding-left:20px;color:#3d5062;font-size:15px;line-height:1.6}
+.blog-section li{margin-bottom:8px}
+.blog-faq{padding-top:30px;margin-top:10px;border-top:1px solid #e4ebf0}
+.blog-faq h2,.blog-related h2{font:700 22px/1.2 Display,Arial Narrow,sans-serif;color:var(--navy);margin:0 0 14px}
+.blog-faq details{border:1px solid #e2e9ef;border-radius:5px;padding:12px 14px;margin-bottom:9px;background:#fbfcfd}
+.blog-faq summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+.blog-faq details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.blog-related{padding-top:30px}
+.blog-related-links{display:flex;flex-wrap:wrap;gap:10px}
+.blog-more{max-width:860px;margin:34px auto 0;padding:0}
+.blog-more h2{font:700 20px Consolas,monospace;letter-spacing:.06em;color:#61758a;text-transform:uppercase;margin:0 0 14px}
+.blog-more .blog-list{padding:0}
+@media(max-width:720px){.blog-hero{padding:44px 18px 38px}.blog-hero h1{font-size:38px}.blog-list{padding:28px 14px}.blog-card{padding:20px 18px}.blog-post article{padding:24px 18px;border-radius:0;border-left:0;border-right:0}.blog-post .detail-breadcrumb{padding:12px 14px}}
