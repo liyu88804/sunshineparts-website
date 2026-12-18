@@ -85,6 +85,6 @@ export const processControlProducts = [
   })
 ];
 
-export const processControlCategoryImage = '/assets/images/process/category/process-valves-category.webp';
+export const processControlCategoryImage = '/assets/images/process/process-valves-category.webp';
 
 

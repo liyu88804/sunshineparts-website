@@ -1,6 +1,7 @@
 // Generates public/sitemap.xml from the catalog.
 // Run after changing products:  node scripts/generate-sitemap.mjs
 
+import { categories, categoryPath } from '../src/buyer-categories.js';
 import { writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,6 @@ await hydrateCatalog();
 import { productSlugOf, withLang, LANGUAGE_CODES } from '../src/routing.js';
 
 const SITE = 'https://www.sphyd.com';
-const today = new Date().toISOString().slice(0, 10);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const { POSTS } = await import('../src/blog.js');
@@ -31,8 +31,6 @@ const staticPages = [
   ['/terms', '0.2', 'yearly']
 ];
 
-const families = ['Pumps', 'Valves', 'Solenoid Valves', 'Pneumatic Valves', 'Cylinders', 'Process Control Valves', 'Industrial Instruments', 'Turbocharger', 'Motors'];
-
 const seen = new Set();
 const productUrls = productsWithImages
   .map((item) => (String(item.model || '').trim()
@@ -42,18 +40,17 @@ const productUrls = productsWithImages
   .slice(0, 2000);
 
 const urlEntry = (path, priority, changefreq) =>
-  `  <url>\n    <loc>${SITE}${path.replace(/&/g, '&amp;')}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  `  <url>\n    <loc>${SITE}${path.replace(/&/g, '&amp;')}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 
 const entries = [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(path, priority, changefreq)),
-  ...families.map((family) => urlEntry(`/products?family=${encodeURIComponent(family)}`, '0.7', 'weekly')),
+  ...categories.map((group) => urlEntry(categoryPath(group), '0.7', 'weekly')),
   ...blogPaths.map((path) => urlEntry(path, '0.7', 'monthly')),
   ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly')),
-  // Every language ships the same page set under a real path prefix, so the localized URLs are listed
-  // too — each page already carries its own hreflang cluster in the head.
+  // Only list translations that are actually generated.
   ...LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
     ...staticPages.map(([path, priority, changefreq]) => urlEntry(withLang(code, path), priority, changefreq)),
-    ...blogPaths.map((path) => urlEntry(withLang(code, path), '0.5', 'monthly')),
+    ...blogPaths.filter((_, index) => !POSTS[index].englishOnly).map((path) => urlEntry(withLang(code, path), '0.5', 'monthly')),
     ...productUrls.map((path) => urlEntry(withLang(code, path), '0.5', 'monthly'))
   ])
 ];

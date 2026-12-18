@@ -2,6 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Product detail pages are rendered on the client; the catalog routes below are
-# the entry points we want indexed first.
 Sitemap: https://www.sphyd.com/sitemap.xml

@@ -3,6 +3,134 @@
 
 export const POSTS = [
   {
+      "slug": "k3v112dt-pilot-pump-or-main-pump",
+      "englishOnly": true,
+      "date": "2026-12-18",
+      "title": "K3V112DT pilot pump or main pump? How to specify the part",
+      "description": "A K3V112DT reference can appear in a request for the entire excavator pump or for a rear pilot pump. Identify the assembly on the parts drawing before comparing prices.",
+      "kicker": "PUMP SOURCING",
+      "intro": "A K3V112DT reference can appear in a request for the entire excavator pump or for a rear pilot pump. Identify the assembly on the parts drawing before comparing prices.",
+      "sections": [
+        {
+          "heading": "Which part does the quote cover?",
+          "paragraphs": [
+            "Start with the item number on the machine’s illustrated parts list. A complete main pump supplies the machine’s working circuits. A pilot pump supplies control flow on machines that use that arrangement. A seller may use the main pump series to describe the smaller pump it fits. That series alone leaves the supply scope open."
+          ]
+        },
+        {
+          "heading": "How can I distinguish the two requests?",
+          "paragraphs": [
+            "For a complete assembly, include the full main pump tag and a wide photo showing the regulators and rear attachments. Ask the seller to list the regulators, coupling and pilot pump individually as included or excluded. For a pilot pump, identify the smaller unit on the drawing and provide its own number, mounting pattern, drive interface and port orientation if available."
+          ]
+        },
+        {
+          "heading": "What if the tag is unreadable?",
+          "paragraphs": [
+            "Use the machine model, serial range and the OEM parts illustration. Circle the item you intend to buy and mark unclear digits with question marks. Ask for a dimensional drawing and a written explanation of any cross-reference before approving an alternative. Use existing documentation or photos taken under the site’s isolation procedures."
+          ]
+        },
+        {
+          "heading": "How do I compare two prices?",
+          "paragraphs": [
+            "Write one line for each assembly and ask both suppliers to quote the same scope, condition, quantity and delivery destination. Compare lead time, freight terms, documentation and warranty separately. A lower quote that excludes the rear pump or regulators may leave the job incomplete."
+          ]
+        }
+      ],
+      "example": "Please quote one rear pilot pump for the K3V112DT assembly shown in my parts drawing. The circled item is the requested part. Please confirm the drive and mounting details, included seals, lead time and freight to my destination.",
+      "faqs": [
+        [
+          "Which reference should I include?",
+          "Include the complete code and a clear photo of the identification plate. Mark any uncertain characters and specify the quantity and delivery destination."
+        ],
+        [
+          "How do I compare alternatives?",
+          "Ask for a line-by-line list of differences and the relevant drawings. Check them with the person responsible for the machine before accepting a substitution."
+        ]
+      ],
+      "related": [
+        {
+          "label": "K3V112DT",
+          "href": "/products/detail/k3v112dt"
+        },
+        {
+          "label": "K3V63DT",
+          "href": "/products/detail/k3v63dt"
+        },
+        {
+          "label": "K5V80",
+          "href": "/products/detail/k5v80"
+        },
+        {
+          "label": "Request a quote",
+          "href": "/quote#part=K3V112DT"
+        }
+      ]
+    },
+    {
+      "slug": "4v310-08-vs-4v310-10-solenoid-valve",
+      "englishOnly": true,
+      "date": "2026-12-18",
+      "title": "4V310-08 vs 4V310-10: what to check before ordering",
+      "description": "Keep the suffix on a 4V310 valve request. Check the body ports, mounting arrangement and coil label separately before accepting a substitute.",
+      "kicker": "VALVE SELECTION",
+      "intro": "Keep the suffix on a 4V310 valve request. Check the body ports, mounting arrangement and coil label separately before accepting a substitute.",
+      "sections": [
+        {
+          "heading": "Can I swap these two valves?",
+          "paragraphs": [
+            "Treat the two references as separate candidates until the maker’s drawings confirm the interface. In many 4V series catalogs, the last digits distinguish port options. Ask for the precise port designation and thread standard for each candidate. Similar body shapes do not settle compatibility."
+          ]
+        },
+        {
+          "heading": "Which markings matter?",
+          "paragraphs": [
+            "Photograph the body code, printed circuit symbol and coil label. The symbol identifies the switching arrangement. The coil label supplies electrical information. A photo of the plug alone cannot establish the voltage or whether the coil requires AC or DC."
+          ]
+        },
+        {
+          "heading": "What should I check on a manifold?",
+          "paragraphs": [
+            "Compare the base footprint, gasket passages, mounting hole centres and clearance for the connector. For an inline installation, compare port size and thread form on the supply, cylinder and exhaust connections. Confirm the pressure range and pilot requirements with the machine documentation."
+          ]
+        },
+        {
+          "heading": "Do I need a coil or a complete valve?",
+          "paragraphs": [
+            "For a coil, ask for the matching sleeve size, length, retention and connector. For a complete unit, specify the body code and coil specification on the same quote line. Have the responsible technician confirm the required rest position and operating conditions before substitution."
+          ]
+        }
+      ],
+      "example": "Please quote the 4V310-08 complete valve with the coil shown in the attached photo. If offering 4V310-10, please list any port, mounting or electrical differences and provide both dimensional drawings.",
+      "faqs": [
+        [
+          "Which reference should I include?",
+          "Include the complete code and a clear photo of the identification plate. Mark any uncertain characters and specify the quantity and delivery destination."
+        ],
+        [
+          "How do I compare alternatives?",
+          "Ask for a line-by-line list of differences and the relevant drawings. Check them with the person responsible for the machine before accepting a substitution."
+        ]
+      ],
+      "related": [
+        {
+          "label": "4V310-08",
+          "href": "/products/detail/4v310-08"
+        },
+        {
+          "label": "4V310-10",
+          "href": "/products/detail/4v310-10"
+        },
+        {
+          "label": "3V110-06",
+          "href": "/products/detail/3v110-06"
+        },
+        {
+          "label": "Request a quote",
+          "href": "/quote#part=4V310-08"
+        }
+      ]
+    },
+  {
     slug: 'how-to-identify-a-hydraulic-pump-from-its-nameplate',
     date: '2026-12-18',
     title: 'How to identify a hydraulic pump from its nameplate',

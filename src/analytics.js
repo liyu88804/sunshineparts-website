@@ -37,7 +37,7 @@ export function initAnalytics() {
 export function trackPageView(path) {
   if (typeof window === 'undefined') return;
   if (GA_ID && typeof window.gtag === 'function') {
-    window.gtag('event', 'page_view', { page_path: path, page_location: window.location.href });
+    window.gtag('event', 'page_view', { page_path: path, page_location: window.location.origin + path });
   }
   if (CLARITY_ID && typeof window.clarity === 'function') {
     window.clarity('set', 'path', path);
@@ -46,5 +46,7 @@ export function trackPageView(path) {
 
 export function trackEvent(name, params = {}) {
   if (typeof window === 'undefined') return;
-  if (GA_ID && typeof window.gtag === 'function') window.gtag('event', name, params);
+  if (GA_ID && typeof window.gtag === 'function') window.gtag('event', name, {
+    ...params, page_location: window.location.origin + window.location.pathname
+  });
 }

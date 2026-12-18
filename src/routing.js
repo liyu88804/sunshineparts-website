@@ -36,3 +36,8 @@ export function productSlugOf(item) {
   const model = String(item?.model || '').trim();
   return model ? slugifyModel(model) : String(item?.key || '');
 }
+// Some group variants also have their own catalog entry. Always prefer that entry.
+export function productForSlug(products, slug) {
+  return products.find(product => productSlugOf(product) === slug)
+    || products.find(product => product.variants?.some(variant => productSlugOf(variant) === slug));
+}
