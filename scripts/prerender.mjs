@@ -156,6 +156,134 @@ const productPaths = productsWithImages.map((item) =>
   String(item.model || '').trim() ? `/products/detail/${productSlugOf(item)}` : `/products/item/${productSlugOf(item)}`
 );
 
+// Slug → record, so the structured data describes the same product the page shows.
+const productBySlug = new Map();
+for (const item of productsWithImages) {
+  productBySlug.set(productSlugOf(item), item);
+  for (const variant of item.variants || []) {
+    const slug = productSlugOf(variant);
+    if (!productBySlug.has(slug)) productBySlug.set(slug, { ...item, ...variant, image: item.image, family: item.family });
+  }
+}
+
+const absoluteImage = (value) => (value ? `${SITE_URL}${String(value).startsWith('/') ? '' : '/'}${value}` : undefined);
+
+const PAGE_LABELS = {
+  '/products': 'Product catalog',
+  '/quote': 'Request a quotation',
+  '/about': 'About SUNSHINE PARTS',
+  '/solutions': 'Application solutions',
+  '/industries': 'Industries',
+  '/cases': 'Sourcing cases',
+  '/certifications': 'Quality & documentation',
+  '/contact': 'Contact',
+  '/privacy': 'Privacy policy',
+  '/terms': 'Terms of use'
+};
+
+// FAQ blocks are already visible on the page, so the questions are read back from the rendered body
+// rather than duplicated here, where the two copies would drift apart.
+function faqsFromBody(bodyHtml) {
+  const items = [];
+  const pattern = /<details[^>]*>[\s\S]{0,120}?<summary[^>]*>([\s\S]*?)<\/summary>[\s\S]{0,60}?<p[^>]*>([\s\S]*?)<\/p>/g;
+  let match = pattern.exec(bodyHtml);
+  while (match && items.length < 10) {
+    const question = unescapeText(match[1].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const answer = unescapeText(match[2].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (question && answer) items.push({ question, answer });
+    match = pattern.exec(bodyHtml);
+  }
+  return items;
+}
+
+function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
+  const graph = [];
+  const href = (path) => `${SITE_URL}${withLang(lang, path)}`;
+  const crumbs = [{ name: 'Home', url: href('/') }];
+
+  if (meta.path !== '/') crumbs.push({ name: PAGE_LABELS[meta.path] || 'Catalog', url: href(meta.path) });
+
+  const isProduct = meta.path.startsWith('/products/detail/') || meta.path.startsWith('/products/item/');
+  let product = null;
+  if (isProduct) {
+    const rawSlug = meta.path.replace('/products/detail/', '').replace('/products/item/', '');
+    product = productBySlug.get(rawSlug) || productBySlug.get(decodeURIComponent(rawSlug)) || null;
+    if (product) {
+      const family = product.family;
+      if (family) {
+        const familyCrumb = { name: family, url: href(`/products?family=${encodeURIComponent(family)}`) };
+        crumbs.splice(1, 0, familyCrumb);
+      }
+      const model = String(product.model || '').trim();
+      crumbs.push({ name: model || product.name, url: canonical });
+    }
+  }
+
+  if (crumbs.length > 1) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.url
+      }))
+    });
+  }
+
+  if (product) {
+    const model = String(product.model || '').trim();
+    const images = [product.image, ...(product.gallery || [])].filter(Boolean).map(absoluteImage).slice(0, 4);
+    const properties = [
+      model && { '@type': 'PropertyValue', name: 'Model', value: model },
+      product.family && { '@type': 'PropertyValue', name: 'Product family', value: product.family },
+      product.fit && { '@type': 'PropertyValue', name: 'Application', value: product.fit },
+      product.moq && { '@type': 'PropertyValue', name: 'Minimum order quantity', value: String(product.moq) }
+    ].filter(Boolean);
+
+    graph.push({
+      '@type': 'Product',
+      '@id': `${canonical}#product`,
+      name: model ? `${model} ${product.name}` : product.name,
+      sku: model || product.key,
+      mpn: model || undefined,
+      category: product.family,
+      description,
+      image: images.length ? images : undefined,
+      url: canonical,
+      brand: { '@type': 'Brand', name: product.brand || 'SUNSHINE PARTS' },
+      // The catalog quotes per request, so the offer states availability and seller without inventing a price.
+      offers: {
+        '@type': 'Offer',
+        url: canonical,
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: {
+          '@type': 'Organization',
+          name: 'Sunshinepower (Wuxi) Co., Ltd.',
+          url: SITE_URL,
+          email: 'wxldpack@gmail.com'
+        }
+      },
+      additionalProperty: properties.length ? properties : undefined
+    });
+  }
+
+  const faqs = meta.noindex ? [] : faqsFromBody(bodyHtml);
+  if (faqs.length >= 2) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
+    });
+  }
+
+  return graph;
+}
+
 const escapeHtml = (value = '') =>
   String(value)
     .replace(/&/g, '&amp;')
@@ -221,6 +349,12 @@ function buildPage(urlPath, lang, bodyHtml) {
   if (catalogPreload && (meta.path === '/' || meta.path === '' || meta.path.startsWith('/products'))) {
     html = html.replace('</head>', `${catalogPreload}\n  </head>`);
   }
+  const graph = structuredDataFor(meta, lang, bodyHtml, canonical, localDescription);
+  if (graph.length) {
+    // `</` is escaped so a product name can never close the script element early.
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');
+    html = html.replace('</head>', `    <script type="application/ld+json">${json}</script>\n  </head>`);
+  }
   html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
   return html;
 }
@@ -263,6 +397,14 @@ if (productsWithImages.length < 600) {
   console.error(`catalog incomplete: only ${productsWithImages.length} products`);
   process.exit(1);
 }
+
+// A real 404 document: the host serves this file with a 404 status, so an unknown address stops
+// looking like a copy of the home page to crawlers.
+const notFoundBody = translateMarkup(await render('/this-page-does-not-exist'), DEFAULT_LANGUAGE);
+const notFoundHtml = buildPage('/this-page-does-not-exist', DEFAULT_LANGUAGE, notFoundBody)
+  .replace(/<link rel="canonical"[^>]*>/, '')
+  .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />');
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
 console.log(`prerendered ${written.length} pages (${productsWithImages.length} product URLs in ${DEFAULT_LANGUAGE})`);
 

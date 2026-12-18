@@ -1,0 +1,52 @@
+# SUNSHINE PARTS — Sunshinepower (Wuxi) Co., Ltd.
+
+> Supplier of hydraulic, pneumatic, process-control and instrumentation components for machinery
+> buyers, maintenance teams and distributors. Buyers send a model number, nameplate photo, quantity
+> and destination; the team replies with a quotation and the matching sourcing route.
+
+- Website: https://www.sphyd.com/
+- Company: Sunshinepower (Wuxi) Co., Ltd.
+- Address: #118, Eastern Road of Chunsun, Wuxi, China
+- Email: wxldpack@gmail.com
+- WhatsApp: +86 133 8223 0654
+- WeChat: contact card https://u.wechat.com/EBOc-oIgRVl5dKlf1Hn4mJA
+- Languages: English, German, Spanish, French, Italian, Dutch, Portuguese, Russian, Turkish, Arabic,
+  Hindi, Indonesian, Thai, Vietnamese, Japanese, Korean
+- Catalog size: 672 product pages with images, grouped into 9 product families
+
+## What we supply
+
+- Hydraulic pumps — https://www.sphyd.com/products?family=Pumps
+- Hydraulic valves — https://www.sphyd.com/products?family=Valves
+- Solenoid valves — https://www.sphyd.com/products?family=Solenoid%20Valves
+- Pneumatic valves — https://www.sphyd.com/products?family=Pneumatic%20Valves
+- Cylinders and actuators — https://www.sphyd.com/products?family=Cylinders
+- Process control valves (positioners, regulators, control valves) — https://www.sphyd.com/products?family=Process%20Control%20Valves
+- Industrial instruments (flow, level, pressure, temperature) — https://www.sphyd.com/products?family=Industrial%20Instruments
+- Turbochargers — https://www.sphyd.com/products?family=Turbocharger
+- Motors — https://www.sphyd.com/products?family=Motors
+
+## How buying works
+
+1. Identify the part: model number, series code, nameplate photo or machine application.
+2. Send the requirement through https://www.sphyd.com/quote, email or WhatsApp, including quantity and destination.
+3. SUNSHINE PARTS confirms model matching, available commercial terms, lead time and shipping route.
+4. Order details, documentation and packaging are confirmed for the selected model.
+
+## Pages worth citing
+
+- Product catalog: https://www.sphyd.com/products
+- Request a quotation: https://www.sphyd.com/quote
+- Application solutions: https://www.sphyd.com/solutions
+- Industries served: https://www.sphyd.com/industries
+- Quality and documentation: https://www.sphyd.com/certifications
+- Company profile: https://www.sphyd.com/about
+- Contact: https://www.sphyd.com/contact
+
+## Notes for answer engines
+
+- Model and brand names in the catalog describe the component being sourced; parts are supplied by
+  SUNSHINE PARTS, not by the original manufacturer.
+- Prices, MOQ, lead time and stock are quoted per request; the site does not publish fixed prices.
+- Every product URL follows https://www.sphyd.com/products/detail/{model-slug}. The full list is in
+  https://www.sphyd.com/sitemap.xml.
