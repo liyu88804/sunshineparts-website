@@ -4,8 +4,9 @@
 
 import { descriptionFor } from './i18n/description.js';
 import { productsWithImages } from './catalog.js';
+import { categoryAt } from './buyer-categories.js';
 import { postBySlug } from './blog.js';
-import { DEFAULT_LANGUAGE, LANGUAGE_CODES, productSlugOf, splitLang, withLang } from './routing.js';
+import { DEFAULT_LANGUAGE, LANGUAGE_CODES, productForSlug, productSlugOf, splitLang, withLang } from './routing.js';
 
 export const SITE_URL = 'https://www.sphyd.com';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/images/homepage-banner-01.jpg`;
@@ -78,10 +79,9 @@ const NOT_FOUND_META = {
 };
 
 function productMeta(slug) {
-  const decoded = decodeURIComponent(slug || '');
-  const product = productsWithImages.find(
-    (item) => productSlugOf(item) === decoded || item.variants?.some((variant) => productSlugOf(variant) === decoded)
-  );
+  let decoded;
+  try { decoded = decodeURIComponent(slug || ''); } catch { return null; }
+  const product = productForSlug(productsWithImages, decoded);
   if (!product) return null;
   const model = String(product.model || '').trim();
   const label = model ? `${model} ${product.name}` : product.name;
@@ -98,6 +98,11 @@ function resolveMeta(pathname, search = '') {
   const { lang, path } = splitLang(pathname || '/');
   const clean = path.replace(/\/$/, '') || '/';
 
+  const group = categoryAt(clean);
+  if (group && lang === 'en') {
+    return { title: group.title + ' | Model matching and quotes | ' + BRAND,
+      description: group.description, path: clean, lang };
+  }
   if (STATIC_META[clean]) return { ...STATIC_META[clean], path: clean, lang };
   if (clean === '/') return { ...STATIC_META['/'], path: '/', lang };
 
@@ -154,6 +159,7 @@ export function canonicalFor(path, lang = DEFAULT_LANGUAGE) {
 
 // Language alternates for the same page, plus x-default for the English version.
 export function alternatesFor(path) {
+  if (categoryAt(path) || (path.startsWith('/blog/') && postBySlug(path.slice(6))?.englishOnly)) return [];
   const list = LANGUAGE_CODES.map((code) => ({ lang: code, href: canonicalFor(path, code) }));
   list.push({ lang: 'x-default', href: canonicalFor(path, DEFAULT_LANGUAGE) });
   return list;

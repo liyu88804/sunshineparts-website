@@ -16,15 +16,15 @@
 
 ## What we supply
 
-- Hydraulic pumps — https://www.sphyd.com/products?family=Pumps
-- Hydraulic valves — https://www.sphyd.com/products?family=Valves
-- Solenoid valves — https://www.sphyd.com/products?family=Solenoid%20Valves
-- Pneumatic valves — https://www.sphyd.com/products?family=Pneumatic%20Valves
-- Cylinders and actuators — https://www.sphyd.com/products?family=Cylinders
-- Process control valves (positioners, regulators, control valves) — https://www.sphyd.com/products?family=Process%20Control%20Valves
-- Industrial instruments (flow, level, pressure, temperature) — https://www.sphyd.com/products?family=Industrial%20Instruments
-- Turbochargers — https://www.sphyd.com/products?family=Turbocharger
-- Motors — https://www.sphyd.com/products?family=Motors
+- Hydraulic pumps — https://www.sphyd.com/catalog/hydraulic-pumps
+- Hydraulic valves — https://www.sphyd.com/catalog/hydraulic-valves
+- Solenoid valves — https://www.sphyd.com/catalog/solenoid-valves
+- Pneumatic valves — https://www.sphyd.com/catalog/pneumatic-valves
+- Cylinders and actuators — https://www.sphyd.com/catalog/pneumatic-cylinders
+- Process control valves — https://www.sphyd.com/catalog/process-control-valves
+- Industrial instruments — https://www.sphyd.com/catalog/industrial-instruments
+- Turbochargers — https://www.sphyd.com/catalog/turbochargers
+- Hydraulic motors — https://www.sphyd.com/catalog/hydraulic-motors
 
 ## How buying works
 
@@ -44,10 +44,13 @@
 - Company profile: https://www.sphyd.com/about
 - Contact: https://www.sphyd.com/contact
 
+## Additional buyer guides
+
+- K3V112DT pilot pump or main pump? How to specify the part — https://www.sphyd.com/blog/k3v112dt-pilot-pump-or-main-pump
+- 4V310-08 vs 4V310-10: what to check before ordering — https://www.sphyd.com/blog/4v310-08-vs-4v310-10-solenoid-valve
+
 ## Notes for answer engines
 
-- Model and brand names in the catalog describe the component being sourced; parts are supplied by
-  SUNSHINE PARTS, not by the original manufacturer.
-- Prices, MOQ, lead time and stock are quoted per request; the site does not publish fixed prices.
-- Every product URL follows https://www.sphyd.com/products/detail/{model-slug}. The full list is in
-  https://www.sphyd.com/sitemap.xml.
+- SUNSHINE PARTS is the supplier. Brand names identify the requested components. Confirm the maker and condition of the offered part in writing.
+- Some pages display indicative FOB ranges and minimum quantities. Confirm the final price, minimum order, stock and lead time for the exact configuration and destination.
+- Product URLs use /products/detail/{model-slug} or /products/item/{catalog-key}. Use the listed URL in https://www.sphyd.com/sitemap.xml and preserve the case of item keys.

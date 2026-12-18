@@ -4,6 +4,8 @@
 // so the first paint no longer waits for JavaScript.
 
 import fs from 'node:fs';
+import { categories, categoryPath, categoryAt, categoryFor } from '../src/buyer-categories.js';
+import { productPath, productForSlug } from '../src/routing.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -174,6 +176,7 @@ const absoluteImage = (value) => (value ? `${SITE_URL}${String(value).startsWith
 
 const PAGE_LABELS = {
   '/products': 'Product catalog',
+  '/blog': 'Buyer notes',
   '/quote': 'Request a quotation',
   '/about': 'About SUNSHINE PARTS',
   '/solutions': 'Application solutions',
@@ -222,7 +225,19 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
         publisher: { '@type': 'Organization', name: 'Sunshinepower (Wuxi) Co., Ltd.', url: SITE_URL }
       });
     }
-  } else if (meta.path !== '/') {
+  } else if (categoryAt(meta.path)) {
+    const group = categoryAt(meta.path);
+    const rows = productsWithImages.filter(item => item.family === group.family);
+    crumbs.push({ name: 'Product catalog', url: href('/products') }, { name: group.title, url: canonical });
+    graph.push({
+      '@type': 'CollectionPage', name: group.title, url: canonical, description,
+      mainEntity: { '@type': 'ItemList', numberOfItems: rows.length,
+        itemListElement: rows.map((item, index) => ({
+          '@type': 'ListItem', position: index + 1, name: item.model || item.name, url: href(productPath(item))
+        }))
+      }
+    });
+  } else if (meta.path !== '/' && !meta.path.startsWith('/products/')) {
     crumbs.push({ name: PAGE_LABELS[meta.path] || 'Catalog', url: href(meta.path) });
   }
 
@@ -234,7 +249,10 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
     if (product) {
       const family = product.family;
       if (family) {
-        const familyCrumb = { name: family, url: href(`/products?family=${encodeURIComponent(family)}`) };
+        const group = categoryFor(family);
+        const familyCrumb = lang === DEFAULT_LANGUAGE && group
+          ? { name: group.title, url: href(categoryPath(group)) }
+          : { name: 'Product catalog', url: href('/products') };
         crumbs.splice(1, 0, familyCrumb);
       }
       const model = String(product.model || '').trim();
@@ -256,7 +274,7 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
 
   if (product) {
     const model = String(product.model || '').trim();
-    const images = [product.image, ...(product.gallery || [])].filter(Boolean).map(absoluteImage).slice(0, 4);
+    const images = [...new Set([product.image, ...(product.gallery || [])].filter(Boolean))].map(absoluteImage).slice(0, 4);
     const properties = [
       model && { '@type': 'PropertyValue', name: 'Model', value: model },
       product.family && { '@type': 'PropertyValue', name: 'Product family', value: product.family },
@@ -275,19 +293,6 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
       image: images.length ? images : undefined,
       url: canonical,
       brand: { '@type': 'Brand', name: product.brand || 'SUNSHINE PARTS' },
-      // The catalog quotes per request, so the offer states availability and seller without inventing a price.
-      offers: {
-        '@type': 'Offer',
-        url: canonical,
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        seller: {
-          '@type': 'Organization',
-          name: 'Sunshinepower (Wuxi) Co., Ltd.',
-          url: SITE_URL,
-          email: 'wxldpack@gmail.com'
-        }
-      },
       additionalProperty: properties.length ? properties : undefined
     });
   }
@@ -369,7 +374,7 @@ function buildPage(urlPath, lang, bodyHtml) {
   if (alternates) html = html.replace('</head>', `${alternates}\n  </head>`);
   // Catalogue pages need the model data before they hydrate, so let the browser fetch that chunk
   // alongside the main bundle instead of waiting to discover the dynamic import.
-  if (catalogPreload && (meta.path === '/' || meta.path === '' || meta.path.startsWith('/products'))) {
+  if (catalogPreload && (meta.path === '/' || meta.path === '' || meta.path.startsWith('/products') || categoryAt(meta.path))) {
     html = html.replace('</head>', `${catalogPreload}\n  </head>`);
   }
   const graph = structuredDataFor(meta, lang, bodyHtml, canonical, localDescription);
@@ -399,19 +404,45 @@ function writePage(urlPath, lang, bodyHtml) {
   return flat;
 }
 
+// Preserve old variant bookmarks after removing the catch-all product rewrite.
+// Only real catalog variants receive a redirect. Unknown references fall through to 404.
+const aliases = new Map();
+for (const group of productsWithImages) {
+  for (const variant of group.variants || []) {
+    const slug = productSlugOf(variant);
+    const target = slug && productForSlug(productsWithImages, slug);
+    if (target && variant.model && productPath(variant) !== productPath(target)) {
+      aliases.set(productPath(variant), productPath(target));
+    }
+  }
+}
+function writeAliases(lang) {
+  for (const [source, target] of aliases) {
+    const directory = path.join(distDir, withLang(lang, source));
+    const destination = escapeHtml(withLang(lang, target));
+    fs.mkdirSync(directory, { recursive: true });
+    fs.writeFileSync(path.join(directory, 'index.html'),
+      `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>Product reference | SUNSHINE PARTS</title>` +
+      `<link rel="canonical" href="${SITE_URL}${destination}"><meta http-equiv="refresh" content="0;url=${destination}">` +
+      `</head><body><a href="${destination}">View product</a></body></html>`);
+  }
+}
+
 const written = [];
 for (const lang of LANGUAGE_CODES) {
   await loadLanguage(lang);
+  writeAliases(lang);
   // Product pages are rendered in every language: a localized catalog that only exists after JavaScript
   // runs is invisible to search, and the alternates in each page's head already point at all of them.
-  const paths = [...STATIC_PATHS, ...blogPaths, ...productPaths];
+  const paths = [...STATIC_PATHS, ...(lang === DEFAULT_LANGUAGE ? categories.map(categoryPath) : []),
+    ...blogPaths.filter((_, index) => lang === DEFAULT_LANGUAGE || !POSTS[index].englishOnly), ...productPaths];
   for (const urlPath of paths) {
     const full = withLang(lang, urlPath);
     let body = '';
     try {
       body = translateMarkup(await render(full), lang);
     } catch (error) {
-      console.warn(`render failed for ${full}: ${error.message}`);
+      throw new Error(`render failed for ${full}: ${error.message}`);
     }
     written.push(writePage(full, lang, body));
   }

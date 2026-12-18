@@ -2,14 +2,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/:lang(ar|de|es|fr|hi|id|it|ja|ko|nl|pt|ru|th|tr|vi)/products/:path*",
+      "source": "/:lang(ar|de|es|fr|hi|id|it|ja|ko|nl|pt|ru|th|tr|vi)/products/detail",
       "destination": "/index.html"
     },
     {
       "source": "/:lang(ar|de|es|fr|hi|id|it|ja|ko|nl|pt|ru|th|tr|vi)/:page(quote|about|solutions|industries|cases|certifications|contact|privacy|terms)",
       "destination": "/index.html"
     },
-    { "source": "/products/:path*", "destination": "/index.html" },
+    { "source": "/products/detail", "destination": "/index.html" },
     {
       "source": "/:page(quote|about|solutions|industries|cases|certifications|contact|privacy|terms)",
       "destination": "/index.html"
