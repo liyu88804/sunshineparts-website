@@ -16,13 +16,18 @@ const BATCH = 10000;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const args = process.argv.slice(2).filter((value) => value !== '--all');
+const args = process.argv.slice(2).filter((value) => !value.startsWith('--'));
 let urls = args;
+const onlyEnglish = process.argv.includes('--english');
 
 if (process.argv.includes('--all') || urls.length === 0) {
   const sitemap = readFileSync(resolve(root, 'public/sitemap.xml'), 'utf8');
   urls = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((match) => match[1]);
   if (process.argv.includes('--all')) console.log(`submitting ${urls.length} sitemap URLs`);
+}
+
+if (onlyEnglish) {
+  urls = urls.filter((url) => !/^https:\/\/www\.sphyd\.com\/[a-z]{2}\//.test(url));
 }
 
 if (!urls.length) {
