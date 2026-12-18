@@ -419,3 +419,22 @@ button,a,input,textarea{min-width:0}
 .family-brands.compact .family-brands-label{font-size:9.5px;padding-top:4px}
 .family-brands.compact .brand-chip{font-size:11px;font-weight:600;padding:3px 7px;background:#fff}
 @media(max-width:720px){.family-brands{margin:0 16px 14px;padding:10px 12px;gap:8px}.family-brands-label{font-size:9px}.brand-chip{font-size:11px;padding:4px 7px}.family-brands.compact{margin:10px 0 0;padding:0;border:0;background:none}}
+
+/* WeChat contact entry */
+.global-wechat-float{border:2px solid #ffffffd6!important;background:linear-gradient(180deg,#2ee084,#07c160)!important;color:#04291a!important;box-shadow:0 4px 0 #04502f66,0 18px 36px #07c1604a!important}
+.wechat-modal{width:min(680px,100%)}
+.wechat-body{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.wechat-qr{width:100%;max-width:250px;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:9px;image-rendering:pixelated}
+.wechat-steps>p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.wechat-steps ol{margin:0 0 16px;padding-left:18px;font-size:13px;color:var(--ink);display:grid;gap:6px}
+.wechat-actions{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.button.wechat{background:#07c160;color:#04291a}
+@media(max-width:620px){.wechat-body{grid-template-columns:1fr;gap:16px}.wechat-qr{max-width:210px;margin:0 auto}.wechat-steps>p{font-size:13px}}
+
+/* WeChat card on the contact page */
+.contact-wechat-card{display:flex;gap:16px;align-items:center;margin-top:14px;padding:14px;border:1px solid #07c16055;border-radius:6px;background:#f4fdf7}
+.contact-wechat-card img{width:104px;height:104px;flex:none;border:1px solid var(--line);border-radius:4px;background:#fff;padding:5px;image-rendering:pixelated}
+.contact-wechat-card b{display:block;font-size:15px;color:var(--navy);margin-bottom:4px}
+.contact-wechat-card span{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:7px}
+.contact-wechat-card a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#07884d}
+@media(max-width:620px){.contact-wechat-card{align-items:flex-start}.contact-wechat-card img{width:88px;height:88px}}
