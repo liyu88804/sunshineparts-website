@@ -347,6 +347,243 @@ export const POSTS = [
       { label: 'Industrial instruments in the catalog', href: '/products?family=Industrial%20Instruments' },
       { label: 'Request a quotation', href: '/quote' }
     ]
+  },
+  {
+    slug: "solenoid-valve-coil-replacement-match-the-label",
+    date: "2026-12-21",
+    title: "Solenoid valve coil replacement: match the label, not the plug",
+    description:
+      "A connector photo does not identify a coil. Voltage, power, duty and sleeve size decide whether the replacement runs cold, buzzes, or burns out in a week.",
+    kicker: "COIL MATCHING",
+    intro:
+      "Most coil orders arrive with a photo of the plug and nothing else. The plug is the least useful part of the coil: dozens of different coils use the same connector, and the differences are exactly the ones that destroy the wrong choice.",
+    sections: [
+      {
+        heading: "Start with the label, not the connector",
+        paragraphs: [
+          "A solenoid coil is an electrical component bolted onto a hydraulic or pneumatic sleeve. The connector shows how it plugs in; the label shows what it can survive. Two coils with identical plugs can differ in voltage, AC or DC supply, holding power, duty cycle and insulation class.",
+          "Photograph the printed face of the coil straight on, with every line readable. If the label is worn, note the valve body code as well \u2014 the body and coil are matched as a pair, and the body code often narrows the coil."
+        ]
+      },
+      {
+        heading: "The five values that have to match",
+        paragraphs: ["Write these on the inquiry. A supplier can work from them; a supplier working from a plug photo is guessing."],
+        list: [
+          "Supply voltage and type \u2014 24V DC and 24V AC are not interchangeable, and a 50/60 Hz AC coil is a different part from a DC coil",
+          "Power or current \u2014 in watts or amps; this sets the magnetic force and the heat generated",
+          "Duty cycle \u2014 continuous (100% ED) or intermittent; a short-duty coil fitted to a continuously energised valve overheats and fails early",
+          "Sleeve bore and length \u2014 the coil has to slide over the sleeve and clamp in the right place, so measure the tube diameter and the coil height",
+          "Connection and protection \u2014 plug standard, cable entry direction, and the IP or insulation rating the installation requires"
+        ]
+      },
+      {
+        heading: "Coil or valve body? Decide before you order",
+        paragraphs: [
+          "A valve that does not shift is not automatically an electrical fault. Before replacing anything, measure the coil resistance and compare it with the coil rating, check that supply voltage actually arrives at the plug, and use the manual override if the valve has one.",
+          "If the override shifts the valve and the circuit responds, the hydraulics are probably fine and the problem is electrical. If the override does nothing and the coil measures open circuit, the coil has failed. If the coil measures correct and the override does nothing, the spool is stuck \u2014 usually contamination, a swollen seal or a bent manual pin \u2014 and a new coil will not fix it."
+        ]
+      },
+      {
+        heading: "Signs of the wrong coil",
+        paragraphs: ["A coil that is electrically compatible but physically or thermally wrong shows up in predictable ways."],
+        list: [
+          "Runs hot enough to discolour the label within days \u2014 usually wrong duty cycle or over-voltage",
+          "Hums or chatters \u2014 AC coil on a DC supply, or a shaded pole ring damaged by a drop",
+          "Shifts once, then stops when warm \u2014 coil weakening as resistance rises, or a spool binding when the fluid thins",
+          "Will not seat on the sleeve \u2014 wrong bore or length, or the retaining nut thread differs"
+        ]
+      },
+      {
+        heading: "What to send for a coil quotation",
+        paragraphs: ["With these five items a coil can be quoted without a site visit."],
+        list: [
+          "Label photo, straight on and readable",
+          "Valve body code, if the coil sits on an existing valve",
+          "Sleeve tube diameter and coil height, measured with a caliper",
+          "Plug type and the supply available at the panel",
+          "Quantity, destination and whether the valve is continuously energised"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Can I use a 24V DC coil on a 24V AC supply?",
+        "No. The coil is built for one supply type; an AC supply on a DC coil will not hold the valve reliably, and the reverse overheats. Match the supply type as well as the voltage."
+      ],
+      [
+        "The resistance reading looks close to the rating. Is the coil good?",
+        "Resistance only rules out an open or shorted winding. A coil can measure correctly and still be weak when hot, so confirm that supply reaches the plug under load and that the spool moves freely."
+      ],
+      [
+        "Do I have to replace the whole valve when a coil fails?",
+        "Usually not. If the body and sleeve are intact, a matching coil restores the valve. Replace the complete valve when the spool is scored, the sleeve is worn, or the body seals leak."
+      ]
+    ],
+    related: [
+      { label: "4V210-08", href: "/products/detail/4v210-08" },
+      { label: "4V430-10", href: "/products/detail/4v430-10" },
+      { label: "3V210-08, DC24V", href: "/products/detail/3v210-08-dc24v" },
+      { label: "2V130-15", href: "/products/detail/2v130-15" },
+      { label: "Solenoid valves in the catalog", href: "/products?family=Solenoid%20Valves" },
+      { label: "Send the label for a quotation", href: "/quote" }
+    ]
+  },
+  {
+    slug: "turbocharger-cartridge-or-complete-unit",
+    date: "2026-12-21",
+    title: "Turbocharger cartridge or complete unit: what decides the replacement route",
+    description:
+      "A worn bearing and a cracked turbine housing look identical from the outside. The housings and the actuator decide whether a cartridge is enough or the whole turbo has to go.",
+    kicker: "TURBO REPLACEMENT",
+    intro:
+      "A cartridge costs a fraction of a complete turbocharger and takes a fraction of the time to fit. It is also the wrong purchase whenever the damage has reached the housings \u2014 and that is not visible until the unit is apart.",
+    sections: [
+      {
+        heading: "What a cartridge actually replaces",
+        paragraphs: [
+          "The cartridge \u2014 also called a CHRA, or centre housing rotating assembly \u2014 is the bearing housing with shaft, turbine wheel, compressor wheel and seals already assembled and balanced. It does not include the turbine housing, the compressor cover, the wastegate or the variable nozzle mechanism.",
+          "That makes it the right answer for wear inside the rotating group: shaft play, oil passing into the compressor or turbine side, seal leakage, or a wheel damaged by debris while the housings are still sound."
+        ]
+      },
+      {
+        heading: "When the housings decide the route",
+        paragraphs: ["If any of these are present, a cartridge alone will not restore the turbo, and fitting one hides the real fault."],
+        list: [
+          "Cracks in the turbine housing, especially around the wastegate port or the inlet flange",
+          "A wastegate flap that does not seal, a seized actuator, or a bent actuator rod",
+          "Variable nozzle vanes that are carboned solid, worn at the tips, or an electronic actuator that no longer calibrates",
+          "Scored or eroded compressor cover from a wheel that has already touched down",
+          "Oil feed or drain threads and faces damaged beyond repair"
+        ]
+      },
+      {
+        heading: "Matching the cartridge, not just the model",
+        paragraphs: [
+          "One turbo family is built in many trims. Two cartridges that share a model prefix can differ in wheel diameter, blade count, trim, rotation and the water or oil port arrangement.",
+          "The identification plate is the starting point, but the numbers on it usually describe the assembly, not the rotating group inside it. Send the plate plus photographs of both wheels and the housing castings, and state whether the unit is wastegated or variable nozzle."
+        ]
+      },
+      {
+        heading: "A low boost code is not a verdict",
+        paragraphs: [
+          "Underboost codes are frequently blamed on the turbo before the cheap causes are checked. A split charge-air hose, a leaking intercooler, a stuck EGR valve, a dirty MAP sensor or a wastegate that opens early all produce the same complaint and the same code.",
+          "Check boost pressure against specification, inspect the intake path for leaks, and confirm the actuator holds vacuum or pressure before condemning the turbo. Replacing a healthy turbo because of a leaking hose is an expensive way to keep the fault."
+        ]
+      },
+      {
+        heading: "What to send for a turbo quotation",
+        paragraphs: ["These items separate a firm offer from a guess."],
+        list: [
+          "Plate photo with the assembly number fully readable",
+          "Engine make, model and displacement, and the machine or vehicle it is fitted to",
+          "Photos of both wheels through the housings, and of the turbine housing for cracks",
+          "Shaft play check result and whether oil was passing into either side",
+          "Whether the replacement route has to be cartridge only, or a complete unit is acceptable",
+          "Quantity and destination"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Is a cartridge cheaper because it is lower quality?",
+        "No. It is cheaper because the housings, actuator and fittings are reused. What matters is that the rotating group is balanced as an assembly and matches the trim of the original."
+      ],
+      [
+        "Can I fit a cartridge myself?",
+        "It requires the housing to come apart cleanly, correct torque and cleanliness, and a proper oil prime before first start. Without those, the new cartridge fails the same way as the old one."
+      ],
+      [
+        "The turbo whistles but boosts normally. Does it need replacing?",
+        "Not necessarily. Whistle alone is not a failure symptom; check shaft play, oil consumption and boost against specification before deciding."
+      ]
+    ],
+    related: [
+      { label: "Garrett GT2052", href: "/products/detail/gt2052" },
+      { label: "Garrett GT1749V", href: "/products/detail/gt1749v" },
+      { label: "BorgWarner BV55", href: "/products/detail/bv55" },
+      { label: "BorgWarner K27", href: "/products/detail/k27" },
+      { label: "Turbochargers in the catalog", href: "/products?family=Turbocharger" },
+      { label: "Send the plate for a quotation", href: "/quote" }
+    ]
+  },
+  {
+    slug: "identify-a-hydraulic-cylinder-seal-without-a-parts-book",
+    date: "2026-12-21",
+    title: "Identifying a hydraulic cylinder seal without a parts book",
+    description:
+      "Four measurements and one profile decision are usually enough to source a seal kit for a cylinder whose drawings are long gone.",
+    kicker: "SEAL IDENTIFICATION",
+    intro:
+      "A cylinder with no parts book is not a dead end. The seal does not care what the cylinder is called \u2014 it cares about four dimensions and one profile, and all five can be measured on the bench.",
+    sections: [
+      {
+        heading: "The four measurements that matter",
+        paragraphs: ["Measure the metal, not the worn rubber. A used seal is distorted in exactly the places you need to be accurate."],
+        list: [
+          "Bore diameter \u2014 the cylinder tube inside diameter, measured in two directions to catch ovality",
+          "Rod diameter \u2014 the chrome rod outside diameter, measured where it is not worn",
+          "Gland and groove depths \u2014 the axial height available for each seal, taken from the machined groove, not the old seal",
+          "Groove widths for the wiper and the rod seal, which are often different from the piston seal"
+        ]
+      },
+      {
+        heading: "The profile decides, the size only fits",
+        paragraphs: [
+          "Two seals of identical dimensions behave completely differently. A single-acting U-cup, a double-acting lip seal, a compact glyd ring, a step seal and an O-ring with backup washers all fit different grooves and hold pressure in different ways.",
+          "Cut through the old seal and photograph the cross-section. The shape of the lips, the presence of a backup ring, and whether the seal is one piece or a set tells a specialist more than any part number on the cylinder."
+        ]
+      },
+      {
+        heading: "Material follows the fluid",
+        paragraphs: ["The same profile in the wrong compound fails early, usually by swelling or hardening rather than by wearing out."],
+        list: [
+          "NBR \u2014 mineral hydraulic oil at moderate temperature; the default for most mobile equipment",
+          "PU \u2014 abrasion resistance for rod seals on dirty sites, and higher pressure capability",
+          "PTFE with filler \u2014 low friction, high speed and aggressive fluids, usually in a two-piece arrangement",
+          "FKM \u2014 high temperature and fire-resistant fluids, at a cost premium"
+        ]
+      },
+      {
+        heading: "Where seal sourcing goes wrong",
+        paragraphs: ["Most wrong orders come from the same four shortcuts."],
+        list: [
+          "Measuring the worn seal instead of the groove \u2014 a compressed lip reads small and the replacement leaks",
+          "Fitting the rod seal the wrong way round \u2014 the lip faces the pressure, which is inside the cylinder, not the atmosphere",
+          "Ignoring rod damage \u2014 a scored or pitted rod destroys a new seal within hours, so the rod has to be checked or replaced",
+          "Mixing imperial and metric \u2014 a 1-3/4 inch bore is not a 44 mm bore, and the difference is enough to leak"
+        ]
+      },
+      {
+        heading: "What to send for a seal quotation",
+        paragraphs: ["With a cross-section photo and these numbers, a kit can be quoted without the machine being stripped twice."],
+        list: [
+          "Bore, rod diameter and groove dimensions",
+          "Cross-section photo of each old seal, cut cleanly through",
+          "Fluid type and operating temperature",
+          "Cylinder function and pressure, if known",
+          "Quantity of cylinders to be resealed and destination"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Can I identify a seal from its part number alone?",
+        "Only if the number is legible and the maker still lists it. On older equipment the number is usually gone, and dimensions plus cross-section are the more reliable route."
+      ],
+      [
+        "Should I replace the whole seal kit or only the leaking seal?",
+        "Replace the set. Once a cylinder is open, the remaining seals are the same age and the same fluid exposure, so resealing only the failed one usually means opening it again shortly after."
+      ],
+      [
+        "The rod is slightly scored. Can a new seal still work?",
+        "Light polishing marks may be acceptable. Anything you can catch a fingernail on will cut the new lip, and the rod should be repaired or replaced first."
+      ]
+    ],
+    related: [
+      { label: "Cylinders in the catalog", href: "/products?family=Cylinders" },
+      { label: "How to identify a hydraulic pump from its nameplate", href: "/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate" },
+      { label: "Send the measurements for a quotation", href: "/quote" }
+    ]
   }
 ];
 
