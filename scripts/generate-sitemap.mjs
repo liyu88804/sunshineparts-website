@@ -37,9 +37,7 @@ const staticPages = [
   ['/industries', '0.6', 'monthly'],
   ['/cases', '0.5', 'monthly'],
   ['/certifications', '0.5', 'monthly'],
-  ['/contact', '0.5', 'monthly'],
-  ['/privacy', '0.2', 'yearly'],
-  ['/terms', '0.2', 'yearly']
+  ['/contact', '0.5', 'monthly']
 ];
 
 const seen = new Set();

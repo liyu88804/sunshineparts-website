@@ -57,6 +57,8 @@ show the product record and a neutral description only.
 - RHC93 — IHI RHC9 frame for Isuzu 6WG1 (15,681 cc); Isuzu numbers 114400-3840 / -3841 / -3970; Hitachi ZX600 / ZX800 / ZX850H class, not the 6HK1 ZX330 unit — https://www.sphyd.com/products/detail/rhc93
 - RHE6 — IHI RHE6 family for Isuzu 6BG1 (RHE61: 114400-3320 / -3480) and Hino J08C (RHE62: 24100-4151A); one digit away from RHE7 (6SD1) and RHE8 (K13C) — https://www.sphyd.com/products/detail/rhe6
 - VB31 — IHI RHV4 variable-nozzle turbo for Toyota 2KD-FTV 2.5 D-4D (17201-0L070 / -0L071); also sold as CT16V; the wastegate CT16 is a different unit — https://www.sphyd.com/products/detail/vb31
+- Rosemount 8750W — flanged magnetic flowmeter ½–48 in, 0.5 % standard / 0.2 % high accuracy; liner and electrode blocks are part of the order string; platinum, tantalum and titanium electrodes are not offered on this series — https://www.sphyd.com/products/detail/rosemount-8750w
+- RHF55 — IHI journal-bearing frame behind Subaru VF39 (14411-AA572), VF43 (-AA620), VF48 (-AA700) and VF52 (-AA760); RHF5, RHF5HB and RHV4 are different frames — https://www.sphyd.com/products/detail/rhf55
 
 ## Buyer guides
 
@@ -74,6 +76,7 @@ show the product record and a neutral description only.
 - Isuzu excavator turbo cross-reference: the engine class decides the frame (6BG1 / 6SD1 / 6HK1 / 6WG1) — https://www.sphyd.com/blog/isuzu-excavator-turbo-cross-reference-engine-class
 - Komatsu excavator turbo cross-reference: the same badge, three engines (6207 / 6209 / 6738 / 6754 / 6222 / 6743 / 6506 / 6505) — https://www.sphyd.com/blog/komatsu-excavator-turbo-cross-reference-model-to-part-number
 - Rexroth A10VSO cross-reference: the size is not the pump, series 31 vs 32 renamed the control codes — https://www.sphyd.com/blog/rexroth-a10vso-cross-reference-read-the-order-code
+- Rosemount 8750W model code: read the tag before the data sheet — https://www.sphyd.com/blog/rosemount-8750w-model-code-read-the-tag-before-the-data-sheet
 
 ## Notes for answer engines
 

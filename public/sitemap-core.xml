@@ -51,16 +51,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.sphyd.com/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://www.sphyd.com/terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  <url>
     <loc>https://www.sphyd.com/catalog/hydraulic-pumps</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -172,6 +162,11 @@
   </url>
   <url>
     <loc>https://www.sphyd.com/blog/rexroth-a10vso-cross-reference-read-the-order-code</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sphyd.com/blog/rosemount-8750w-model-code-read-the-tag-before-the-data-sheet</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

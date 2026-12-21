@@ -308,6 +308,99 @@ export const MODEL_NOTES = {
       ['My Hilux had a CT16 — can I fit a VB31?', 'No. The CT16 controls boost with a wastegate and the VB31 with vanes; the engine was calibrated for one of them. Replace like for like.'],
       ['Do I need 17201-0L070 or 17201-0L071?', 'They cover different build ranges and ratings of the same 2KD-FTV. Quote the number on the old tag together with the VIN or engine number and the match is unambiguous.']
     ]
+  },
+
+  rosemount8750w: {
+    title: 'Rosemount 8750W: the configuration decides the meter, not the series',
+    intro: [
+      'The 8750W is Emerson\'s utility magnetic flowmeter: a flanged sensor with a welded, sealed coil housing and a transmitter that can be integral, remote field mount or wall mount. The series covers line sizes from ½ in (15 mm) to 48 in (1200 mm), and every one of them is a different article once the liner, the electrode and the transmitter are chosen.',
+      'That is why a data sheet for the 8750W platform runs to dozens of ordering codes while a request usually arrives as "one 8750W". The tag string on the meter, not the series name, carries the liner, the electrode material, the flange standard, the transmitter style, the supply and the output.'
+    ],
+    table: [
+      ['Series', 'Rosemount 8750W, flanged magnetic flowmeter for utility, water and wastewater'],
+      ['Line size', '½ in (15 mm) to 48 in (1200 mm); size codes 005 to 120 and above'],
+      ['Base accuracy', '0.5 % of rate standard; 0.2 % high accuracy option (platform data sheet)'],
+      ['Velocity range', '0 to 39 ft/s (0 to 12 m/s); preferred service 2 to 20 ft/s (0.6 to 6.1 m/s)'],
+      ['Liner options', 'PTFE −29 to 120 °C · ETFE to 149 °C · polyurethane −18 to 60 °C · neoprene to 80 °C · Adiprene'],
+      ['Electrodes offered', '316L stainless steel (S) · nickel alloy 276 (H)'],
+      ['Electrode types', 'Standard button, bullet-nose, and versions with a reference electrode'],
+      ['Not offered on this series', 'Platinum, tantalum and titanium electrodes; hygienic 3-A design'],
+      ['Transmitter', 'T integral field mount · R remote field mount · W wall mount'],
+      ['Supply', '1 = 90 to 250 VAC · 2 = 12 to 42 VDC'],
+      ['Output', 'A = 4–20 mA with HART plus pulse · F = FOUNDATION fieldbus · M = Modbus RS-485'],
+      ['Flange codes', 'A1 ASME 150 · A3 ASME 300 · AD / AE AWWA C207 class D / E from 30 in']
+    ],
+    fitFor: [
+      'Water, wastewater, utility and process water lines with conductive fluid',
+      'Line sizes from ½ in to 48 in where a flanged sensor is required',
+      'Panels with either AC or DC supply and a HART, fieldbus or Modbus host',
+      'Applications where the installed meter tag already carries an 8750W string'
+    ],
+    notFitFor: [
+      'Non-conductive fluids — hydrocarbons, solvents and gases are outside any magnetic meter',
+      'Aggressive chemical duty that needs a platinum or tantalum electrode; this series does not offer them',
+      'Hygienic service (food, beverage, pharmaceutical) — the sanitary sensor is a different model',
+      'Lines whose pressure class exceeds the selected flange rating'
+    ],
+    confusedWith: [
+      ['8705 flanged sensor', 'The process-duty flanged sensor rated at 0.25 % of rate with a wider electrode range; a different platform, not a variant of the 8750W'],
+      ['8711 wafer sensor', 'Flangeless, 0.15 to 8 in, bolted between flanges — the size range alone shows it is not interchangeable with a 48 in 8750W'],
+      ['8732E / 8712E transmitters', 'Transmitter models that can be paired with Rosemount sensors; the letter in the 8750W string sets which one the meter ships with']
+    ],
+    reading: [
+      '/blog/rosemount-8750w-cross-reference-what-has-to-match',
+      '/blog/rosemount-8750w-model-code-read-the-tag-before-the-data-sheet',
+      '/blog/electromagnetic-flowmeter-selection-checklist'
+    ],
+    faqs: [
+      ['Is an 8750W a wafer or a flanged meter?', 'Flanged. The wafer (flangeless) sensor in the same family is the 8711, and its size range stops at 8 in.'],
+      ['Can I put a tantalum electrode in an 8750W?', 'No. The series offers 316L stainless and nickel alloy 276; platinum, tantalum and titanium are not available on it. A quote claiming otherwise is describing a different sensor.'],
+      ['What decides the accuracy figure?', 'The transmitter and the calibration option, not the line size. The platform data sheet lists 0.5 % of rate as standard and 0.2 % as the high accuracy option, so the string has to be read together with the transmitter code.']
+    ]
+  },
+
+  rhf55: {
+    title: 'RHF55: one frame, four Subaru VF numbers',
+    intro: [
+      'RHF55 is an IHI journal-bearing, single-scroll turbo frame used across Subaru\'s EJ25 turbo cars from 2004 to 2021. The frame is shared; the VF code is the build. VF39, VF43, VF48 and VF52 all sit on RHF55 and none of them is a straight swap for another.',
+      'So "RHF55" answers what the centre housing is, not what the car needs. The Subaru part number and the VF code decide the compressor cover, the wastegate actuator setting and the outlet.'
+    ],
+    table: [
+      ['Frame', 'IHI RHF55, journal bearing, single scroll, internal wastegate'],
+      ['Compressor wheel', '46 mm inducer / 60 mm exducer, 6 + 6 blades'],
+      ['Turbine wheel', '53.3 mm / 48 mm, 11 blades'],
+      ['Turbine A/R', '18R'],
+      ['VF39', '2004–2006 Impreza WRX STI, EJ257 · 14411AA570 / -AA571 / -AA572'],
+      ['VF43', '2007 STI · 14411-AA620 · enlarged wastegate port'],
+      ['VF48', '2008–2021 STI, EJ257 · 14411AA700'],
+      ['VF52', 'Legacy GT / Outback 2.5 · 14411AA760 / -AA800'],
+      ['Build example', 'RHF55-94001P18NR5BRL479CBZ (VF39 build)']
+    ],
+    fitFor: [
+      'Subaru EJ25 turbo cars whose tag carries one of the VF numbers above',
+      'Units being rebuilt as a cartridge on the original housings',
+      'Vehicles staying at factory boost targets'
+    ],
+    notFitFor: [
+      'EJ20 twin-scroll and ball-bearing builds — RHF5HB (VF34, VF36, VF53) is a different frame',
+      'Legacy GT VF40 / VF54 — RHF5H, different cover and outlet',
+      'Subaru EE20 diesel — RHV4 variable nozzle (VF50, VF55, VF57)',
+      'Any request that names RHF55 without the VF code or the Subaru number'
+    ],
+    confusedWith: [
+      ['RHF5HB (VF34 / VF36 / VF53)', 'Ball-bearing EJ20 frame; the centre housing and the wheels differ, so nothing swaps'],
+      ['RHF5H (VF40 / VF54)', 'Legacy and Forester XT builds with their own compressor cover'],
+      ['RHV4 (VF50 / VF55 / VF57)', 'Variable-nozzle diesel frame on the EE20 — an actuator-driven unit, not a wastegate one']
+    ],
+    reading: [
+      '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/isuzu-excavator-turbo-cross-reference-engine-class'
+    ],
+    faqs: [
+      ['Will a VF48 fit where a VF39 came off?', 'Both are RHF55 builds, but they are calibrated differently and the Subaru numbers differ (14411-AA572 against 14411-AA700). Treat them as different parts and confirm against the number on the old tag.'],
+      ['Is RHF55 the same as RHF5?', 'No. RHF5 is the earlier, smaller frame used on Isuzu 4JX1 and the Duramax LB7; RHF55 is the Subaru EJ25 frame. The number after "RHF" is the frame, and it changes the wheels.'],
+      ['Cartridge or complete unit?', 'If the housings are sound, a cartridge keeps the original cover and actuator setting. If the wastegate port or the cover is cracked, the complete unit is the safer route.']
+    ]
   }
 };
 

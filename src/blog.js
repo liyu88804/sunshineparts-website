@@ -1157,6 +1157,96 @@ export const POSTS = [
       { label: "Excavator pump cross-reference: K3V and K5V", href: "/blog/excavator-pump-cross-reference-k3v-k5v" },
       { label: "Send the nameplate string for a comparison", href: "/quote" }
     ]
+  },
+  {
+    slug: "rosemount-8750w-model-code-read-the-tag-before-the-data-sheet",
+    date: "2026-12-21",
+    title: "Rosemount 8750W model code: read the tag before you read the data sheet",
+    description:
+      "A 8750W data sheet covers the whole platform. The tag on your meter covers one configuration. Here is how the ordering string is put together, block by block, and which blocks decide whether a spare measures the same line.",
+    kicker: "CROSS REFERENCE",
+    intro:
+      "The product data sheet for the Rosemount 8750W runs to dozens of ordering codes because the platform is built to order: line size, liner, electrode, flange standard, transmitter, supply and output. A request that says \u201c8750W\u201d has selected none of them yet.",
+    sections: [
+      {
+        heading: "The data sheet describes a platform, the tag describes a meter",
+        paragraphs: [
+          "Everything in the data sheet is true of some 8750W and none of it is true of all of them. The tag string is the only version that describes the meter in front of you, and it is short: series, size, liner, electrode material, electrode type, flange, transmitter, supply, output \u2014 in that order.",
+          "Reading those blocks takes a minute and prevents the most common mistake in this product family: ordering a meter that is correct in size and accuracy but wrong in liner, electrode or output."
+        ]
+      },
+      {
+        heading: "Line size sits in the first block after the series",
+        paragraphs: [
+          "Sizes are coded in inches and hundredths of an inch: 005 is ½ in, 010 is 1 in, 020 is 2 in, 040 is 4 in, 120 is 12 in. The platform runs from ½ in (15 mm) to 48 in (1200 mm).",
+          "Size is also the block people change deliberately, and the one that most often turns a like-for-like replacement into a project: a new line size means new mating flanges and a different velocity for the same flow rate."
+        ]
+      },
+      {
+        heading: "Liner and electrode are chosen together, from the fluid",
+        paragraphs: [
+          "The liner sets the temperature window and the chemical resistance; the electrode material sets what the fluid will not attack. On this series the liner list is PTFE (about −29 to 120 °C), ETFE, polyurethane, neoprene and Adiprene, and the electrode materials offered are 316L stainless steel and nickel alloy 276.",
+          "That last point is where cross-reference tables go wrong. Platinum, tantalum and titanium electrodes exist in the wider Rosemount magnetic family but are not offered on the 8750W. A supplier who quotes \u201c8750W with tantalum electrode\u201d is describing something else, whatever the heading says."
+        ]
+      },
+      {
+        heading: "Electrode type is a separate letter",
+        paragraphs: [
+          "Standard button electrodes suit most duties including slurries. Bullet-nose electrodes are used where coating is a concern and there are no solids. Versions with a reference electrode carry an extra letter and matter in lined or plastic pipe, where grounding through the pipe is not available.",
+          "Two meters with the same size and the same material can still differ here, and the difference is invisible in a photograph."
+        ]
+      },
+      {
+        heading: "Flange code, then transmitter, supply and output",
+        paragraphs: ["The last blocks are the ones that decide whether the meter talks to the existing panel."],
+        list: [
+          "Flange: A1 for ASME 150, A3 for ASME 300, AD and AE for AWWA C207 class D and E from 30 in. A DN50 to ANSI and a DN50 to DIN are not the same bolt circle",
+          "Transmitter style: T integral field mount, R remote field mount, W wall mount. Integral means the electronics sit on the sensor; remote means a cable run and a separate housing",
+          "Supply: 1 for 90 to 250 VAC, 2 for 12 to 42 VDC",
+          "Output: A for 4–20 mA with HART plus pulse, F for FOUNDATION fieldbus, M for Modbus RS-485",
+          "Diagnostics: the DA1 and DA2 options add grounding and wiring fault detection and meter verification, and they are part of the string rather than a separate purchase"
+        ]
+      },
+      {
+        heading: "Sizing is arithmetic, not preference",
+        paragraphs: [
+          "The platform measures from 0 to 39 ft/s (0 to 12 m/s) and prefers 2 to 20 ft/s (0.6 to 6.1 m/s). To get velocity, divide the flow rate by the size factor: for a 4 in meter the factor is 39.679, so 300 GPM reads 7.56 ft/s. For a 100 mm meter the factor is 492.78, so 800 L/min reads 1.62 m/s.",
+          "Both examples sit comfortably in the preferred band, which is why a 4 in line usually takes a 4 in meter. A line running near the bottom of its range is where a size change is worth considering, and where the accuracy claim on the data sheet stops being the deciding number."
+        ]
+      },
+      {
+        heading: "What to send instead of a data sheet request",
+        paragraphs: ["With these five, the string can be reconstructed and the quote checked line by line."],
+        list: [
+          "The full tag string from the meter, or a clear photo of the nameplate",
+          "Line size and flange standard actually installed",
+          "Fluid, normal temperature and whether solids are present",
+          "Panel supply and the protocol the control system expects",
+          "Whether the electronics must be integral or can be remote"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "My meter says 8750W \u2014 is that enough to order a spare?",
+        "No. 8750W is the platform. The size, liner, electrode, flange, transmitter style, supply and output are separate blocks in the same string, and each of them can make the meter wrong for the installation."
+      ],
+      [
+        "Can I have a tantalum electrode in an 8750W?",
+        "The series offers 316L stainless steel and nickel alloy 276. Platinum, tantalum and titanium electrodes belong to the wider magnetic flowmeter family, not to this platform \u2014 so a quote that offers one on an 8750W is describing a different sensor."
+      ],
+      [
+        "Does the accuracy depend on the size?",
+        "Not on this platform: the data sheet lists 0.5 % of rate as standard and 0.2 % as the high accuracy option, and the figure follows the transmitter and calibration rather than the bore. Size affects the velocity the meter sees, which is a separate question."
+      ]
+    ],
+    related: [
+      { label: "Rosemount 8750W", href: "/products/detail/rosemount-8750w" },
+      { label: "What an alternative meter has to match", href: "/blog/rosemount-8750w-cross-reference-what-has-to-match" },
+      { label: "Electromagnetic flowmeter selection checklist", href: "/blog/electromagnetic-flowmeter-selection-checklist" },
+      { label: "Industrial instruments in the catalog", href: "/catalog/industrial-instruments" },
+      { label: "Send the tag string for a comparison", href: "/quote" }
+    ]
   }
 ];
 
