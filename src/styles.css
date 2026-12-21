@@ -493,3 +493,11 @@ button,a,input,textarea{min-width:0}
 .model-index-rest{margin-top:10px!important;padding-top:10px!important;border-top:1px dashed #e2eaf1}
 .model-index-rest a{color:#6b7f90!important;font-size:12px!important}
 .model-index-rest a:hover{color:#e85a24!important}
+
+/* Sticky mobile conversion bar on product detail pages */
+.mobile-rfq-bar{display:none}
+@media(max-width:760px){
+  .product-detail-page{padding-bottom:76px}
+  .mobile-rfq-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d4dfe7;box-shadow:0 -6px 18px rgba(11,37,65,.12)}
+  .mobile-rfq-bar .button{justify-content:center;font-size:14px;padding:12px 10px;min-height:44px}
+}

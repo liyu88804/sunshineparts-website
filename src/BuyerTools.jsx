@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { productsWithImages } from './catalog.js';
 import { productPath } from './routing.js';
 import { categories, categoryPath } from './buyer-categories.js';
+import { guideFor } from './category-guides.js';
 import { POSTS, postHref } from './blog.js';
 import './buyer-tools.css';
 
@@ -74,10 +75,13 @@ export function CategoryGuide({ group, phone }) {
   const featured = rows.find(item => item.model === group.featured) || rows.find(item => item.image);
   const result = rows.filter(item => normalize([item.model, item.name, item.key, item.brand].join(' ')).includes(normalize(query)));
   const message = 'Hello SUNSHINE PARTS, please quote ' + group.title + '.\nFull code: \nQuantity: \nDestination: \nApplication: ';
+  const guide = guideFor(group);
+  const reads = (guide?.reads || []).map(slug => POSTS.find(post => post.slug === slug)).filter(Boolean);
   return <main className="sp-page">
     <section className="sp-intro"><div className="sp-wrap">
       <div><div className="sp-kicker"><Link to="/products">Product catalog</Link> / {rows.length} listings</div>
         <h1>{group.title}</h1><p>{group.description}</p>
+        {guide && <p className="sp-lead">{guide.lead}</p>}
         <div className="sp-actions">
           <Link className="sp-go" to={quotePath(group.title)}>Request a quote →</Link>
           <a className="sp-msg" href={'https://wa.me/' + phone + '?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">WhatsApp →</a>
@@ -92,6 +96,16 @@ export function CategoryGuide({ group, phone }) {
       <h2>For an accurate quote</h2>
       {group.checks.map((item, index) => <div key={item}><small>0{index + 1}</small> {item}</div>)}
     </section>
+    {guide && <section className="sp-guide sp-wrap">
+      <h2>What actually has to match</h2>
+      <div className="sp-guide-grid">{guide.points.map(([heading, body], index) => <article key={heading}>
+        <small>0{index + 1}</small><h3>{heading}</h3><p>{body}</p>
+      </article>)}</div>
+      {reads.length > 0 && <div className="sp-guide-reads">
+        <strong>Read before ordering</strong>
+        <ul>{reads.map(post => <li key={post.slug}><Link to={postHref(post)}>{post.title}</Link></li>)}</ul>
+      </div>}
+    </section>}
     <section className="sp-wrap sp-results">
       <div className="sp-search"><h2>Find a model</h2>
         <label>Search this category<input type="search" placeholder={'Try ' + group.featured}
@@ -99,10 +113,16 @@ export function CategoryGuide({ group, phone }) {
       </div>
       <p role="status" className="sp-count">{result.length} {result.length === 1 ? 'listing' : 'listings'}</p>
       <ul>{result.map(item => <li key={productPath(item)}>
-        <Link to={productPath(item)}><b>{item.model || 'Photo reference · ' + item.key}</b><span>{item.name}</span></Link>
+        <Link to={productPath(item)}><b>{item.model || 'Photo reference · ' + item.key}</b><span>{item.name}</span>
+          <em className="sp-row-meta">{item.price || 'Price on request'}{item.moq ? ' · MOQ ' + item.moq : ' · MOQ on request'}</em></Link>
         <Link to={quotePath(reference(item))} aria-label={'Quote ' + reference(item)}>Quote →</Link>
       </li>)}</ul>
       {!result.length && <p id="sp-empty">Can’t find a match? <Link to={quotePath(query.trim())}>Send a nameplate photo for identification.</Link></p>}
+      <div className="sp-rfq-strip">
+        <b>Have the full code, quantity and destination?</b>
+        <span>Send them in one message and the quotation comes back with the commercial fields filled in.</span>
+        <Link to={quotePath(group.title)}>Open the RFQ form →</Link>
+      </div>
     </section>
     <section className="sp-advice"><div className="sp-wrap">
       <h2>{group.question}</h2><p>{group.answer}</p>

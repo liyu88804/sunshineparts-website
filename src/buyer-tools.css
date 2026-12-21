@@ -108,3 +108,23 @@ main .sp-dir{margin:16px auto 34px;border-left:4px solid #ffb624;padding:22px 3%
 @media(min-width:621px) and (max-width:959px){
   .site-shell:has(.sp-page) .global-float-actions{position:static;flex-direction:row;justify-content:center;margin:12px auto}
 }
+
+/* Category page guide block + richer rows (added with 8750W cluster work) */
+.sp-intro .sp-lead{margin-top:14px;color:#c9dcee;font-size:16px;max-width:660px}
+.sp-guide{padding:52px 0 44px;border-bottom:1px solid var(--line)}
+.sp-guide h2{max-width:520px}
+.sp-guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.sp-guide-grid article{border-top:3px solid var(--gold);padding-top:16px}
+.sp-guide-grid small{display:block;font:bold 12px Arial;letter-spacing:1.3px;color:#8a5100;margin-bottom:8px}
+.sp-guide-grid h3{font-size:18px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+.sp-guide-grid p{color:#334b64;font-size:15px}
+.sp-guide-reads{margin-top:34px;background:#f4f8fb;border-left:3px solid var(--navy);padding:20px 24px}
+.sp-guide-reads strong{display:block;font:bold 12px Arial;letter-spacing:1.3px;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.sp-guide-reads ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sp-guide-reads a{font:bold 15px/1.4 Arial;color:#105a96}
+.sp-results li .sp-row-meta{grid-column:1/-1;font:normal 13px Arial;font-style:normal;color:#7b8fa3;margin-top:3px}
+.sp-rfq-strip{margin-top:26px;border:1px solid var(--line);background:#f4f8fb;padding:20px 24px;display:grid;gap:6px}
+.sp-rfq-strip b{font-size:17px;letter-spacing:-.02em}
+.sp-rfq-strip span{color:var(--gray);font-size:15px}
+.sp-rfq-strip a{font:bold 15px/1.4 Arial;color:#105a96;margin-top:6px}
+@media(max-width:860px){.sp-guide-grid{grid-template-columns:1fr;gap:20px}}
