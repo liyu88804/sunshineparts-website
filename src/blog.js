@@ -700,6 +700,93 @@ export const POSTS = [
       { label: "Quality information", href: "/certifications" },
       { label: "Send the first message", href: "/quote" }
     ]
+  },
+  {
+    slug: "rosemount-8750w-cross-reference-what-has-to-match",
+    date: "2026-12-21",
+    title: "Rosemount 8750W cross-reference: what an alternative meter has to match",
+    description:
+      "A cross-reference list gives you a model name. The seven lines on the data sheet decide whether the alternative actually measures the same line, in the same pipe, with the same output.",
+    kicker: "CROSS REFERENCE",
+    intro:
+      "Search any established flowmeter model and you will find tables claiming one model \u201cequals\u201d another. They are a starting point, not a specification: two electromagnetic meters with the same size and the same accuracy claim can still be unusable in each other\u2019s place.",
+    sections: [
+      {
+        heading: "Why a model-to-model table is not the answer",
+        paragraphs: [
+          "An electromagnetic flowmeter is configured, not catalogued. The same sensor body is built with different liners, different electrodes, different flange standards and different approvals, and the transmitter on top is chosen separately. A cross-reference that lists only the series name cannot capture any of that.",
+          "The useful question is not \u201cwhich model replaces this one\u201d but \u201cwhich configuration reproduces this duty\u201d. That question has an answer you can check line by line."
+        ]
+      },
+      {
+        heading: "The seven lines that decide the substitute",
+        paragraphs: ["Put these side by side for the installed meter and for the offer. Any mismatch has to be explained, not averaged."],
+        list: [
+          "Line size and pipe standard \u2014 DN and the flange standard, because a DN50 to ANSI and a DN50 to DIN are not the same bolt pattern",
+          "Liner material \u2014 rubber, PTFE or PFA; this follows the fluid and the temperature, not the price",
+          "Electrode material \u2014 stainless steel, Hastelloy, tantalum or titanium; this follows the chemistry",
+          "Pressure rating and process connection \u2014 wafer or flanged, and the rating the line actually runs at",
+          "Flow range and low-flow behaviour \u2014 the minimum velocity the meter will still read reliably, which is often where a cheaper substitute falls short",
+          "Output and power \u2014 4\u201320 mA, pulse, HART or Modbus, and the supply available at the panel",
+          "Approvals and ingress protection \u2014 hazardous area, custody transfer and IP rating, which are application requirements rather than options"
+        ]
+      },
+      {
+        heading: "Where alternatives usually differ in practice",
+        paragraphs: [
+          "The mechanical fit is rarely the problem. The differences that bite are electrical and behavioural: excitation method and its effect on zero stability, empty-pipe detection, grounding requirements, and the minimum conductivity the electronics will accept.",
+          "Grounding is the most common surprise. An installation that worked with grounding rings may need them again, and a lined or plastic pipe makes that harder rather than optional."
+        ]
+      },
+      {
+        heading: "Other established meter families serve the same duty",
+        paragraphs: [
+          "The same application is commonly served by several established electromagnetic families \u2014 for example the Endress+Hauser Promag, Krohne OPTIFLUX, Yokogawa ADMAG and Siemens MAG ranges, alongside the Rosemount 8700 series. None of these is a drop-in by model number.",
+          "Treat any of them as a candidate configuration to be compared on the seven lines above, and ask the supplier to state on the quotation which line differs and by how much."
+        ]
+      },
+      {
+        heading: "When staying with the original series is the cheaper decision",
+        paragraphs: ["Substitution is not always the right call, even when it is technically possible."],
+        list: [
+          "The site holds spare transmitters, liners or electrodes for the installed series",
+          "The meter sits in a hazardous area where the approval documentation is tied to the model",
+          "The measurement is used for custody transfer or billing, where re-approval costs more than the meter",
+          "The line cannot be shut down long enough to re-pipe a different lay length"
+        ]
+      },
+      {
+        heading: "How to ask for a usable cross-reference",
+        paragraphs: ["Send the configuration, not the model name, and ask for the comparison in writing."],
+        list: [
+          "Nameplate photo and the full ordering code, if it is still readable",
+          "The original data sheet or the seven values above",
+          "Fluid, conductivity, temperature and pressure",
+          "Output signal and the control system it feeds",
+          "A request for a line-by-line comparison table, not a single \u201cequivalent\u201d model number"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Can a meter from another brand use the existing flanges and lay length?",
+        "Sometimes, and it has to be confirmed dimensionally rather than assumed. Lay length and flange drilling differ between families even at the same nominal size."
+      ],
+      [
+        "Is a lower-priced meter with the same accuracy claim equivalent?",
+        "Not automatically. Accuracy is usually quoted at a reference velocity; low-flow performance, zero stability and grounding requirements decide how the meter behaves on a real line."
+      ],
+      [
+        "Do I have to replace the sensor and the transmitter together?",
+        "Not always. Some combinations allow a new transmitter on an existing sensor, but the coil and electrode interface has to be compatible, and that is confirmed per series rather than assumed."
+      ]
+    ],
+    related: [
+      { label: "Rosemount 8750W", href: "/products/detail/rosemount-8750w" },
+      { label: "Industrial instruments in the catalog", href: "/products?family=Industrial%20Instruments" },
+      { label: "Flowmeter selection checklist", href: "/blog/electromagnetic-flowmeter-selection-checklist" },
+      { label: "Send the data sheet for a comparison", href: "/quote" }
+    ]
   }
 ];
 
