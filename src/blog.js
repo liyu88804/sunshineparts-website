@@ -966,6 +966,101 @@ export const POSTS = [
       { label: "Cartridge or complete unit", href: "/blog/turbocharger-cartridge-or-complete-unit" },
       { label: "Send the engine and tag number for a comparison", href: "/quote" }
     ]
+  },
+  {
+    slug: "komatsu-excavator-turbo-cross-reference-model-to-part-number",
+    date: "2026-12-21",
+    title: "Komatsu excavator turbo cross-reference: the same machine badge, three different engines",
+    description:
+      "PC200-6, PC200-7 and PC200-8 take three different turbochargers, and the dash number is the only thing that tells them apart. Here is how the Komatsu part numbers pair with engines and machines in the published catalogues.",
+    kicker: "CROSS REFERENCE",
+    intro:
+      "A request for a \u201cPC200 turbo\u201d is ambiguous by one generation: the same badge was built with 6D95, 6D102 and 6D107 engines, and each carries a different turbocharger. The machine model starts the search; the dash number and the part number end it.",
+    sections: [
+      {
+        heading: "The badge stays, the engine changes",
+        paragraphs: [
+          "Komatsu kept machine designations across emission generations while the engine underneath changed. PC200-6 ran the 6D95 family, PC200-7 the 6D102, PC200-8 the 6D107. The turbocharger changed with the engine each time, so three units that all read \u201cPC200\u201d are three different parts.",
+          "That is why the dash number after the model matters more than the model itself, and why the part number on the old unit settles the order in one step."
+        ]
+      },
+      {
+        heading: "What the catalogues pair, machine by machine",
+        paragraphs: [
+          "These pairings come from Komatsu turbocharger catalogues and from the manufacturer part numbers listed against them. They are recorded as engine model, machine model and part number together, which is the only form that can be checked."
+        ],
+        list: [
+          "PC200-5, SA6D95 \u2014 6207-81-8210 (T04B59)",
+          "PC200-6, S6D95L \u2014 6207-81-8330 / 6207-81-8331, also listed as 700836-0001",
+          "PC200-6Z and PC220-6, SA6D95L \u2014 6209-81-8311, a different number in the same engine family",
+          "PC200-7, SAA6D102E-2 \u2014 6738-81-8090 (HX35 frame, also 4038475 / 6738-81-8091 / -8092)",
+          "PC220-7, PC230-7, PC270-7, PC308USLC-3, SAA6D102E \u2014 6738-81-8190",
+          "PC200-8, PC210-8K, PC228USLC-8, SAA6D107E \u2014 6754-81-8090 (HX35, also 4037469)",
+          "PC220-8, PC240NLC-8K, SAA6D107E \u2014 6754-81-8190",
+          "PC300-6 / PC350-6 / PC300-6Z, SAA6D108E \u2014 6222-83-8171; the PC300-5 with S6D108 is 6222-81-8170",
+          "PC300-7 / PC300LC-7 / PC360-7 / PC340NLC-7K, SAA6D114E \u2014 6743-81-8040; PC350-8 and PC340NLC-7K-E0 \u2014 6745-81-8040",
+          "PC400-6, SA6D125E-2 \u2014 6152-82-8210; PC400-7, SAA6D125E-3K \u2014 6156-81-8170",
+          "PC400-8 / PC450-8 / PC400LC-8 / PC450LC-8, SAA6D125E \u2014 6506-21-5020",
+          "Large frame: D155AX-5, SA6D140E \u2014 6505-65-5020; PC750-6, SAA6D140E-3N-8 \u2014 6505-65-5091; D375A-5 \u2014 6505-61-5051"
+        ]
+      },
+      {
+        heading: "The three traps this map removes",
+        paragraphs: ["Most wrong Komatsu turbo shipments come from one of these, not from a rare variant."],
+        list: [
+          "One badge, several engines \u2014 PC200-6, -7 and -8; PC300-6, -7 and -8. Ordering the \u201cPC200 turbo\u201d without the dash number usually means ordering the generation the seller has in stock",
+          "Same engine family, different number \u2014 6207-81-8210 (PC200-5) against 6207-81-8331 (PC200-6) against 6209-81-8311 (PC200-6Z / PC220-6). All are 6D95-era numbers and none of them is a safe substitute for the others",
+          "Excavator against large frame \u2014 the 6505 series numbers belong to the D155 / PC750 / HD785 class, not to a PC200. Frame size, flange and actuator set differ, which is why a 6505 unit is never the cheap fix for a 6207 request"
+        ]
+      },
+      {
+        heading: "Reading the number is not the same as decoding it",
+        paragraphs: [
+          "Komatsu numbers are often described as \u201cengine prefix plus component group plus sequence\u201d, and that is loosely true: 6754 sits with the 6D107 family, 6207 with 6D95, 6222 with the 6D108 applications above. But the mapping overlaps at the edges \u2014 6222 covers both 6222-81-8170 and 6222-83-8171 for two different engines \u2014 so the prefix narrows the search and never closes it.",
+          "The closing evidence is the catalogue pairing of engine model, machine model and part number, plus the number stamped on the old unit. A seller who quotes only the frame name (HX35, T04B59, TA3103) is quoting the frame, not the build."
+        ]
+      },
+      {
+        heading: "Frame names repeat across engines",
+        paragraphs: [
+          "HX35 appears against PC200-7 and PC200-8, T04B59 against PC200-3 and PC200-5, TA3103 against PC100/120-5 and PC200-6. The frame tells you the size class; the Komatsu number tells you the turbine housing, the flange angle and the actuator, which is what actually fits."
+        ]
+      },
+      {
+        heading: "What to send for a Komatsu turbo cross-reference",
+        paragraphs: ["With these, the generation and the build can be confirmed without guessing."],
+        list: [
+          "Machine model including the dash number, and the serial range",
+          "Engine model from the engine plate (6D95, 6D102, 6D107, 6D114, 6D125, 6D140)",
+          "The complete part number on the old turbo \u2014 and a photo of the tag if it is legible",
+          "A wide photo showing the turbine outlet and the actuator",
+          "Whether the unit is wanted complete or as a cartridge for the existing housing",
+          "Quantity and destination"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Will a PC200-7 turbo fit a PC200-8?",
+        "No. The PC200-7 uses the 6D102 engine and the 6754-series numbers belong to the 6D107 in the PC200-8. Different engine generation, different housing and actuator; the frame name HX35 appears on both and proves nothing."
+      ],
+      [
+        "My part number is 6207-81-8331 but the seller offers 6207-81-8210 \u2014 are they the same?",
+        "They are different numbers for different engines \u2014 6207-81-8210 is listed against the PC200-5 with the SA6D95, 6207-81-8331 against the PC200-6 with the S6D95L. Treat them as different parts and ask for the pairing in writing."
+      ],
+      [
+        "Is a 6505 number usable on a PC200?",
+        "No. The 6505 series belongs to the large-frame units on the D155, PC750 and HD785 class. The flange and frame are a class larger, and the engine airflow is different."
+      ]
+    ],
+    related: [
+      { label: "Komatsu KTR110L", href: "/products/detail/ktr110l" },
+      { label: "Turbochargers in the catalog", href: "/products?family=Turbocharger" },
+      { label: "Cartridge or complete unit", href: "/blog/turbocharger-cartridge-or-complete-unit" },
+      { label: "Isuzu excavator turbo cross-reference", href: "/blog/isuzu-excavator-turbo-cross-reference-engine-class" },
+      { label: "Excavator main pump cross-reference", href: "/blog/excavator-pump-cross-reference-k3v-k5v" },
+      { label: "Send the machine and tag number for a comparison", href: "/quote" }
+    ]
   }
 ];
 
