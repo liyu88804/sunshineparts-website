@@ -14,9 +14,9 @@ const BRAND = 'SUNSHINE PARTS';
 
 const STATIC_META = {
   '/': {
-    title: `${BRAND} | Hydraulic & Pneumatic Components Supplier`,
+    title: `${BRAND} | Hydraulic, Pneumatic & Process Instrumentation`,
     description:
-      'SUNSHINE PARTS supplies hydraulic pumps, valves, solenoid and pneumatic valves, cylinders and actuators for excavators, mobile machinery and industrial systems. Send a model number for a quotation.'
+      'SUNSHINE PARTS supplies hydraulic pumps and valves, solenoid and pneumatic valves, cylinders, process control valves and industrial instruments for excavators, mobile machinery and process plants. Send a model number for a quotation.'
   },
   '/products': {
     title: `Product Catalog · Hydraulic Pumps, Valves, Cylinders | ${BRAND}`,
