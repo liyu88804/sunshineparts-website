@@ -474,3 +474,22 @@ button,a,input,textarea{min-width:0}
 .blog-more h2{font:700 20px Consolas,monospace;letter-spacing:.06em;color:#61758a;text-transform:uppercase;margin:0 0 14px}
 .blog-more .blog-list{padding:0}
 @media(max-width:720px){.blog-hero{padding:44px 18px 38px}.blog-hero h1{font-size:38px}.blog-list{padding:28px 14px}.blog-card{padding:20px 18px}.blog-post article{padding:24px 18px;border-radius:0;border-left:0;border-right:0}.blog-post .detail-breadcrumb{padding:12px 14px}}
+
+/* Model index: every model number as a crawlable link (/products) */
+.model-index{max-width:1320px;margin:0 auto;padding:6px max(28px,4vw) 6px}
+.model-index-head{max-width:720px;margin:0 0 28px;padding-top:42px;border-top:1px solid #d8e3eb}
+.model-index-head h2{margin:0 0 14px;color:#102b4d;font:700 clamp(34px,4vw,52px)/.96 Display,Arial Narrow,sans-serif;letter-spacing:-.03em}
+.model-index-head h2 em{color:#e85a24;font-style:normal}
+.model-index-head p{margin:0;color:#607286;font-size:14px;line-height:1.6}
+.model-index-group{margin:0 0 22px;padding:18px 20px 12px;border:1px solid #dbe4ef;border-radius:6px;background:#fff}
+.model-index-group h3{margin:0 0 12px;color:#102b4d;font-size:16px}
+.model-index-group h3 small{margin-left:8px;color:#8898a5;font:700 11px Consolas,monospace}
+.model-index-group ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 16px}
+.model-index-group a{display:block;padding:5px 0;color:#174f89;font-size:13px;line-height:1.35;border-bottom:1px dashed #e8eef4}
+.model-index-group a:hover{color:#e85a24}
+.related-hub-link{display:inline-flex;align-items:center;gap:7px;margin-top:22px;color:#bd5b25;font-size:14px;font-weight:800}
+.related-hub-link:hover{color:#0b428e}
+@media(max-width:720px){.model-index{padding:4px 16px 6px}.model-index-head{padding-top:32px}.model-index-group{padding:14px 14px 8px}.model-index-group ul{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.model-index-group a{font-size:12px}.related-hub-link{font-size:13px}}
+.model-index-rest{margin-top:10px!important;padding-top:10px!important;border-top:1px dashed #e2eaf1}
+.model-index-rest a{color:#6b7f90!important;font-size:12px!important}
+.model-index-rest a:hover{color:#e85a24!important}
