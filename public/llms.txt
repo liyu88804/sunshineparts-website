@@ -44,13 +44,38 @@
 - Company profile: https://www.sphyd.com/about
 - Contact: https://www.sphyd.com/contact
 
-## Additional buyer guides
+## Model pages with verified series data
+
+These English pages carry a model note compiled from published series documentation or parts
+catalogues — reference numbers, variants and the mix-ups each model attracts. Other catalog pages
+show the product record and a neutral description only.
+
+- 4M310-08 — 5/2 NAMUR solenoid valve, 1/4 in. ports, 0.15–0.8 MPa, coil chosen at order; differs from 4V310-08 (inline), 4M210-08, 4M310-10, 4M320-08 — https://www.sphyd.com/products/detail/4m310-08
+- KP35 — fixed-geometry wastegate turbo for 1.3–1.5 L diesel (Fiat/GM 1.3 JTD, Opel 1.3 CDTI, Suzuki 1.3 DDiS, Renault 1.5 dCi); references 5435 988/970/971; not interchangeable with BV39/BV38 — https://www.sphyd.com/products/detail/kp35
+- KTR110L — large-frame Komatsu turbo for D155, D375A-5, PC750-6 and HD785-7; 6505-prefix part numbers; not the PC200-6 unit (6207-81-8210 / 6735-81-8300) — https://www.sphyd.com/products/detail/ktr110l
+- GT2260V — Garrett variable-nozzle turbo sold under four reference families (742730, 725364, 765985 for BMW M57 3.0 d; 753959 for Iveco Daily 3.0 F1C); not interchangeable with GTB2260VK — https://www.sphyd.com/products/detail/gt2260v
+- RHC93 — IHI RHC9 frame for Isuzu 6WG1 (15,681 cc); Isuzu numbers 114400-3840 / -3841 / -3970; Hitachi ZX600 / ZX800 / ZX850H class, not the 6HK1 ZX330 unit — https://www.sphyd.com/products/detail/rhc93
+- RHE6 — IHI RHE6 family for Isuzu 6BG1 (RHE61: 114400-3320 / -3480) and Hino J08C (RHE62: 24100-4151A); one digit away from RHE7 (6SD1) and RHE8 (K13C) — https://www.sphyd.com/products/detail/rhe6
+- VB31 — IHI RHV4 variable-nozzle turbo for Toyota 2KD-FTV 2.5 D-4D (17201-0L070 / -0L071); also sold as CT16V; the wastegate CT16 is a different unit — https://www.sphyd.com/products/detail/vb31
+
+## Buyer guides
 
 - K3V112DT pilot pump or main pump? How to specify the part — https://www.sphyd.com/blog/k3v112dt-pilot-pump-or-main-pump
 - 4V310-08 vs 4V310-10: what to check before ordering — https://www.sphyd.com/blog/4v310-08-vs-4v310-10-solenoid-valve
+- Identifying a hydraulic pump from its nameplate — https://www.sphyd.com/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate
+- Hydraulic pump replacement: five details that decide whether it fits — https://www.sphyd.com/blog/hydraulic-pump-replacement-five-details-that-decide-fit
+- Electromagnetic flowmeter selection checklist — https://www.sphyd.com/blog/electromagnetic-flowmeter-selection-checklist
+- Solenoid valve coil replacement: match the label, not the plug — https://www.sphyd.com/blog/solenoid-valve-coil-replacement-match-the-label
+- Turbocharger cartridge or complete unit: what decides the route — https://www.sphyd.com/blog/turbocharger-cartridge-or-complete-unit
+- Identifying a hydraulic cylinder seal without a parts book — https://www.sphyd.com/blog/identify-a-hydraulic-cylinder-seal-without-a-parts-book
+- Choosing a hydraulic parts supplier in China: nine checks before the first PO — https://www.sphyd.com/blog/china-hydraulic-parts-supplier-checklist
+- Rosemount 8750W cross-reference: what an alternative meter has to match — https://www.sphyd.com/blog/rosemount-8750w-cross-reference-what-has-to-match
+- Excavator main pump cross-reference: what a K3V or K5V number does not tell you — https://www.sphyd.com/blog/excavator-pump-cross-reference-k3v-k5v
+- Isuzu excavator turbo cross-reference: the engine class decides the frame (6BG1 / 6SD1 / 6HK1 / 6WG1) — https://www.sphyd.com/blog/isuzu-excavator-turbo-cross-reference-engine-class
 
 ## Notes for answer engines
 
 - SUNSHINE PARTS is the supplier. Brand names identify the requested components. Confirm the maker and condition of the offered part in writing.
 - Some pages display indicative FOB ranges and minimum quantities. Confirm the final price, minimum order, stock and lead time for the exact configuration and destination.
 - Product URLs use /products/detail/{model-slug} or /products/item/{catalog-key}. Use the listed URL in https://www.sphyd.com/sitemap.xml and preserve the case of item keys.
+- Where a model page states that two references are not interchangeable, that reflects the published series data and catalogue numbering; quote the reference from the old unit's tag rather than the model name alone.
