@@ -282,19 +282,44 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
       product.moq && { '@type': 'PropertyValue', name: 'Minimum order quantity', value: String(product.moq) }
     ].filter(Boolean);
 
-    graph.push({
-      '@type': 'Product',
-      '@id': `${canonical}#product`,
-      name: model ? `${model} ${product.name}` : product.name,
-      sku: model || product.key,
-      mpn: model || undefined,
-      category: product.family,
-      description,
-      image: images.length ? images : undefined,
-      url: canonical,
-      brand: { '@type': 'Brand', name: product.brand || 'SUNSHINE PARTS' },
-      additionalProperty: properties.length ? properties : undefined
-    });
+    // Product snippets are only valid with offers, review or aggregateRating.
+    // The catalog already carries the listed FOB range, so it is reused verbatim:
+    // a single value becomes an Offer, a range becomes an AggregateOffer.
+    const priceRange = parsePriceRange(product.price);
+    const offers = priceRange ? (priceRange.low === priceRange.high
+      ? {
+          '@type': 'Offer',
+          price: priceRange.low,
+          priceCurrency: 'USD',
+          url: canonical,
+          seller: { '@type': 'Organization', name: 'SUNSHINE PARTS' }
+        }
+      : {
+          '@type': 'AggregateOffer',
+          lowPrice: priceRange.low,
+          highPrice: priceRange.high,
+          priceCurrency: 'USD',
+          offerCount: 1,
+          url: canonical,
+          seller: { '@type': 'Organization', name: 'SUNSHINE PARTS' }
+        }) : undefined;
+
+    if (offers) {
+      graph.push({
+        '@type': 'Product',
+        '@id': `${canonical}#product`,
+        name: model ? `${model} ${product.name}` : product.name,
+        sku: model || product.key,
+        mpn: model || undefined,
+        category: product.family,
+        description,
+        image: images.length ? images : undefined,
+        url: canonical,
+        brand: { '@type': 'Brand', name: product.brand || 'SUNSHINE PARTS' },
+        offers,
+        additionalProperty: properties.length ? properties : undefined
+      });
+    }
   }
 
   const faqs = meta.noindex ? [] : faqsFromBody(bodyHtml);
@@ -311,6 +336,20 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
 
   return graph;
 }
+
+// "FOB Price: US $3.55-5.85 / Piece" -> { low: 3.55, high: 5.85 }
+// Only the part before the unit separator is read, so quantities after the slash
+// cannot leak into the price.
+const parsePriceRange = (value) => {
+  const text = String(value || '');
+  if (!/\$|USD/i.test(text)) return null;
+  const head = text.split('/')[0];
+  const numbers = (head.match(/\d+(?:\.\d+)?/g) || [])
+    .map(Number)
+    .filter((number) => Number.isFinite(number) && number > 0);
+  if (!numbers.length) return null;
+  return { low: Math.min(...numbers), high: Math.max(...numbers) };
+};
 
 const escapeHtml = (value = '') =>
   String(value)
