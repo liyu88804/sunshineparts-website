@@ -877,6 +877,95 @@ export const POSTS = [
       { label: "Five details that decide whether a pump fits", href: "/blog/hydraulic-pump-replacement-five-details-that-decide-fit" },
       { label: "Send the pump code for a comparison", href: "/quote" }
     ]
+  },
+  {
+    slug: "isuzu-excavator-turbo-cross-reference-engine-class",
+    date: "2026-12-21",
+    title: "Isuzu excavator turbo cross-reference: the engine class decides the frame, not the model name",
+    description:
+      "6BG1, 6SD1, 6HK1 and 6WG1 are four different displacement classes, and each carries its own IHI frame. Here is how the Isuzu numbers, the IHI V-codes and the four-letter short specs line up — and where they get mixed up.",
+    kicker: "CROSS REFERENCE",
+    intro:
+      "An enquiry that says \u201cIsuzu excavator turbo\u201d can describe four different frames on four different engines. The engine model narrows it to one; the number on the old unit closes it.",
+    sections: [
+      {
+        heading: "Why the model name is not the part number",
+        paragraphs: [
+          "IHI builds the turbochargers for Isuzu\u2019s industrial sixes, and the frame steps with the engine, not with the machine badge. A 6BG1 in a 20-tonne excavator and a 6WG1 in a 60-tonne excavator are separated by two displacement classes, and so are their turbochargers: different housing, different flange, different wheel group.",
+          "The consequence is practical. Two units that photograph alike, both sold as \u201cIsuzu turbo\u201d, will not interchange. The engine plate and the reference on the old turbo are the two facts that resolve it, and neither is on the machine\u2019s model badge."
+        ]
+      },
+      {
+        heading: "The four engine classes and the frames listed against them",
+        paragraphs: [
+          "These pairings come from IHI distributor catalogues and from Isuzu\u2019s own part numbers. Where one engine shows more than one frame, that is real: the same engine was built in several ratings and emission steps, and the frame changed with it."
+        ],
+        list: [
+          "6BG1 / 6BG1T \u2014 RHE61 (114400-3320, VA720015; 114400-3480, VA720032), RHC7 (114400-2961, VC250074) and, in later builds, RHG6 (114400-3890, VB570019; 114400-3770, VB570031)",
+          "6SD1 \u2014 RHE7 (114400-3341, VC730022), with a second RHE7 build at 114400-3395 (VD730020)",
+          "6HK1 \u2014 RHG6 (114400-3900, VA570033; 114400-4380), the frame used on the ZX330 class",
+          "6WG1 \u2014 RHC92 (114400-3830, VA300018) and RHC93 (114400-3840, VB300019; 114400-3841, VA300025; 114400-3970, VA300022)"
+        ]
+      },
+      {
+        heading: "Reading the three numbers that appear on a listing",
+        paragraphs: [
+          "The same turbo shows up under three different identifiers, and buyers often compare one against another as if they were alternatives.",
+          "The Isuzu number (114400-xxxxx) is the engine maker\u2019s part number, and it is the one that decides fitment. The IHI V-code (VA/VB/VC/VD 300019 and so on) is the builder\u2019s designation for that exact build \u2014 housing angles, wheel trim, actuator. The four-letter short spec (CIBC, CIDK, CIDL, CIDP, CIDU and the rest) is a distributor convenience code pointing at the same build.",
+          "If two listings quote different numbers for what looks like one turbo, check whether they are the OEM number and the V-code of the same build before treating them as different parts \u2014 and if they belong to different builds, the OEM number is the one to order against."
+        ]
+      },
+      {
+        heading: "The expensive mix-ups",
+        paragraphs: ["Three of these account for most of the wrong shipments we see on Isuzu turbo enquiries."],
+        list: [
+          "6HK1 against 6WG1 \u2014 7,790 cc against 15,681 cc, RHG6 against RHC9. One displacement class apart, and the most common wrong pair on a \u201cZX turbo\u201d request",
+          "RHC92 against RHC93 \u2014 same 6WG1 engine family, same frame size, different build. The OEM number decides, not the name",
+          "RHG6 quoted for a 6BG1 \u2014 RHG6 does appear on later 6BG1 builds, but the 114400-3890 / -3770 units are not the RHE61 that earlier 6BG1 machines used"
+        ]
+      },
+      {
+        heading: "Cartridge or complete unit: decide with the same numbers",
+        paragraphs: [
+          "Once the frame is settled, the next decision is whether to replace the whole unit or only the rotating group. On these large frames the housing is usually serviceable \u2014 unless the turbine housing is cracked at the wastegate or the compressor cover is eroded, in which case a cartridge leaves you with a worn housing around a new core.",
+          "The check is the same either way: measure the old housing at the seal bore and the vane or nozzle area, and look for cracks around the inlet. A cartridge into a tired housing is a short-lived repair."
+        ]
+      },
+      {
+        heading: "What to send for an Isuzu turbo cross-reference",
+        paragraphs: ["With these, the frame and the build can be confirmed without stripping the machine."],
+        list: [
+          "The engine model and serial from the plate, not only the machine model",
+          "The full number on the old turbo tag \u2014 Isuzu number and V-code if both are legible",
+          "A photo of the tag and a wide photo showing the turbine housing outlet and the actuator",
+          "Machine make, model and serial range",
+          "Whether the unit is being replaced whole or rebuilt around a cartridge",
+          "Quantity and destination"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Can an RHG6 replace an RHC93?",
+        "No. RHG6 is the frame for the 6HK1, a 7.79 litre engine; RHC93 belongs to the 6WG1 at 15.68 litres. The housings, flanges and wheel groups differ, and the engine will not make the airflow either unit was matched to."
+      ],
+      [
+        "My tag shows an Isuzu number and a V-code that do not match any listing on the same page \u2014 which one is the part?",
+        "They are the same part seen from two sides: the Isuzu number is the engine maker\u2019s part number, the V-code is IHI\u2019s build designation. Quote both, and the build can be confirmed without ambiguity."
+      ],
+      [
+        "Is a cartridge acceptable on these large frames?",
+        "Often, if the housing is sound and the bearing bore is within tolerance. On a cracked or eroded housing a cartridge is the wrong route; the complete unit is."
+      ]
+    ],
+    related: [
+      { label: "IHI RHC93 for Isuzu 6WG1", href: "/products/detail/rhc93" },
+      { label: "IHI RHE6 for 6BG1", href: "/products/detail/rhe6" },
+      { label: "Komatsu KTR110L", href: "/products/detail/ktr110l" },
+      { label: "Turbochargers in the catalog", href: "/products?family=Turbocharger" },
+      { label: "Cartridge or complete unit", href: "/blog/turbocharger-cartridge-or-complete-unit" },
+      { label: "Send the engine and tag number for a comparison", href: "/quote" }
+    ]
   }
 ];
 
