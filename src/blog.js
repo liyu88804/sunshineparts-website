@@ -584,6 +584,122 @@ export const POSTS = [
       { label: "How to identify a hydraulic pump from its nameplate", href: "/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate" },
       { label: "Send the measurements for a quotation", href: "/quote" }
     ]
+  },
+  {
+    slug: "china-hydraulic-parts-supplier-checklist",
+    date: "2026-12-21",
+    title: "Choosing a hydraulic parts supplier in China: nine checks before the first PO",
+    description:
+      "Most sourcing failures are decided before the order, not after it. These nine checks separate a supplier who can answer a technical question from one who forwards a catalogue.",
+    kicker: "SUPPLIER DUE DILIGENCE",
+    intro:
+      "The question buyers actually ask is not where to find a Chinese supplier \u2014 there are thousands \u2014 but how to tell, in two emails, which one will still answer the phone when a part arrives wrong. These nine checks are the ones that carry the most signal per minute spent.",
+    sections: [
+      {
+        heading: "1. Send a real part number, not a general request",
+        paragraphs: [
+          "Open with one specific model, a photo, the machine it fits and the quantity. A supplier who can respond to the variant \u2014 rotation, suffix, port arrangement, control type \u2014 is reading the part. A supplier who replies with a catalogue page and a price range is forwarding, not engineering.",
+          "This is the cheapest test available and it costs one email."
+        ]
+      },
+      {
+        heading: "2. Confirm who you are actually buying from",
+        paragraphs: ["Factory, trading company or a person reselling from a marketplace are all legitimate, but they carry different risk and should be priced differently."],
+        list: [
+          "Full company name, registration number and the address on the invoice",
+          "Whether the address matches where the goods are said to be made",
+          "A short video call showing the part in hand, not only a warehouse walk-through",
+          "Which party issues the commercial invoice and which party receives the payment"
+        ]
+      },
+      {
+        heading: "3. Ask a question that only a technician can answer",
+        paragraphs: ["Two or three technical questions will separate a sales desk from a technical one, faster than any certificate."],
+        list: [
+          "What is the difference between the two suffix variants of the model you quoted?",
+          "Can you send a dimensional drawing with the quotation?",
+          "What is the continuous and the peak pressure rating of the unit offered?",
+          "If the part does not fit, what exactly is covered and for how long?"
+        ]
+      },
+      {
+        heading: "4. Samples and documents before volume",
+        paragraphs: [
+          "For a first order, a paid sample is cheaper than a wrong container. Agree in writing what the sample has to prove: dimensions, mounting, rotation, pressure holding, or simply that the part exists as described.",
+          "Ask which documents come with the shipment \u2014 packing list, inspection record, material or test certificates where relevant \u2014 and confirm availability per order rather than assuming they are standard. Certificates that matter in your market should be named explicitly, not referred to as \u201call certificates available\u201d."
+        ]
+      },
+      {
+        heading: "5. Payment structure is a risk decision",
+        paragraphs: [
+          "No first order should put the whole value at risk before anything ships. A deposit against a balance on documents, or a platform escrow where the amount justifies the fee, keeps both sides honest.",
+          "Confirm the currency, the bank details through a second channel, and the Incoterm in writing. Bank detail changes arriving by email mid-order are the single most common fraud pattern in this trade \u2014 verify them by phone or video before paying."
+        ]
+      },
+      {
+        heading: "6. Define warranty in terms of failure modes",
+        paragraphs: [
+          "\u201cOne year warranty\u201d means very little on its own. What matters is whether a fit failure and a functional failure are treated the same way, who pays return freight, and how quickly a replacement is dispatched.",
+          "A supplier who cannot describe the process in two sentences has not thought about it \u2014 which usually means you will be negotiating it after the problem, when you have the least leverage."
+        ]
+      },
+      {
+        heading: "7. Check the boring things",
+        paragraphs: ["These decide whether an order arrives intact, and they are visible before you pay."],
+        list: [
+          "Packing standard for the part: individual box, rust prevention, moisture barrier, pallet type",
+          "Lead time stated as a date, not as \u201cabout three weeks\u201d",
+          "Who is responsible for export documentation and origin marking",
+          "Whether the same model can be supplied again in six months \u2014 repeatability matters more than one good shipment"
+        ]
+      },
+      {
+        heading: "8. Red flags worth walking away from",
+        paragraphs: ["Any single one of these is a reason to slow down, not necessarily to refuse."],
+        list: [
+          "A price far below every other quote with no explanation of what is different",
+          "Refusal to send a photo of the actual unit being offered",
+          "Pressure to pay outside the platform or to a personal account",
+          "Answers that change between emails, or a technical question answered with a discount",
+          "No company details on the invoice, or an invoice from a name you have never seen"
+        ]
+      },
+      {
+        heading: "9. The first message that gets a useful reply",
+        paragraphs: ["Write these nine lines once and reuse them. It is the format that produces quotable answers."],
+        list: [
+          "Model or series exactly as printed on the plate, including the suffix",
+          "Two or three photos: the plate, the whole unit, the mounting",
+          "Machine make, model and year",
+          "What the part is doing wrong, or that it is for stock",
+          "Quantity for the first order and the expected annual quantity",
+          "Destination country and postcode",
+          "Required documents and any certification your market demands",
+          "Payment method you can work with, and the Incoterm you prefer",
+          "The date you need it on site"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Is a trading company worse than a factory?",
+        "Not automatically. A good trading company can consolidate several brands and handle documentation better than a small factory. What matters is that they are open about which they are and can answer technically."
+      ],
+      [
+        "How much should I pay up front on a first order?",
+        "Enough to commit, not enough to hurt. A deposit with the balance against shipping documents is common; a first order paid in full before production removes every incentive to fix problems."
+      ],
+      [
+        "Do brand names on the quotation mean the part is original?",
+        "No. Brand names describe the component being sourced. Ask directly whether the offer is an original part, a compatible alternative or a replacement series, and get the answer in writing on the quotation."
+      ]
+    ],
+    related: [
+      { label: "Hydraulic pumps in the catalog", href: "/products?family=Pumps" },
+      { label: "How to identify a hydraulic pump from its nameplate", href: "/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate" },
+      { label: "Quality information", href: "/certifications" },
+      { label: "Send the first message", href: "/quote" }
+    ]
   }
 ];
 
