@@ -26,7 +26,7 @@ const STATIC_META = {
   '/quote': {
     title: `Request a Quotation | ${BRAND}`,
     description:
-      'Send the model number, quantity and destination. Attach a nameplate photo for faster matching. SUNSHINE PARTS replies within one business day.'
+      'Send the model number, quantity and destination. Attach a nameplate photo for faster matching. SUNSHINE PARTS replies within 2 working hours during office hours and confirms MOQ, FOB range and lead time per model.'
   },
   '/about': {
     title: `About ${BRAND} · Sunshinepower (Wuxi) Co., Ltd.`,
