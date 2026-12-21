@@ -787,6 +787,96 @@ export const POSTS = [
       { label: "Flowmeter selection checklist", href: "/blog/electromagnetic-flowmeter-selection-checklist" },
       { label: "Send the data sheet for a comparison", href: "/quote" }
     ]
+  },
+  {
+    slug: "excavator-pump-cross-reference-k3v-k5v",
+    date: "2026-12-21",
+    title: "Cross-referencing an excavator main pump: what a K3V or K5V number does not tell you",
+    description:
+      "The series and displacement identify a family. Regulator type, rotation, port layout and mounting decide whether the pump runs the machine or fights it.",
+    kicker: "CROSS REFERENCE",
+    intro:
+      "Two excavator pumps can carry the same series code and the same displacement and still be different parts. The number narrows the search; the six items below close it.",
+    sections: [
+      {
+        heading: "What the number actually identifies",
+        paragraphs: [
+          "A reference like K3V112 or K5V80 combines a series and a displacement. That is enough to find the family, the range of displacements around it and the machines it is commonly used on \u2014 and that is all it does.",
+          "The same family is built with several regulator types, two rotations, different port orientations and, on many machines, with or without a small pilot pump bolted to the rear. Those variants are usually recorded in the suffix or only on the machine\u2019s parts list."
+        ]
+      },
+      {
+        heading: "The six values to compare before accepting a substitute",
+        paragraphs: ["Put them side by side for the original and the offer. Any difference has to be explained, not negotiated down."],
+        list: [
+          "Displacement in cm\u00b3/rev, matched exactly",
+          "Regulator or control type \u2014 and its setting, not just its name",
+          "Rotation, as seen from the shaft end",
+          "Mounting flange and shaft \u2014 spline, key or taper, and the pilot diameter",
+          "Port layout \u2014 which port is on which side, and the thread or flange standard",
+          "Pilot pump \u2014 present or not, and its own displacement"
+        ]
+      },
+      {
+        heading: "The regulator is where substitutes go wrong",
+        paragraphs: [
+          "A pump with the wrong regulator bolts up, runs, and then behaves badly: functions go slow under load, the engine labours or stalls, oil temperature climbs, or the machine will not hold a steady digging force.",
+          "The reason is that the regulator decides how the pump destrokes as pressure rises. Torque-limiting, negative flow control and load-sensing arrangements are not interchangeable on a machine that expects one of them, and even the correct type set to the wrong cut-off pressure behaves like a fault."
+        ]
+      },
+      {
+        heading: "Where aftermarket pumps differ from each other",
+        paragraphs: ["Two pumps can look identical from the outside and differ in ways that only show up in service."],
+        list: [
+          "Housing machining and bearing selection, which decide life at high pressure",
+          "Cylinder block and plunger finish, which decide internal leakage as the pump warms",
+          "Valve plate material and flatness",
+          "Regulator springs and spool finish, which decide setting stability",
+          "Quality of the rear pilot pump on machines that use one"
+        ]
+      },
+      {
+        heading: "Ask for a test record, not a promise",
+        paragraphs: [
+          "A pump that is tested before dispatch can be described in numbers: flow at rated pressure and at a couple of intermediate points, case drain leakage at operating temperature, and no-load noise. Ask for those values for the unit being offered.",
+          "A supplier who cannot produce a test record is selling a box. That is a legitimate position for some buyers, but it should be priced accordingly and never confused with a tested unit."
+        ]
+      },
+      {
+        heading: "What to send for a pump cross-reference",
+        paragraphs: ["With these, a comparison can be made without the machine being stripped."],
+        list: [
+          "The complete code as printed, including the suffix",
+          "Nameplate photo and a wide photo of the pump showing the regulator and rear end",
+          "Machine make, model and serial range",
+          "Number of pumps on the machine and whether both are being replaced",
+          "What the machine is doing wrong, and any pressure readings taken on site",
+          "Quantity and destination"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Can a different series with the same displacement be used?",
+        "Sometimes, if the six values match and the regulator can be set to the machine. It is a engineering decision rather than a price decision, and the comparison has to be made line by line before the order."
+      ],
+      [
+        "What do the letters after the displacement mean?",
+        "They record the regulator and variant arrangement of that build. The meaning is specific to the series, so it should be read from the maker\u2019s designation table or confirmed from the machine\u2019s parts list rather than guessed."
+      ],
+      [
+        "On a twin-pump machine, do both pumps have to be replaced?",
+        "Not always. Replace the failed unit and check the healthy one for case drain and pressure holding. Mixing a new pump with a worn one is acceptable if the worn one still meets its test values."
+      ]
+    ],
+    related: [
+      { label: "Kawasaki K5V80", href: "/products/detail/k5v80" },
+      { label: "Kawasaki K3V63DT", href: "/products/detail/k3v63dt" },
+      { label: "Kawasaki K3V112DT", href: "/products/detail/k3v112dt" },
+      { label: "Hydraulic pumps in the catalog", href: "/products?family=Pumps" },
+      { label: "Five details that decide whether a pump fits", href: "/blog/hydraulic-pump-replacement-five-details-that-decide-fit" },
+      { label: "Send the pump code for a comparison", href: "/quote" }
+    ]
   }
 ];
 
