@@ -344,8 +344,8 @@ const parsePriceRange = (value) => {
   const text = String(value || '');
   if (!/\$|USD/i.test(text)) return null;
   const head = text.split('/')[0];
-  const numbers = (head.match(/\d+(?:\.\d+)?/g) || [])
-    .map(Number)
+  const numbers = (head.match(/\d[\d,]*(?:\.\d+)?/g) || [])
+    .map((raw) => Number(raw.replace(/,/g, '')))
     .filter((number) => Number.isFinite(number) && number > 0);
   if (!numbers.length) return null;
   return { low: Math.min(...numbers), high: Math.max(...numbers) };
