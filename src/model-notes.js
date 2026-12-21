@@ -136,6 +136,175 @@ export const MODEL_NOTES = {
       ['My PC200-6 needs a turbo — is it a KTR110L?', 'No. The PC200-6 is served by 6207-81-8210 / 6207-81-8331 (S6D95L) or 6735-81-8300 / 6735-81-8031 (S6D102). KTR110L is the large frame used on D155, D375A-5, PC750-6 and HD785-7.'],
       ['What do you need to confirm the match?', 'The machine model and serial, the engine model, and a photo of the tag on the old turbo. The 6505 reference on that tag identifies the exact variant.']
     ]
+  },
+
+  gt2260v: {
+    title: 'GT2260V: one model name, four reference families',
+    intro: [
+      'The GT2260V is Garrett\'s variable-nozzle turbo for 3.0 litre six-cylinder diesels. A ring of movable vanes sits at the turbine inlet in place of a wastegate, so one housing behaves like a small A/R at low engine speed and a large one near rated power.',
+      'The four reference families it is sold under belong to different vehicles: 742730 and 725364 to BMW\'s M57 3.0 d, 765985 to the later X5 / X6 3.0 sd, and 753959 to the Iveco Daily 3.0 F1C. They share a model name and little else that matters — the turbine housing, the outlet flange and the actuator are set per application, so the reference on the tag selects the part, not the name.'
+    ],
+    table: [
+      ['Type', 'Variable nozzle turbine (VNT); no wastegate'],
+      ['Reference families', '742730 · 725364 · 765985 · 753959'],
+      ['BMW applications listed', '530d / 730d (M57N, M57TU, M57DTUE65) · X5 3.0d (M57N) · X5 / X6 3.0 sd'],
+      ['BMW OE examples', '7790306G / 7790308G (742730) · 11657796314 (765985)'],
+      ['Iveco application listed', 'Daily 3.0 F1C, Euro III'],
+      ['Iveco OE examples', '504093025 · 504093025C (753959)'],
+      ['Catalogue variants listed', '742730-5001S / -5003S / -5015S / -5018S · 753959-0001 to -0004 · 765985-0001 to -0006'],
+      ['Later generation', 'GTB2260VK — redesigned aerodynamics, electronically actuated vane ring']
+    ],
+    fitFor: [
+      'BMW 530d and 730d with M57N / M57TU where the tag reads 742730 or 725364',
+      'BMW X5 / X6 3.0 sd where the tag reads 765985',
+      'Iveco Daily 3.0 F1C where the tag reads 753959 and the OE number is 504093025',
+      'Any core whose label reference is one of the four families above'
+    ],
+    notFitFor: [
+      'Vehicles that left the factory with a GTB2260VK — later generation wheels and an electronic actuator, so the boost map does not carry over',
+      'A different 3.0 d reference than the one on your tag — the name matches, the housing and actuator do not',
+      'Fixed-geometry wastegate applications, where the manifold and the control strategy are different again'
+    ],
+    confusedWith: [
+      ['725364 vs 742730', 'Both are GT2260V units listed for the BMW M57 3.0 d, but against different power ratings and build dates — 725364 sits with the M57TU / M57DTUE65 applications, 742730 with the 160 kW M57N. Ordering by model name alone gets the wrong one'],
+      ['765985', 'The X5 / X6 3.0 sd reference; same model name, different build and a different OE family (11657796314)'],
+      ['753959', 'Iveco Daily housing and outlet — it will not meet a BMW manifold'],
+      ['GTB2260VK', 'The generation that replaced the GT: different compressor and turbine aerodynamics, and an electronic actuator in place of the pneumatic one, so the ECU calibration does not match']
+    ],
+    reading: [
+      '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate'
+    ],
+    faqs: [
+      ['Is a GT2260V a direct replacement for a GTB2260VK?', 'No. The GTB generation has different wheel aerodynamics and drives the vanes electronically; the actuator and the boost map the ECU expects are not the same. Match the reference family and the actuator.'],
+      ['Which reference do I need?', 'The one on the tag of the failed unit — 742730, 725364, 765985 or 753959 — together with the vehicle OE number. All four are sold as GT2260V, and only the reference tells them apart.']
+    ]
+  },
+
+  rhc93: {
+    title: 'RHC93: the IHI frame for Isuzu 6WG1 machines',
+    intro: [
+      'RHC93 is the IHI RHC9 frame built for Isuzu\'s 6WG1 — the 15.681 litre six (147 × 154 mm) that powers Hitachi\'s heavy excavators from the ZX600 upward. It is a full displacement class larger than the RHG6 used on 6HK1 machines, and both get sold under the same "Isuzu excavator turbo" description.',
+      'Parts catalogues attach three Isuzu numbers to RHC93: 114400-3840, 114400-3841 and 114400-3970, with short specs CIDL, CIDU and CIDP and V-codes VB300019, VA300025 and VA300022. The build, not the model name, separates them — so the number on the old unit or its tag is the only reliable selector.'
+    ],
+    table: [
+      ['Series', 'IHI RHC9, large frame, oil-cooled bearing housing'],
+      ['Engine', 'Isuzu 6WG1T / 6WG1TC — 15,681 cc, 147 × 154 mm, six cylinder'],
+      ['Isuzu 114400-3840', 'Short spec CIDL, VA/VB300019'],
+      ['Isuzu 114400-3841', 'Short spec CIDU, VA300025'],
+      ['Isuzu 114400-3970', 'Short spec CIDP, VA300022'],
+      ['Build reference listed for 114400-3970', 'RHC93-19223Q39NHBRL7417CC'],
+      ['Housing geometry (same listing)', 'Turbine A/R 39 · compressor angle 218° · turbine angle 38°'],
+      ['Machines listed with 6WG1', 'Hitachi ZX600 (BB-6WG1X) · ZX800 / ZX850H (BB-6WG1T)']
+    ],
+    fitFor: [
+      'Hitachi ZX600, ZX800 and ZX850H with the 6WG1 engine',
+      'Isuzu 6WG1T / 6WG1TC applications where the tag reads 114400-3840, -3841 or -3970',
+      'Rebuilds where the old CHRA carries an RHC9 / RHC93 casting mark'
+    ],
+    notFitFor: [
+      'ZX330 / ZX350 class machines — the 6HK1 takes RHG6 (114400-3890 / -3900 / -4380), a smaller frame',
+      '6BG1 machines such as the EX200 series — those use RHE61 or RHC7 references',
+      '6SD1 machines — RHE7 (114400-3341)',
+      'Any 6HK1 / 6UZ1 application, which sits one or two displacement classes below 6WG1'
+    ],
+    confusedWith: [
+      ['RHC92 (114400-3830, VA300018)', 'Same 6WG1 engine family and the same frame size; catalogues list RHC92 against the 6WG1T build while RHC93 covers the 6WG1TC numbers, so take the OEM number rather than the name'],
+      ['RHG6 (114400-3890 / -3900 / -4380)', 'The 6HK1 (7,790 cc) turbo used on ZX330-class machines — a smaller frame with different flanges'],
+      ['RHE7 (114400-3341)', '6SD1 engine, another frame again, frequently quoted as "the Isuzu six-cylinder turbo"']
+    ],
+    reading: [
+      '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/excavator-pump-cross-reference-k3v-k5v'
+    ],
+    faqs: [
+      ['Is RHC93 the turbo for a ZX330?', 'No. The ZX330 runs the Isuzu 6HK1, which takes the RHG6 (114400-3890 / -3900 / -4380). RHC93 belongs to the 6WG1 machines — ZX600, ZX800, ZX850H.'],
+      ['Several RHC93 listings quote different part numbers — which is mine?', 'All three are genuine RHC93 references for different builds: 114400-3840, -3841 and -3970. The number on the old unit or its tag decides; a photo of the tag settles it in one step.']
+    ]
+  },
+
+  rhe6: {
+    title: 'RHE6: the frame behind Isuzu 6BG1 and Hino J08C listings',
+    intro: [
+      'RHE6 sits in the middle of IHI\'s RHE group: above the RHC7 and RHG6 frames used on 6BG1 machines, below the RHE7 that serves 6SD1. Most of the RHE6 demand comes from two engines — Isuzu\'s 6BG1 in construction equipment and Hino\'s J08C in trucks — and from the fact that "RHE" on its own identifies neither.',
+      'The catalogue numbers make the split visible. RHE61 carries VA720015 / 114400-3320 and VA720032 / 114400-3480 against 6BG1; the plain RHE6 appears as VA720061 / 114400-4030 with short spec CIDK; RHE62 is listed with 24100-4151A under V-720060. One digit in the reference decides whether the unit fits.'
+    ],
+    table: [
+      ['Series', 'IHI RHE6 — RHE6, RHE61, RHE62 builds'],
+      ['Isuzu 6BG1T', '114400-3320 (RHE61, VA720015) · 114400-3480 (RHE61, VA720032)'],
+      ['Isuzu 6BG1, construction', '114400-4030 (RHE6, VA720061), short spec CIDK'],
+      ['Hino listing', '24100-4151A (RHE62, V-720060), catalogued against J08C'],
+      ['Next size up', 'RHE7 — 114400-3341 (VC730022), 6SD1'],
+      ['Frame above that', 'RHE8 — 24100-2712A (VC740011), K13C']
+    ],
+    fitFor: [
+      'Isuzu 6BG1 / 6BG1T applications, including the EX200-5 class excavators',
+      'Isuzu 6BG1 in construction equipment where the tag reads 114400-4030',
+      'Hino trucks where the tag reads 24100-4151A',
+      'Rebuilds with an RHE6 / RHE61 casting mark on the old centre housing'
+    ],
+    notFitFor: [
+      '6SD1 engines — that is RHE7 (114400-3341)',
+      'Hino K13C — RHE8 (24100-2712A)',
+      '6HK1 machines — RHG6 (114400-3890 / -3900 / -4380)',
+      '6WG1 heavy excavators — RHC92 / RHC93, a much larger frame'
+    ],
+    confusedWith: [
+      ['RHE7 (114400-3341, VC730022)', 'One digit up, and the 6SD1 unit most often quoted in place of an RHE6 — housing and wheel sizes differ'],
+      ['RHE8 (24100-2712A, VC740011)', 'Hino K13C, larger again'],
+      ['RHG6 (114400-3890 / -3900)', '6HK1 engine; different frame, and the usual substitute offer when an RHE6 is out of stock'],
+      ['RHC7 (114400-2961, VC250074)', '6BG1T but the older, smaller frame — same engine, not the same turbo']
+    ],
+    reading: [
+      '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/excavator-pump-cross-reference-k3v-k5v'
+    ],
+    faqs: [
+      ['Is RHE6 the same as RHE61?', 'RHE61 is a build of the RHE6 family: 114400-3320 (VA720015) and 114400-3480 (VA720032) are RHE61 references, while the plain RHE6 appears as 114400-4030 / VA720061. The OEM number, not the family name, identifies the part.'],
+      ['Which engine does RHE6 serve?', 'Catalogue listings tie it to Isuzu 6BG1 / 6BG1T and, for the RHE62 build, to Hino\'s J08C. If your engine is a 6SD1 you are in RHE7 territory; K13C is RHE8.']
+    ]
+  },
+
+  vb31: {
+    title: 'VB31: the IHI variable-nozzle unit on Toyota\'s 2KD-FTV',
+    intro: [
+      'VB31 is the IHI RHV4 variable-nozzle turbo fitted to Toyota\'s 2KD-FTV 2.5 D-4D. A vane ring replaces the wastegate: an actuator on the compressor side drives it through a crank and unison ring, so the housing gives boost at low engine speed without a bypass valve.',
+      'In the aftermarket the same unit is sold under two names at once — VB31 and CT16V — and against two Toyota numbers, 17201-0L070 and 17201-0L071, which cover different build ranges of the same 2.5 D-4D. The fixed-geometry CT16 is a separate turbo, and a CT16 is not a substitute for a CT16V.'
+    ],
+    table: [
+      ['Type', 'Variable nozzle turbine (VNT) with electronic vane actuator'],
+      ['Series', 'IHI RHV4, sold as VB31 / CT16V'],
+      ['Engine', 'Toyota 2KD-FTV, 2.5 L D-4D'],
+      ['Toyota numbers', '17201-0L070 · 17201-0L071'],
+      ['Power ratings listed', '88 kW (120 hp) and 106 kW (144 hp) versions'],
+      ['Cooling', 'Oil and water cooled'],
+      ['Applications listed', 'Hilux Vigo / KUN26 · Fortuner · Innova · HiAce with 2KD-FTV'],
+      ['Fixed-geometry sibling', 'CT16 (wastegate) — 17201-0L030 / 17201-30120']
+    ],
+    fitFor: [
+      'Hilux Vigo / KUN26 with the 2KD-FTV 2.5 D-4D',
+      'Fortuner, Innova and HiAce with the same engine',
+      'Units whose tag reads 17201-0L070 or 17201-0L071'
+    ],
+    notFitFor: [
+      '1KD-FTV 3.0 applications, which use their own numbers (17201-0L040 / -0L041 / -0L042)',
+      '1GD-FTV / 2GD-FTV 2.8 and 2.4 engines — later generation VNT, different mounting and control',
+      'Vehicles that left the factory with a wastegate CT16 — the ECU has no vane control to drive'
+    ],
+    confusedWith: [
+      ['CT16 (wastegate)', 'Similar housing family, bypass valve instead of vanes: 17201-0L030 / 17201-30120 belong to it. Fitting one where the ECU expects vane control leaves the boost map wrong'],
+      ['1KD-FTV CT16V (17201-0L040 / -0L041 / -0L042)', 'The 3.0 litre version of the same idea — different flow and different numbers'],
+      ['VB35 / VB41', 'Other IHI variable frames used on different displacements; the model name alone does not cross them']
+    ],
+    reading: [
+      '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/china-hydraulic-parts-supplier-checklist'
+    ],
+    faqs: [
+      ['Is VB31 the same as CT16V?', 'In practice yes — CT16V is the name used in aftermarket catalogues for the variable-nozzle 2KD-FTV unit, and VB31 is IHI\'s designation. Both appear against 17201-0L070 / 17201-0L071.'],
+      ['My Hilux had a CT16 — can I fit a VB31?', 'No. The CT16 controls boost with a wastegate and the VB31 with vanes; the engine was calibrated for one of them. Replace like for like.'],
+      ['Do I need 17201-0L070 or 17201-0L071?', 'They cover different build ranges and ratings of the same 2KD-FTV. Quote the number on the old tag together with the VIN or engine number and the match is unambiguous.']
+    ]
   }
 };
 
