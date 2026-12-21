@@ -1061,6 +1061,102 @@ export const POSTS = [
       { label: "Excavator main pump cross-reference", href: "/blog/excavator-pump-cross-reference-k3v-k5v" },
       { label: "Send the machine and tag number for a comparison", href: "/quote" }
     ]
+  },
+  {
+    slug: "rexroth-a10vso-cross-reference-read-the-order-code",
+    date: "2026-12-21",
+    title: "Rexroth A10VSO cross-reference: A10VSO 45 is a size, not a pump",
+    description:
+      "A10VSO45DFR1/31R is an order code with six blocks that each change the part. Here is what has to match between two A10VSO pumps, why series 31 and 32 renamed their control codes, and where A11VO stops being a substitute.",
+    kicker: "CROSS REFERENCE",
+    intro:
+      "Two pumps both sold as \u201cA10VSO 45\u201d can be different parts: one pressure-controlled, one load-sensing, one right-hand, one left-hand. The size only sets displacement. The blocks after it decide whether the pump does the job and whether it bolts on.",
+    sections: [
+      {
+        heading: "The string is the part",
+        paragraphs: [
+          "Take A10VSO45DFR1/31R-PPA12N00. It reads as a sequence of decisions: axial piston unit, open circuit, size 45, pressure and flow control with the X-T port plugged, series 31, clockwise rotation, parallel keyed shaft, two-hole flange, port plate 12, no through drive.",
+          "Change one block and the pump changes type: DFR instead of DFR1 opens the X-T port, L instead of R reverses the hand, N00 to K52 adds a through drive. Quoting from the size alone is where most of these orders go wrong, because none of those differences shows in a photo of the pump body."
+        ]
+      },
+      {
+        heading: "The S in A10VSO is size 18",
+        paragraphs: [
+          "In the Rexroth order code the axial piston unit block is A10VS for size 18 and A10V for sizes 28 to 140. The commercial habit of writing A10VSO for all of them is harmless in conversation and misleading in a quote request, because it hides which size the customer actually means.",
+          "Series 31 covers sizes 18, 28, 45, 71, 88, 100 and 140 at 280 bar nominal and 350 bar maximum, open circuit, with a through drive rated for a second pump of the same size."
+        ]
+      },
+      {
+        heading: "Series 31 and 32 are not the same pump renamed",
+        paragraphs: [
+          "Series 32 starts at size 45 and runs to 180, uses a four-hole mounting flange, and offers three port plates: 12, 22 and 32, where 22 and 32 carry a universal through drive, with and without pulsation damping. Series 31 uses a two-hole flange and port plates 12 or 42.",
+          "The control codes were renamed at the same time: what series 31 calls DFR (X-T open) and DFR1 (X-T plugged, with flushing) appears in series 32 as DRF and DRS. So a request for \u201cA10VSO 45 DFR1/31\u201d cannot be filled with a 32-series DRF unit on the grounds that the letters moved."
+        ]
+      },
+      {
+        heading: "Reading the control suffix",
+        paragraphs: ["The suffix is the function, and the function is what the circuit was designed around."],
+        list: [
+          "DG \u2014 two-point control, direct operated; the pump runs at minimum or maximum swivel angle only",
+          "DR \u2014 pressure control; the pump holds a set pressure, the classic constant-pressure supply",
+          "DRG \u2014 pressure control with the cut-off set remotely by a pilot line",
+          "DFR \u2014 pressure and flow control, X-T port open; load sensing for a system with a bleed",
+          "DFR1 \u2014 the same with X-T plugged and a flushing function; the usual choice for a closed load-sensing signal",
+          "DRSC \u2014 X-T plugged without flushing, for circuits that must not bleed",
+          "DFLR \u2014 pressure, flow and power control, for a drive that has to be torque-limited",
+          "ED71 / ED72 \u2014 electric pressure control, negative characteristic, 12 V and 24 V",
+          "ER71 / ER72 \u2014 the same with positive characteristic; the solenoid current has to be limited, which is a separate accessory"
+        ]
+      },
+      {
+        heading: "R and L are read from the drive shaft",
+        paragraphs: [
+          "Direction of rotation is specified as viewed on the drive shaft, so a unit that looks correct in a listing can be the wrong hand once the shaft is in front of you. A left-hand pump on a right-hand bell housing does not fail gradually: it runs dry on the suction side from the first minute.",
+          "The type code lists both R and L for every size, which is why the hand is a field in the order and never an assumption."
+        ]
+      },
+      {
+        heading: "Where A11VO stops being a substitute",
+        paragraphs: [
+          "A11VO is a separate family: series 1x, sizes 40, 60, 75, 95, 130, 145, 190 and 260, nominal pressure 350 bar and maximum 400 bar, also open circuit. The A11VLO versions of 130, 145, 190 and 260 carry an integrated charge pump.",
+          "The size numbers are close enough to invite substitution \u2014 an A10VO140 against an A11VO130 \u2014 but the control codes, the mounting and the through-drive ratings are a different set. A11VO is chosen for a higher pressure duty on mobile equipment, not as a drop-in for an A10VO of similar displacement."
+        ]
+      },
+      {
+        heading: "What to send for an A10VSO cross-reference",
+        paragraphs: ["Any one of the first three items usually settles the part on its own; together they make the quote verifiable."],
+        list: [
+          "The complete order code from the pump nameplate, including the block after the series (31 or 32)",
+          "The control suffix and whether the X-T port is open or plugged",
+          "Rotation as stamped, and a photo of the shaft and flange",
+          "Displacement and the machine or power pack it serves",
+          "Whether a through drive is needed for a second pump",
+          "Quantity and destination"
+        ]
+      }
+    ],
+    faqs: [
+      [
+        "Can a series 32 A10VSO replace a series 31 unit of the same size?",
+        "Not on the strength of the size. Series 32 begins at size 45, uses a four-hole flange and renames the control codes \u2014 DFR and DFR1 become DRF and DRS \u2014 and its port plates are 12, 22 and 32 rather than 12 and 42. The mounting and the hydraulic signal both have to be checked."
+      ],
+      [
+        "Is A10VSO 45 the same as A10VO 45?",
+        "The size is the same displacement, but the code differs: in the Rexroth order code A10VS is the size 18 designation and sizes 28 to 140 are coded A10V. What matters for a replacement is the full string \u2014 control, series, hand, shaft, flange and port plate."
+      ],
+      [
+        "Does a DFR1 pump work where the drawing says DFR?",
+        "They differ in the X-T port: DFR has it open, DFR1 has it plugged with a flushing function. Substituting one for the other changes how the load-sensing signal behaves, so the drawing governs."
+      ]
+    ],
+    related: [
+      { label: "A11VO130 in the catalog", href: "/products/detail/a11vo130" },
+      { label: "Pumps in the catalog", href: "/products?family=Pumps" },
+      { label: "Five details that decide whether a pump fits", href: "/blog/hydraulic-pump-replacement-five-details-that-decide-fit" },
+      { label: "How to identify a hydraulic pump from its nameplate", href: "/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate" },
+      { label: "Excavator pump cross-reference: K3V and K5V", href: "/blog/excavator-pump-cross-reference-k3v-k5v" },
+      { label: "Send the nameplate string for a comparison", href: "/quote" }
+    ]
   }
 ];
 

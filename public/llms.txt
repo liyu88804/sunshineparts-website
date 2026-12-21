@@ -73,6 +73,7 @@ show the product record and a neutral description only.
 - Excavator main pump cross-reference: what a K3V or K5V number does not tell you — https://www.sphyd.com/blog/excavator-pump-cross-reference-k3v-k5v
 - Isuzu excavator turbo cross-reference: the engine class decides the frame (6BG1 / 6SD1 / 6HK1 / 6WG1) — https://www.sphyd.com/blog/isuzu-excavator-turbo-cross-reference-engine-class
 - Komatsu excavator turbo cross-reference: the same badge, three engines (6207 / 6209 / 6738 / 6754 / 6222 / 6743 / 6506 / 6505) — https://www.sphyd.com/blog/komatsu-excavator-turbo-cross-reference-model-to-part-number
+- Rexroth A10VSO cross-reference: the size is not the pump, series 31 vs 32 renamed the control codes — https://www.sphyd.com/blog/rexroth-a10vso-cross-reference-read-the-order-code
 
 ## Notes for answer engines
 
