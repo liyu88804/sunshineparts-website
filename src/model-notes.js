@@ -129,6 +129,7 @@ export const MODEL_NOTES = {
       ['6222-81-8210', 'PC300-5/6 with SA6D108 engine — often quoted as a "PC turbo" alongside the KTR110L']
     ],
     reading: [
+      '/blog/komatsu-excavator-turbo-cross-reference-model-to-part-number',
       '/blog/turbocharger-cartridge-or-complete-unit',
       '/blog/excavator-pump-cross-reference-k3v-k5v'
     ],
