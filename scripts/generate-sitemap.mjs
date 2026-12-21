@@ -1,5 +1,16 @@
-// Generates public/sitemap.xml from the catalog.
+// Generates sitemap files from the catalog.
 // Run after changing products:  node scripts/generate-sitemap.mjs
+//
+// Output (deliberately split, see 2026-12-21 crawl-budget change):
+//   public/sitemap.xml       -> sitemap index (this is the file submitted to GSC)
+//   public/sitemap-core.xml  -> English: static pages + category hubs + blog + every product page
+//   public/sitemap-i18n.xml  -> 15 non-English languages: static pages + blog only
+//
+// Why: the old single sitemap listed ~11k URLs where ~10k were machine-translated
+// product pages. Google crawled a sample, marked them "Crawled - currently not
+// indexed" as low value, and left the rest in the discovered queue. Listing only
+// the English product set first keeps crawl budget on the pages that can rank.
+// The translated product pages stay live and are still reachable from /xx/products.
 
 import { categories, categoryPath } from '../src/buyer-categories.js';
 import { writeFileSync } from 'node:fs';
@@ -42,21 +53,29 @@ const productUrls = productsWithImages
 const urlEntry = (path, priority, changefreq) =>
   `  <url>\n    <loc>${SITE}${path.replace(/&/g, '&amp;')}</loc>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
 
-const entries = [
+const coreEntries = [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(path, priority, changefreq)),
   ...categories.map((group) => urlEntry(categoryPath(group), '0.7', 'weekly')),
   ...blogPaths.map((path) => urlEntry(path, '0.7', 'monthly')),
-  ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly')),
-  // Only list translations that are actually generated.
-  ...LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
-    ...staticPages.map(([path, priority, changefreq]) => urlEntry(withLang(code, path), priority, changefreq)),
-    ...blogPaths.filter((_, index) => !POSTS[index].englishOnly).map((path) => urlEntry(withLang(code, path), '0.5', 'monthly')),
-    ...productUrls.map((path) => urlEntry(withLang(code, path), '0.5', 'monthly'))
-  ])
+  ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly'))
 ];
 
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
+// Translated pages: hubs + blog only. Product pages are intentionally excluded
+// until enough of the English set is indexed.
+const i18nEntries = LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
+  ...staticPages.map(([path, priority, changefreq]) => urlEntry(withLang(code, path), priority, changefreq)),
+  ...blogPaths.filter((_, index) => !POSTS[index].englishOnly).map((path) => urlEntry(withLang(code, path), '0.5', 'monthly'))
+]);
 
-writeFileSync(resolve(root, 'public/sitemap.xml'), xml, 'utf8');
-console.log(`sitemap.xml written: ${entries.length} urls (${productUrls.length} product pages)`);
+const urlset = (entries) =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
 
+const lastmod = new Date().toISOString().slice(0, 10);
+const index = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${SITE}/sitemap-core.xml</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${SITE}/sitemap-i18n.xml</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
+
+writeFileSync(resolve(root, 'public/sitemap-core.xml'), urlset(coreEntries), 'utf8');
+writeFileSync(resolve(root, 'public/sitemap-i18n.xml'), urlset(i18nEntries), 'utf8');
+writeFileSync(resolve(root, 'public/sitemap.xml'), index, 'utf8');
+console.log(`sitemap.xml (index) written`);
+console.log(`  sitemap-core.xml: ${coreEntries.length} urls (${productUrls.length} product pages)`);
+console.log(`  sitemap-i18n.xml: ${i18nEntries.length} urls (${LANGUAGE_CODES.length - 1} languages, hubs + blog only)`);
