@@ -215,6 +215,7 @@ export const MODEL_NOTES = {
     ],
     reading: [
       '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/isuzu-excavator-turbo-cross-reference-engine-class',
       '/blog/excavator-pump-cross-reference-k3v-k5v'
     ],
     faqs: [
@@ -257,6 +258,7 @@ export const MODEL_NOTES = {
     ],
     reading: [
       '/blog/turbocharger-cartridge-or-complete-unit',
+      '/blog/isuzu-excavator-turbo-cross-reference-engine-class',
       '/blog/excavator-pump-cross-reference-k3v-k5v'
     ],
     faqs: [
@@ -311,3 +313,5 @@ export const MODEL_NOTES = {
 const noteKey = (model) => String(model || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 export const modelNoteFor = (model) => MODEL_NOTES[noteKey(model)] || null;
+
+
