@@ -25,7 +25,9 @@ export const CATEGORY_GUIDES = {
     },
     partsNote: {
       heading: 'Rexroth hydraulic pump parts come from the same code',
-      body: 'Rotating groups, cylinder blocks, valve plates, swash plates, shafts, seal kits, charge pumps, regulators and control solenoids are all quoted from the pump code plus the position in the pump. A seal kit is not shared across control types, and a valve plate is both size- and rotation-specific, so photographing the plate settles it faster than describing the fault.'
+      body: 'Seal kits, cylinder blocks, valve plates, swash plates, shafts, charge pumps and regulators are quoted from the pump code plus the position in the pump. The full parts list, with what has to be confirmed for each part, sits on its own page.',
+      href: '/catalog/hydraulic-pump-parts',
+      linkLabel: 'Open the parts list →'
     },
     faqs: [
       ['Is a Rexroth hydraulic pump the same as a Bosch Rexroth one?',

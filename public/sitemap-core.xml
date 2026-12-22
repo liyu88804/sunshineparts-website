@@ -96,6 +96,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.sphyd.com/catalog/hydraulic-pump-parts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.sphyd.com/blog/k3v112dt-pilot-pump-or-main-pump</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

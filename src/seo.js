@@ -63,6 +63,12 @@ const STATIC_META = {
     description:
       'Short practical notes on identifying hydraulic, pneumatic and process components: nameplates, fit details, flowmeter selection and preparing a quotation request.'
   },
+  '/catalog/hydraulic-pump-parts': {
+    title: `Rexroth hydraulic pump parts: seal kits, valve plates, rotating groups | ${BRAND}`,
+    description:
+      'Rexroth hydraulic pump parts matched from the pump code and the position: seal kits, cylinder blocks, valve plates, swash plates, shafts, charge pumps and regulators. MOQ 1 pc, reply within 2 working hours.',
+    path: '/catalog/hydraulic-pump-parts'
+  },
   '/privacy': {
     title: `Privacy Policy | ${BRAND}`,
     description: 'How SUNSHINE PARTS collects and uses inquiry information submitted through this website.'

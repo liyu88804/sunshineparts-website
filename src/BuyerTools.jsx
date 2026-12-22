@@ -118,7 +118,7 @@ export function CategoryGuide({ group, phone }) {
       {guide.partsNote && <div className="sp-parts-note">
         <h3>{guide.partsNote.heading}</h3>
         <p>{guide.partsNote.body}</p>
-        <Link to={quotePath(group.title + ' parts')}>Ask for a parts match →</Link>
+        <Link to={guide.partsNote.href || quotePath(group.title + ' parts')}>{guide.partsNote.linkLabel || 'Ask for a parts match →'}</Link>
       </div>}
     </section>}
     {guide && guide.faqs && <section className="sp-faq sp-wrap">

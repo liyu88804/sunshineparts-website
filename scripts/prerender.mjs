@@ -473,7 +473,7 @@ for (const lang of ACTIVE_LANGUAGE_CODES) {
   writeAliases(lang);
   // Product pages are rendered in every language: a localized catalog that only exists after JavaScript
   // runs is invisible to search, and the alternates in each page's head already point at all of them.
-  const paths = [...STATIC_PATHS, ...(lang === DEFAULT_LANGUAGE ? categories.map(categoryPath) : []),
+  const paths = [...STATIC_PATHS, ...(lang === DEFAULT_LANGUAGE ? [...categories.map(categoryPath), '/catalog/hydraulic-pump-parts'] : []),
     ...blogPaths.filter((_, index) => lang === DEFAULT_LANGUAGE || !POSTS[index].englishOnly), ...productPaths];
   for (const urlPath of paths) {
     const full = withLang(lang, urlPath);

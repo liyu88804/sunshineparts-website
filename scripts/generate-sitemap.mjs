@@ -55,6 +55,7 @@ const urlEntry = (path, priority, changefreq) =>
 const coreEntries = [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(path, priority, changefreq)),
   ...categories.map((group) => urlEntry(categoryPath(group), '0.7', 'weekly')),
+  urlEntry('/catalog/hydraulic-pump-parts', '0.8', 'weekly'),
   ...blogPaths.map((path) => urlEntry(path, '0.7', 'monthly')),
   ...productUrls.map((path) => urlEntry(path, '0.6', 'monthly'))
 ];

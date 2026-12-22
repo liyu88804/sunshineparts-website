@@ -17,6 +17,7 @@
 ## What we supply
 
 - Hydraulic pumps (Rexroth hydraulic pump replacement, A10VSO / A4VSO / A2FM / A7V / A11VO families, and pump parts) — https://www.sphyd.com/catalog/hydraulic-pumps
+- Hydraulic pump parts (seal kits, cylinder blocks, valve plates, swash plates, shafts, charge pumps, regulators, and how an old Mannesmann Rexroth plate maps to a current code) — https://www.sphyd.com/catalog/hydraulic-pump-parts
 - Hydraulic valves — https://www.sphyd.com/catalog/hydraulic-valves
 - Solenoid valves — https://www.sphyd.com/catalog/solenoid-valves
 - Pneumatic valves — https://www.sphyd.com/catalog/pneumatic-valves

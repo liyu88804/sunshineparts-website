@@ -14,6 +14,7 @@ import { splitHeading } from './i18n/heading-split.js';
 import { ensureDictionary } from './i18n/dictionary.js';
 import './styles.css';
 import { ModelLookup, BuyerLinks, SampleRequest, CategoryGuide } from './BuyerTools.jsx';
+import PumpParts from './PumpParts.jsx';
 import { categoryAt, categoryPath, categoryFor } from './buyer-categories.js';
 import { MOQ_DEFAULT, LEAD_TIME, REPLY_NOTE } from './commercial-terms.js';
 
@@ -847,6 +848,11 @@ function App({ language, setLanguage }) {
     if (!productSlugs.has(slug)) return <NotFoundPage language={language} setLanguage={setLanguage} t={t} />;
     return <ProductDetailPage language={language} setLanguage={setLanguage} t={t} />;
   }
+  if (routePath === '/catalog/hydraulic-pump-parts' && language === 'en') return <div className="site-shell">
+    <SiteHeader language={language} setLanguage={setLanguage} t={t} />
+    <PumpParts />
+    <StructuredFooter />
+  </div>;
   const category = categoryAt(routePath);
   if (category && language === 'en') return <div className="site-shell">
     <SiteHeader language={language} setLanguage={setLanguage} t={t} />
