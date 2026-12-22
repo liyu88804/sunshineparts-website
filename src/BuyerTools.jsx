@@ -121,6 +121,12 @@ export function CategoryGuide({ group, phone }) {
         <Link to={quotePath(group.title + ' parts')}>Ask for a parts match →</Link>
       </div>}
     </section>}
+    {guide && guide.faqs && <section className="sp-faq sp-wrap">
+      <h2>What buyers ask before a Rexroth hydraulic pump order</h2>
+      <div className="sp-faq-list">{guide.faqs.map(([question, answer]) => <details key={question}>
+        <summary>{question}</summary><p>{answer}</p>
+      </details>)}</div>
+    </section>}
     <section className="sp-wrap sp-results">
       <div className="sp-search"><h2>Find a model</h2>
         <label>Search this category<input type="search" placeholder={'Try ' + group.featured}

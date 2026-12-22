@@ -85,7 +85,8 @@ const MODEL_TITLE_HINTS = [
   { match: /^a10v/i, phrase: 'Rexroth hydraulic pump replacement' },
   { match: /^a4vso/i, phrase: 'Rexroth hydraulic pump replacement' },
   { match: /^a2f[mo]/i, phrase: 'Rexroth hydraulic pump replacement' },
-  { match: /^a7v/i, phrase: 'Rexroth hydraulic pump replacement' }
+  { match: /^a7v/i, phrase: 'Rexroth hydraulic pump replacement' },
+  { match: /^a15v/i, phrase: 'Rexroth hydraulic pump replacement' }
 ];
 
 function productMeta(slug) {

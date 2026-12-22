@@ -26,7 +26,19 @@ export const CATEGORY_GUIDES = {
     partsNote: {
       heading: 'Rexroth hydraulic pump parts come from the same code',
       body: 'Rotating groups, cylinder blocks, valve plates, swash plates, shafts, seal kits, charge pumps, regulators and control solenoids are all quoted from the pump code plus the position in the pump. A seal kit is not shared across control types, and a valve plate is both size- and rotation-specific, so photographing the plate settles it faster than describing the fault.'
-    }
+    },
+    faqs: [
+      ['Is a Rexroth hydraulic pump the same as a Bosch Rexroth one?',
+        'They are the same pump family at different points in time. The Rexroth pump business became part of Bosch Rexroth, so a plate marked Mannesmann Rexroth, Rexroth or Bosch Rexroth cross-references to one current order code. Quote from the code on the plate, not from the brand line above it.'],
+      ['Why can two A10VSO pumps of the same size be different parts?',
+        'The size sets displacement and nothing else. The blocks after it — control type (DR, DFR, DFLR), series 31 or 32, direction of rotation and shaft — decide the part. Two A10VSO 45 pumps with different control codes fit the same flange and make the machine behave differently, so the full string has to be copied exactly.'],
+      ['Can I order Rexroth hydraulic pump parts without the whole pump?',
+        'Yes. Seal kits, cylinder blocks, pistons and slippers, valve plates, swash plates, drive shafts, charge pumps, regulators and control solenoids are quoted on their own. Send the pump code plus the position, because a seal kit is not shared across control types and a valve plate is size- and rotation-specific.'],
+      ['What decides the price and the lead time of a replacement pump?',
+        'Size, control type, series and quantity decide the price; destination decides the freight. Minimum order is one piece, lead time is confirmed per model in the quotation, and a request with the full code, quantity and destination comes back with the commercial fields already filled in.'],
+      ['How do I read a Mannesmann Rexroth nameplate?',
+        'Series, size, control and direction of rotation are the four lines that matter, and the letter blocks around them map by position to the current Bosch Rexroth code. A photo of the plate straight on, with every line readable, is enough to match a pump that has been out of production for years.']
+    ]
   },
   'hydraulic-valves': {
     lead: 'Hydraulic valves are matched on three levels: the interface (how it bolts to the manifold), the function (what the spool does), and the electrical or hydraulic pilot that drives it. Getting the interface right and the function wrong is the most common expensive mistake.',

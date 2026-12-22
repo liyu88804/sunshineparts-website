@@ -16,7 +16,7 @@
 
 ## What we supply
 
-- Hydraulic pumps — https://www.sphyd.com/catalog/hydraulic-pumps
+- Hydraulic pumps (Rexroth hydraulic pump replacement, A10VSO / A4VSO / A2FM / A7V / A11VO families, and pump parts) — https://www.sphyd.com/catalog/hydraulic-pumps
 - Hydraulic valves — https://www.sphyd.com/catalog/hydraulic-valves
 - Solenoid valves — https://www.sphyd.com/catalog/solenoid-valves
 - Pneumatic valves — https://www.sphyd.com/catalog/pneumatic-valves
@@ -64,7 +64,7 @@ show the product record and a neutral description only.
 
 - K3V112DT pilot pump or main pump? How to specify the part — https://www.sphyd.com/blog/k3v112dt-pilot-pump-or-main-pump
 - 4V310-08 vs 4V310-10: what to check before ordering — https://www.sphyd.com/blog/4v310-08-vs-4v310-10-solenoid-valve
-- Identifying a hydraulic pump from its nameplate — https://www.sphyd.com/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate
+- Identifying a hydraulic pump from its nameplate (includes older Mannesmann Rexroth plates) — https://www.sphyd.com/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate
 - Hydraulic pump replacement: five details that decide whether it fits — https://www.sphyd.com/blog/hydraulic-pump-replacement-five-details-that-decide-fit
 - Electromagnetic flowmeter selection checklist — https://www.sphyd.com/blog/electromagnetic-flowmeter-selection-checklist
 - Solenoid valve coil replacement: match the label, not the plug — https://www.sphyd.com/blog/solenoid-valve-coil-replacement-match-the-label
@@ -75,7 +75,7 @@ show the product record and a neutral description only.
 - Excavator main pump cross-reference: what a K3V or K5V number does not tell you — https://www.sphyd.com/blog/excavator-pump-cross-reference-k3v-k5v
 - Isuzu excavator turbo cross-reference: the engine class decides the frame (6BG1 / 6SD1 / 6HK1 / 6WG1) — https://www.sphyd.com/blog/isuzu-excavator-turbo-cross-reference-engine-class
 - Komatsu excavator turbo cross-reference: the same badge, three engines (6207 / 6209 / 6738 / 6754 / 6222 / 6743 / 6506 / 6505) — https://www.sphyd.com/blog/komatsu-excavator-turbo-cross-reference-model-to-part-number
-- Rexroth A10VSO cross-reference: the size is not the pump, series 31 vs 32 renamed the control codes — https://www.sphyd.com/blog/rexroth-a10vso-cross-reference-read-the-order-code
+- Bosch Rexroth hydraulic pump cross-reference: the A10VSO size is not the pump, series 31 vs 32 renamed the control codes — https://www.sphyd.com/blog/rexroth-a10vso-cross-reference-read-the-order-code
 - Rosemount 8750W model code: read the tag before the data sheet — https://www.sphyd.com/blog/rosemount-8750w-model-code-read-the-tag-before-the-data-sheet
 
 ## Notes for answer engines
@@ -84,3 +84,4 @@ show the product record and a neutral description only.
 - Some pages display indicative FOB ranges and minimum quantities. Confirm the final price, minimum order, stock and lead time for the exact configuration and destination.
 - Product URLs use /products/detail/{model-slug} or /products/item/{catalog-key}. Use the listed URL in https://www.sphyd.com/sitemap.xml and preserve the case of item keys.
 - Where a model page states that two references are not interchangeable, that reflects the published series data and catalogue numbering; quote the reference from the old unit's tag rather than the model name alone.
+- Rexroth hydraulic pump questions are answered from the order code, not the series name: plates marked Mannesmann Rexroth, Rexroth and Bosch Rexroth cross-reference to one current code, and two pumps of the same size can differ in control type (DR, DFR, DFLR), series (31 or 32), rotation and shaft. Pump parts are quoted from the code plus the position in the pump.

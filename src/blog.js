@@ -210,7 +210,7 @@ export const POSTS = [
       ]
     ],
     related: [
-      { label: 'Hydraulic pumps in the catalog', href: '/products?family=Pumps' },
+      { label: 'Rexroth hydraulic pump replacement and parts', href: '/catalog/hydraulic-pumps' },
       { label: 'Send the model for a quotation', href: '/quote' }
     ]
   },
@@ -279,7 +279,7 @@ export const POSTS = [
       ]
     ],
     related: [
-      { label: 'Browse hydraulic pumps', href: '/products?family=Pumps' },
+      { label: 'Rexroth hydraulic pump replacement and parts', href: '/catalog/hydraulic-pumps' },
       { label: 'How to read a pump nameplate', href: '/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate' }
     ]
   },
@@ -1158,7 +1158,7 @@ export const POSTS = [
     ],
     related: [
       { label: "A11VO130 in the catalog", href: "/products/detail/a11vo130" },
-      { label: "Pumps in the catalog", href: "/products?family=Pumps" },
+      { label: "Rexroth hydraulic pump replacement, matched on the order code", href: "/catalog/hydraulic-pumps" },
       { label: "Five details that decide whether a pump fits", href: "/blog/hydraulic-pump-replacement-five-details-that-decide-fit" },
       { label: "How to identify a hydraulic pump from its nameplate", href: "/blog/how-to-identify-a-hydraulic-pump-from-its-nameplate" },
       { label: "Excavator pump cross-reference: K3V and K5V", href: "/blog/excavator-pump-cross-reference-k3v-k5v" },

@@ -136,6 +136,15 @@ main .sp-dir{margin:16px auto 34px;border-left:4px solid #ffb624;padding:22px 3%
 .sp-parts-note h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}
 .sp-parts-note p{color:#334b64;font-size:15px;max-width:760px}
 .sp-parts-note a{display:inline-block;margin-top:12px;font:bold 15px/1.4 Arial;color:#105a96}
+.sp-faq{padding:46px 0 40px;border-bottom:1px solid var(--line)}
+.sp-faq h2{font-size:24px;max-width:560px}
+.sp-faq-list{margin-top:22px;display:grid;gap:0;border-top:1px solid var(--line)}
+.sp-faq-list details{border-bottom:1px solid var(--line)}
+.sp-faq-list summary{cursor:pointer;padding:16px 0;font:bold 17px/1.35 Arial;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:16px;list-style:none}
+.sp-faq-list summary::-webkit-details-marker{display:none}
+.sp-faq-list summary::after{content:"+";font:normal 20px/1 Arial;color:#7b8fa3}
+.sp-faq-list details[open] summary::after{content:"–"}
+.sp-faq-list p{color:#334b64;font-size:15px;max-width:820px;padding:0 0 18px}
 .sp-rfq-strip{margin-top:26px;border:1px solid var(--line);background:#f4f8fb;padding:20px 24px;display:grid;gap:6px}
 .sp-rfq-strip b{font-size:17px;letter-spacing:-.02em}
 .sp-rfq-strip span{color:var(--gray);font-size:15px}
