@@ -1,8 +1,15 @@
 // URL helpers shared by the app, the SEO layer and the prerender step.
 // English stays unprefixed ("/products"); other languages get a real path prefix ("/es/products").
 
+// Every prefix the site has ever published, so old links can still be recognised and redirected.
 export const LANGUAGE_CODES = ['en', 'es', 'pt', 'fr', 'ru', 'it', 'de', 'nl', 'ar', 'ko', 'ja', 'hi', 'th', 'tr', 'vi', 'id'];
+// Only these languages are prerendered, listed in hreflang and advertised in the switcher. GSC showed
+// 426 indexed pages spread thin over 15 locales (English itself only 7.5% indexed), so the other ten
+// were retired on 2026-12-22 to concentrate crawl budget. They stay in LANGUAGE_CODES for redirects.
+export const ACTIVE_LANGUAGE_CODES = ['en', 'es', 'pt', 'it', 'de', 'ar'];
 export const DEFAULT_LANGUAGE = 'en';
+
+export const isActiveLanguage = (code) => ACTIVE_LANGUAGE_CODES.includes(code);
 
 export function splitLang(pathname = '/') {
   const clean = pathname || '/';

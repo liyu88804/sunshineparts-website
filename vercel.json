@@ -1,5 +1,17 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:lang(fr|ru|nl|ko|ja|hi|th|tr|vi|id)/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(fr|ru|nl|ko|ja|hi|th|tr|vi|id)",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/:lang(ar|de|es|fr|hi|id|it|ja|ko|nl|pt|ru|th|tr|vi)/products/detail",

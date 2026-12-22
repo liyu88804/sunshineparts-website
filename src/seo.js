@@ -6,7 +6,7 @@ import { descriptionFor } from './i18n/description.js';
 import { productsWithImages } from './catalog.js';
 import { categoryAt } from './buyer-categories.js';
 import { postBySlug } from './blog.js';
-import { DEFAULT_LANGUAGE, LANGUAGE_CODES, productForSlug, productSlugOf, splitLang, withLang } from './routing.js';
+import { ACTIVE_LANGUAGE_CODES, DEFAULT_LANGUAGE, LANGUAGE_CODES, productForSlug, productSlugOf, splitLang, withLang } from './routing.js';
 
 export const SITE_URL = 'https://www.sphyd.com';
 const DEFAULT_IMAGE = `${SITE_URL}/assets/images/homepage-banner-01.jpg`;
@@ -160,7 +160,7 @@ export function canonicalFor(path, lang = DEFAULT_LANGUAGE) {
 // Language alternates for the same page, plus x-default for the English version.
 export function alternatesFor(path) {
   if (categoryAt(path) || (path.startsWith('/blog/') && postBySlug(path.slice(6))?.englishOnly)) return [];
-  const list = LANGUAGE_CODES.map((code) => ({ lang: code, href: canonicalFor(path, code) }));
+  const list = ACTIVE_LANGUAGE_CODES.map((code) => ({ lang: code, href: canonicalFor(path, code) }));
   list.push({ lang: 'x-default', href: canonicalFor(path, DEFAULT_LANGUAGE) });
   return list;
 }

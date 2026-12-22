@@ -10,8 +10,8 @@
 - Email: wxldpack@gmail.com
 - WhatsApp: +86 133 8223 0654
 - WeChat: contact card https://u.wechat.com/EBOc-oIgRVl5dKlf1Hn4mJA
-- Languages: English, German, Spanish, French, Italian, Dutch, Portuguese, Russian, Turkish, Arabic,
-  Hindi, Indonesian, Thai, Vietnamese, Japanese, Korean
+- Languages: English (default), Spanish, Portuguese, Italian, German, Arabic. The other ten
+  translations were retired on 2026-12-22 and now redirect to English.
 - Catalog size: 672 product pages with images, grouped into 9 product families
 
 ## What we supply

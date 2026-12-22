@@ -21,7 +21,7 @@ const { productsWithImages, hydrateCatalog } = await import(asUrl('src/catalog.j
 // The imported catalogue arrives on demand in the browser; here it must be complete before the
 // product URLs are listed and before any page is rendered.
 await hydrateCatalog();
-const { productSlugOf, withLang, LANGUAGE_CODES, DEFAULT_LANGUAGE } = await import(asUrl('src/routing.js'));
+const { productSlugOf, withLang, ACTIVE_LANGUAGE_CODES, DEFAULT_LANGUAGE } = await import(asUrl('src/routing.js'));
 const { resolveMeta, canonicalFor, alternatesFor, SITE_URL } = await import(asUrl('src/seo.js'));
 const { render } = await import(pathToFileURL(ssrEntry).href);
 
@@ -468,7 +468,7 @@ function writeAliases(lang) {
 }
 
 const written = [];
-for (const lang of LANGUAGE_CODES) {
+for (const lang of ACTIVE_LANGUAGE_CODES) {
   await loadLanguage(lang);
   writeAliases(lang);
   // Product pages are rendered in every language: a localized catalog that only exists after JavaScript

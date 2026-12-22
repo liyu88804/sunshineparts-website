@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { productsWithImages, hydrateCatalog } from '../src/catalog.js';
 
 await hydrateCatalog();
-import { productSlugOf, withLang, LANGUAGE_CODES } from '../src/routing.js';
+import { productSlugOf, withLang, ACTIVE_LANGUAGE_CODES } from '../src/routing.js';
 
 const SITE = 'https://www.sphyd.com';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,7 +60,7 @@ const coreEntries = [
 
 // Translated pages: hubs + blog only. Product pages are intentionally excluded
 // until enough of the English set is indexed.
-const i18nEntries = LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
+const i18nEntries = ACTIVE_LANGUAGE_CODES.filter((code) => code !== 'en').flatMap((code) => [
   ...staticPages.map(([path, priority, changefreq]) => urlEntry(withLang(code, path), priority, changefreq)),
   ...blogPaths.filter((_, index) => !POSTS[index].englishOnly).map((path) => urlEntry(withLang(code, path), '0.5', 'monthly'))
 ]);
@@ -76,4 +76,4 @@ writeFileSync(resolve(root, 'public/sitemap-i18n.xml'), urlset(i18nEntries), 'ut
 writeFileSync(resolve(root, 'public/sitemap.xml'), index, 'utf8');
 console.log(`sitemap.xml (index) written`);
 console.log(`  sitemap-core.xml: ${coreEntries.length} urls (${productUrls.length} product pages)`);
-console.log(`  sitemap-i18n.xml: ${i18nEntries.length} urls (${LANGUAGE_CODES.length - 1} languages, hubs + blog only)`);
+console.log(`  sitemap-i18n.xml: ${i18nEntries.length} urls (${ACTIVE_LANGUAGE_CODES.length - 1} languages, hubs + blog only)`);
