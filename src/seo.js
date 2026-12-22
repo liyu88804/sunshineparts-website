@@ -6,6 +6,7 @@ import { descriptionFor } from './i18n/description.js';
 import { productsWithImages } from './catalog.js';
 import { categoryAt } from './buyer-categories.js';
 import { postBySlug } from './blog.js';
+import { LEAD_TIME, MOQ_DEFAULT, REPLY_WINDOW } from './commercial-terms.js';
 import { ACTIVE_LANGUAGE_CODES, DEFAULT_LANGUAGE, LANGUAGE_CODES, productForSlug, productSlugOf, splitLang, withLang } from './routing.js';
 
 export const SITE_URL = 'https://www.sphyd.com';
@@ -78,6 +79,15 @@ const NOT_FOUND_META = {
   noindex: true
 };
 
+// Model families that carry their own search demand keep a search-facing title hint.
+// Only the prefixes listed here are affected; every other product page keeps the generic title.
+const MODEL_TITLE_HINTS = [
+  { match: /^a10v/i, phrase: 'Rexroth hydraulic pump replacement' },
+  { match: /^a4vso/i, phrase: 'Rexroth hydraulic pump replacement' },
+  { match: /^a2f[mo]/i, phrase: 'Rexroth hydraulic pump replacement' },
+  { match: /^a7v/i, phrase: 'Rexroth hydraulic pump replacement' }
+];
+
 function productMeta(slug) {
   let decoded;
   try { decoded = decodeURIComponent(slug || ''); } catch { return null; }
@@ -85,9 +95,13 @@ function productMeta(slug) {
   if (!product) return null;
   const model = String(product.model || '').trim();
   const label = model ? `${model} ${product.name}` : product.name;
+  // Multi-model keys ("A10vo63, A10vo71") read badly in a title, so the hint only applies to single codes.
+  const hint = model && !/[\s,]/.test(model) ? MODEL_TITLE_HINTS.find((entry) => entry.match.test(model)) : null;
   return {
-    title: `${label} · Quotation | ${BRAND}`,
-    description: `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
+    title: hint ? `${model} ${hint.phrase} | ${BRAND}` : `${label} · Quotation | ${BRAND}`,
+    description: hint
+      ? `${model} ${hint.phrase.toLowerCase()}. MOQ ${MOQ_DEFAULT}, ${LEAD_TIME}, reply within ${REPLY_WINDOW}.`
+      : `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
     path: model ? `/products/detail/${productSlugOf(product)}` : `/products/item/${productSlugOf(product)}`,
     image: product.image ? `${SITE_URL}${product.image.startsWith('/') ? '' : '/'}${product.image}` : undefined,
     // Catalogue rows without a model number carry no searchable identifier and repeat the same shell
@@ -103,8 +117,10 @@ function resolveMeta(pathname, search = '') {
 
   const group = categoryAt(clean);
   if (group && lang === 'en') {
-    return { title: group.title + ' | Model matching and quotes | ' + BRAND,
-      description: group.description, path: clean, lang };
+    // Category pages carry an optional search-facing title/description; the H1 copy stays in buyer-categories.js.
+    const title = group.seoTitle ? `${group.seoTitle} | ${BRAND}` : group.title + ' | Model matching and quotes | ' + BRAND;
+    return { title,
+      description: group.seoDescription || group.description, path: clean, lang };
   }
   if (STATIC_META[clean]) return { ...STATIC_META[clean], path: clean, lang };
   if (clean === '/') return { ...STATIC_META['/'], path: '/', lang };

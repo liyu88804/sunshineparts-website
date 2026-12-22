@@ -49,7 +49,7 @@ export function ModelLookup() {
 export function BuyerLinks() {
   return <nav className="sp-dir" aria-label="Sourcing guides">
     <div><strong>Browse by component</strong><div>
-      {categories.map(g => <Link key={g.slug} to={categoryPath(g)}>{g.title}</Link>)}
+      {categories.map(g => <Link key={g.slug} to={categoryPath(g)}>{g.linkLabel || g.title}</Link>)}
     </div></div>
     <div><strong>Buyer guides</strong><div>
       {POSTS.slice(0, 2).map(p => <Link key={p.slug} to={postHref(p)}>{p.title}</Link>)}
@@ -80,7 +80,7 @@ export function CategoryGuide({ group, phone }) {
   return <main className="sp-page">
     <section className="sp-intro"><div className="sp-wrap">
       <div><div className="sp-kicker"><Link to="/products">Product catalog</Link> / {rows.length} listings</div>
-        <h1>{group.title}</h1><p>{group.description}</p>
+        <h1>{group.h1 || group.title}</h1><p>{group.description}</p>
         {guide && <p className="sp-lead">{guide.lead}</p>}
         <div className="sp-actions">
           <Link className="sp-go" to={quotePath(group.title)}>Request a quote →</Link>
@@ -104,6 +104,21 @@ export function CategoryGuide({ group, phone }) {
       {reads.length > 0 && <div className="sp-guide-reads">
         <strong>Read before ordering</strong>
         <ul>{reads.map(post => <li key={post.slug}><Link to={postHref(post)}>{post.title}</Link></li>)}</ul>
+      </div>}
+    </section>}
+    {guide && guide.modelTable && <section className="sp-guide sp-wrap sp-model-map">
+      <h2>Model families and what decides the quote</h2>
+      <div className="sp-table-scroll"><table>
+        <caption>{guide.modelTable.caption}</caption>
+        <thead><tr>{guide.modelTable.head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+        <tbody>{guide.modelTable.rows.map(row => <tr key={row[0]}>
+          {row.map((cell, index) => index === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}
+        </tr>)}</tbody>
+      </table></div>
+      {guide.partsNote && <div className="sp-parts-note">
+        <h3>{guide.partsNote.heading}</h3>
+        <p>{guide.partsNote.body}</p>
+        <Link to={quotePath(group.title + ' parts')}>Ask for a parts match →</Link>
       </div>}
     </section>}
     <section className="sp-wrap sp-results">

@@ -3,9 +3,13 @@ export const categories = [
   {
     "family": "Pumps",
     "slug": "hydraulic-pumps",
-    "title": "Hydraulic pumps",
+    "title": "Rexroth hydraulic pump replacement",
+    "h1": "Hydraulic pumps: Rexroth replacement, matched on the order code",
+    "linkLabel": "Hydraulic pumps",
     "featured": "K5V80",
-    "description": "Looking for a replacement pump? Start with the full code on the pump plate. For an excavator, tell us whether you need the main pump assembly, the pilot pump or a service part.",
+    "description": "Rexroth hydraulic pump replacement quoted from the full order code, not from the series name. A10VSO, A4VSO, A2FM, A7V and mobile main pumps, plus wear parts. MOQ 1 pc, 18–30 days, reply in 2 working hours.",
+    "seoTitle": "Rexroth hydraulic pump replacement, quoted from the order code",
+    "seoDescription": "Rexroth hydraulic pump replacement matched on displacement, control type, shaft and flange. A10VSO, A4VSO, A2FM, A7V, K3V main pumps and pump parts. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "checks": [
       "Full model and suffix, machine model and serial range",
       "Control type, shaft and mounting flange",

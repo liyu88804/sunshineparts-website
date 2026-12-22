@@ -123,6 +123,19 @@ main .sp-dir{margin:16px auto 34px;border-left:4px solid #ffb624;padding:22px 3%
 .sp-guide-reads ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sp-guide-reads a{font:bold 15px/1.4 Arial;color:#105a96}
 .sp-results li .sp-row-meta{grid-column:1/-1;font:normal 13px Arial;font-style:normal;color:#7b8fa3;margin-top:3px}
+.sp-model-map{margin-top:38px;border-top:1px solid var(--line);padding-top:30px}
+.sp-model-map h2{font-size:24px;max-width:640px}
+.sp-table-scroll{overflow-x:auto;margin-top:22px}
+.sp-model-map table{width:100%;border-collapse:collapse;min-width:680px}
+.sp-model-map caption{text-align:left;font:bold 13px Arial;color:#7b8fa3;padding-bottom:10px}
+.sp-model-map th,.sp-model-map td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;font-size:14px;vertical-align:top}
+.sp-model-map thead th{background:#f4f8fb;font:bold 12px Arial;letter-spacing:.8px;text-transform:uppercase;color:var(--gray)}
+.sp-model-map tbody th{font:bold 14px/1.35 Arial;color:#12283d;white-space:nowrap}
+.sp-model-map tbody td{color:#334b64}
+.sp-parts-note{margin-top:28px;background:#f4f8fb;border-left:3px solid var(--gold);padding:20px 24px}
+.sp-parts-note h3{font-size:18px;margin:0 0 10px;letter-spacing:-.02em}
+.sp-parts-note p{color:#334b64;font-size:15px;max-width:760px}
+.sp-parts-note a{display:inline-block;margin-top:12px;font:bold 15px/1.4 Arial;color:#105a96}
 .sp-rfq-strip{margin-top:26px;border:1px solid var(--line);background:#f4f8fb;padding:20px 24px;display:grid;gap:6px}
 .sp-rfq-strip b{font-size:17px;letter-spacing:-.02em}
 .sp-rfq-strip span{color:var(--gray);font-size:15px}

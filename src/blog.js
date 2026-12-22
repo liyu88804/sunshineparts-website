@@ -135,7 +135,7 @@ export const POSTS = [
     date: '2026-12-18',
     title: 'How to identify a hydraulic pump from its nameplate',
     description:
-      'A nameplate photo plus five details is usually enough to match a hydraulic pump. Here is what each field tells you, and which differences still cause a wrong replacement.',
+      'A nameplate photo plus five details is usually enough to match a hydraulic pump, including older Mannesmann Rexroth plates. Here is what each field tells you, and which differences still cause a wrong replacement.',
     kicker: 'MODEL MATCHING',
     intro:
       'Most hydraulic pump inquiries fail for the same reason: the model number on the inquiry does not describe the pump on the machine. A nameplate answers that in one photo, if you photograph the right part of it.',
@@ -167,6 +167,13 @@ export const POSTS = [
           'Rotation \u2014 clockwise or counter-clockwise, seen from the shaft end; a code letter often carries it',
           'Mounting \u2014 SAE or ISO flange size, and the shaft type (spline, keyed, tapered)',
           'Control \u2014 pressure compensator, load sensing, torque limiting, or a plain pump'
+        ]
+      },
+      {
+        heading: 'Older Mannesmann Rexroth hydraulic pump plates',
+        paragraphs: [
+          'Pumps built before the Bosch and Rexroth merger carry a Mannesmann Rexroth plate, and the same pump is ordered today under a Bosch Rexroth code. The plate still states series, size, control and rotation; what changed is the letter blocks around them, so an old string maps to a current one by position in the code, not by a catalogue lookup.',
+          'That is why a Mannesmann Rexroth hydraulic pump inquiry is answered from the plate rather than from the machine year: the plate carries size and control, the year of the machine does not.'
         ]
       },
       {
@@ -1065,9 +1072,9 @@ export const POSTS = [
   {
     slug: "rexroth-a10vso-cross-reference-read-the-order-code",
     date: "2026-12-21",
-    title: "Rexroth A10VSO cross-reference: A10VSO 45 is a size, not a pump",
+    title: "Bosch Rexroth hydraulic pump cross-reference: A10VSO 45 is a size, not a pump",
     description:
-      "A10VSO45DFR1/31R is an order code with six blocks that each change the part. Here is what has to match between two A10VSO pumps, why series 31 and 32 renamed their control codes, and where A11VO stops being a substitute.",
+      "A Bosch Rexroth hydraulic pump is ordered from an order code with six blocks that each change the part. Here is what has to match between two A10VSO pumps, why series 31 and 32 renamed their control codes, and where A11VO stops being a substitute.",
     kicker: "CROSS REFERENCE",
     intro:
       "Two pumps both sold as \u201cA10VSO 45\u201d can be different parts: one pressure-controlled, one load-sensing, one right-hand, one left-hand. The size only sets displacement. The blocks after it decide whether the pump does the job and whether it bolts on.",

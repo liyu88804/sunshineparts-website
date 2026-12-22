@@ -4,13 +4,29 @@
 
 export const CATEGORY_GUIDES = {
   'hydraulic-pumps': {
-    lead: 'A pump is quoted from its operating point, not from its series name. Two pumps that look identical on the outside can differ in displacement, pressure rating, control type and shaft, and only one of them will drop into an existing system.',
+    lead: 'A Rexroth hydraulic pump is quoted from its operating point and order code, not from its series name. Two pumps that look identical on the outside can differ in displacement, pressure rating, control type and shaft, and only one of them will drop into an existing system.',
     points: [
       ['Displacement and pressure class', 'Displacement decides flow at a given shaft speed; the pressure rating decides whether the pump survives the relief setting. Both are stamped or coded on the nameplate, and a same-series pump with a different displacement will change cycle times even when it bolts up.'],
       ['Control type changes the machine', 'Pressure compensation, load sensing, constant power and proportional control are different regulators on the same basic pump. A pump with the wrong control can be mechanically correct and still make the machine behave wrongly, so the control code has to be read as carefully as the displacement.'],
       ['Mounting, shaft and rotation', 'Flange type, pilot diameter, shaft spline or key, and direction of rotation from the shaft end are the three items that most often stop a replacement from being fitted. Port position and thread finish the list.']
     ],
-    reads: ['how-to-identify-a-hydraulic-pump-from-its-nameplate', 'rexroth-a10vso-cross-reference-read-the-order-code', 'k3v112dt-pilot-pump-or-main-pump']
+    reads: ['how-to-identify-a-hydraulic-pump-from-its-nameplate', 'rexroth-a10vso-cross-reference-read-the-order-code', 'k3v112dt-pilot-pump-or-main-pump'],
+    modelTable: {
+      caption: 'Rexroth hydraulic pump families, and what decides the quote in each one',
+      head: ['Family', 'Type', 'Typical application', 'Confirm before quoting'],
+      rows: [
+        ['A10VSO / A10VS, sizes 18–140', 'Variable displacement axial piston, open circuit', 'Industrial power units, presses, injection moulding machines', 'Control code (DR, DFR, DFLR), direction of rotation, shaft and flange'],
+        ['A4VSO, sizes 40–500', 'Variable displacement axial piston, open circuit, high pressure', 'Heavy industrial hydraulics, press and mill drives', 'Control type, mounting pattern, through drive'],
+        ['A2FM / A2FO', 'Fixed displacement axial piston', 'Mobile drives, winches, fan and rotary head drives', 'Displacement, direction of rotation, port position'],
+        ['A7V / A7VO', 'Variable displacement bent axis', 'Mobile machinery, closed circuit transmissions', 'Control, shaft end, boost pump'],
+        ['A11VO', 'Variable displacement axial piston, open circuit', 'Mobile cranes, concrete pumps, drilling rigs', 'Whether it drops into an A10VSO space — it is not a straight swap'],
+        ['K3V / K5V tandem', 'Mobile main pump with pilot pump section', 'Excavator main pump assemblies', 'Machine model, regulator type, pilot pump section']
+      ]
+    },
+    partsNote: {
+      heading: 'Rexroth hydraulic pump parts come from the same code',
+      body: 'Rotating groups, cylinder blocks, valve plates, swash plates, shafts, seal kits, charge pumps, regulators and control solenoids are all quoted from the pump code plus the position in the pump. A seal kit is not shared across control types, and a valve plate is both size- and rotation-specific, so photographing the plate settles it faster than describing the fault.'
+    }
   },
   'hydraulic-valves': {
     lead: 'Hydraulic valves are matched on three levels: the interface (how it bolts to the manifold), the function (what the spool does), and the electrical or hydraulic pilot that drives it. Getting the interface right and the function wrong is the most common expensive mistake.',
