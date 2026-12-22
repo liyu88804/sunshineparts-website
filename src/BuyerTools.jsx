@@ -107,7 +107,7 @@ export function CategoryGuide({ group, phone }) {
       </div>}
     </section>}
     {guide && guide.modelTable && <section className="sp-guide sp-wrap sp-model-map">
-      <h2>Model families and what decides the quote</h2>
+      <h2>{guide.modelTable.heading || 'Model families and what decides the quote'}</h2>
       <div className="sp-table-scroll"><table>
         <caption>{guide.modelTable.caption}</caption>
         <thead><tr>{guide.modelTable.head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
@@ -122,7 +122,7 @@ export function CategoryGuide({ group, phone }) {
       </div>}
     </section>}
     {guide && guide.faqs && <section className="sp-faq sp-wrap">
-      <h2>What buyers ask before a Rexroth hydraulic pump order</h2>
+      <h2>{guide.faqHeading || 'What buyers ask before ordering'}</h2>
       <div className="sp-faq-list">{guide.faqs.map(([question, answer]) => <details key={question}>
         <summary>{question}</summary><p>{answer}</p>
       </details>)}</div>

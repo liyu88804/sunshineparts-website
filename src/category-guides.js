@@ -29,6 +29,7 @@ export const CATEGORY_GUIDES = {
       href: '/catalog/hydraulic-pump-parts',
       linkLabel: 'Open the parts list →'
     },
+    faqHeading: 'What buyers ask before a Rexroth hydraulic pump order',
     faqs: [
       ['Is a Rexroth hydraulic pump the same as a Bosch Rexroth one?',
         'They are the same pump family at different points in time. The Rexroth pump business became part of Bosch Rexroth, so a plate marked Mannesmann Rexroth, Rexroth or Bosch Rexroth cross-references to one current order code. Quote from the code on the plate, not from the brand line above it.'],
@@ -50,7 +51,24 @@ export const CATEGORY_GUIDES = {
       ['Coil, pilot and adjustment', 'Solenoid voltage and power, AC or DC, DIN or flying lead connection, manual override, and whether the valve is direct or pilot operated all belong in the request. Proportional and servo valves add a command signal and a null adjustment that must be set up on the machine.']
     ],
     reads: ['4v310-08-vs-4v310-10-solenoid-valve', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
+    modelTable: {
+      heading: 'Hydraulic valve functions, and what decides the quote in each one',
+      caption: 'Relief, reducing and flow control valves look alike from outside and do different jobs in the circuit',
+      head: ['Function', 'What it does in the circuit', 'Typical bodies', 'Confirm before quoting'],
+      rows: [
+        ['Directional (solenoid, lever or manual)', 'Steers flow between ports; the centre condition decides what the actuator does when the signal drops', 'DSG, 4WE, 4V pattern bodies', 'Spool symbol, centre condition, coil voltage and connector'],
+        ['Pressure relief', 'Caps system pressure by dumping excess flow to tank; it sets the ceiling the pump works against', 'DBD direct acting, DBW pilot operated', 'Set pressure, flow range, adjustment type, port size'],
+        ['Pressure reducing', 'Holds a lower secondary pressure downstream of a higher primary pressure, normally with its own drain', 'DR, ZDR reducing valves', 'Primary and secondary pressure, drain line, relief function on the secondary side'],
+        ['Flow control and flow regulator', 'Fixes actuator speed by limiting flow; a regulator adds pressure or temperature compensation', '2FRM, FG, one-way flow control', 'Rated flow, compensation type, free reverse flow, port size'],
+        ['Proportional and servo', 'Follows an electrical command instead of a fixed spool position', '4WRE proportional, servo valve bodies', 'Command signal, amplifier card, null adjustment and hysteresis']
+      ]
+    },
+    faqHeading: 'What buyers ask before a hydraulic valve order',
     faqs: [
+      ['Relief valve or reducing valve — which one is in my circuit?',
+        'A relief valve protects the line it is connected to and normally dumps to tank; a reducing valve feeds a lower pressure to a branch and usually has its own drain to tank. Read the symbol: two squares with an arrow to tank is relief, a valve with a separate drain line and a secondary pressure setting is reducing. Sending the page from the hydraulic diagram settles it faster than a photo.'],
+      ['How do I read the mounting face to get the interface size?',
+        'Count the ports and measure the port pattern: CETOP / NG 3 has 4 ports, NG 6 has 4 ports on a larger pattern, NG 10 has 4 ports larger again, and ISO 4401 adds locating pin positions. The size is confirmed from the subplate face or gasket, not from the model prefix, because the same prefix is used across several interface sizes.'],
       ['Can another maker\u2019s valve fit the same manifold?',
         'Only when three things match: the interface size and port pattern (CETOP / NG or ISO 4401), the spool function, and the coil or pilot supply. Adaptor plates exist, but they change the stack height and can restrict flow, so the interface is confirmed from the mounting face before a substitute is offered.'],
       ['What does the spool code actually describe?',
@@ -67,7 +85,26 @@ export const CATEGORY_GUIDES = {
       ['Coil voltage from the label', 'The coil label states voltage, AC or DC, frequency, and power consumption. Replacing a 220 VAC coil with a 24 VDC coil is a common ordering error because the valve body looks the same.']
     ],
     reads: ['solenoid-valve-coil-replacement-match-the-label', '4v310-08-vs-4v310-10-solenoid-valve'],
+    modelTable: {
+      heading: 'Solenoid valve bodies, and what decides the quote in each one',
+      caption: 'Port count, rest position and body material decide the part; the coil is quoted on top of it',
+      head: ['Body', 'Ports and positions', 'Where it is used', 'Confirm before quoting'],
+      rows: [
+        ['2/2 normally closed', 'Two ports; open only while the coil is energised', 'Water, air and steam shut-off on a line', 'Orifice size, body and seal material, coil voltage, thread'],
+        ['3/2', 'Three ports, two positions: pressure, work and exhaust', 'Single-acting cylinder control, pilot lines', 'Normally closed or normally open, port thread, manual override'],
+        ['5/2', 'Five ports, two positions: double-acting cylinder control', 'Double-acting cylinder circuits', 'Inline or NAMUR pad, spring return or double solenoid'],
+        ['5/3', 'Five ports, three positions with a centre condition', 'Holding or venting a double-acting cylinder', 'Centre condition (closed, exhaust or pressure centre)'],
+        ['Cryogenic', 'Extended stem keeps the coil away from the cold body', 'LNG, LN2 and cold-box lines', 'Working temperature, stem length, body and seal material']
+      ]
+    },
+    faqHeading: 'What buyers ask before a solenoid valve order',
     faqs: [
+      ['What is the difference between a 2/2 and a 5/2 solenoid valve?',
+        'Port count and what the valve can drive. A 2/2 valve opens or closes one line and is used for shut-off; a 5/2 valve has pressure, exhaust and two work ports and is used to drive a double-acting cylinder in both directions. The bodies are not interchangeable in a circuit even when the coils look the same.'],
+      ['Can a standard solenoid valve be used at cryogenic temperature?',
+        'Not without a cryogenic body. The standard unit puts the coil next to the cold port, so the coil ices and the seal hardens. A cryogenic valve uses an extended stem to keep the coil at ambient, with a body and seat material chosen for the temperature - which is why a same-size standard valve is not a substitute.'],
+      ['Do an ASCO-pattern valve and a 4V body share a footprint?',
+        'No. Both may be 5/2 with 1/4 in ports, but the coil fixing, the sleeve diameter and the mounting (inline threaded ports or a NAMUR pad) differ. Confirm the mounting and the coil from the label before either is quoted as a replacement for the other.'],
       ['Is a 4V310-08 interchangeable with a 4M310-08?',
         'No. Both are 5/2 valves with 1/4 in ports, but the 4V is an inline valve with threaded ports and the 4M mounts on a NAMUR pad. The circuit does the same job; the pipework does not. Confirm the mounting before ordering either as a replacement for the other.'],
       ['What has to be read from the coil label?',
@@ -84,7 +121,26 @@ export const CATEGORY_GUIDES = {
       ['Manifold and NAMUR mounting', 'Valves mounted on a manifold or directly on a NAMUR pad must match the pad pattern, gasket and port arrangement. A valve with the right function but the wrong pad cannot be fitted without adaptors.']
     ],
     reads: ['4v310-08-vs-4v310-10-solenoid-valve'],
+    modelTable: {
+      heading: 'Pneumatic solenoid valve bodies, and what decides the quote in each one',
+      caption: 'Function and mounting are fixed first; the coil and the manual override come after',
+      head: ['Body', 'Function', 'Typical use', 'Confirm before quoting'],
+      rows: [
+        ['3V (3/2)', 'Three ports, two positions; one work port', 'Single-acting cylinders, clamping, ejectors', 'Normally closed or normally open, port size 1/8 or 1/4, coil voltage'],
+        ['4V (5/2)', 'Five ports, two positions; two work ports', 'Double-acting cylinders on packaging and assembly machines', 'Inline or manifold mounting, single or double solenoid'],
+        ['4V (5/3)', 'Adds a centre position that stops or vents the cylinder', 'Holding a carriage, venting on stop or emergency', 'Centre condition and the safe state on signal loss'],
+        ['4M (NAMUR)', '5/2 valve mounted on a NAMUR pad, no pipework', 'Direct mount on a quarter-turn pneumatic actuator', 'Pad pattern, gasket, spring return, coil voltage'],
+        ['Air pilot or manually actuated', 'No coil; pilot air or a lever drives the spool', 'Hazardous areas, valve terminals, commissioning', 'Pilot pressure, lever or button type, return spring']
+      ]
+    },
+    faqHeading: 'What buyers ask before a pneumatic valve order',
     faqs: [
+      ['Pneumatic solenoid valve or air-pilot valve — which one do I have?',
+        'Look at the operator on top of the body. A solenoid valve has a coil with a voltage label and a connector; an air-pilot valve has a small pilot port instead, fed from the same air supply. The circuit behaviour is the same, but an air-pilot body cannot be driven from a PLC output without adding a solenoid pilot valve.'],
+      ['What does the 08 or 10 suffix on a 4V310 change?',
+        'The port thread size: 08 is 1/4 in and 10 is 3/8 in, on the same 5/2 function. Flow capacity changes with it, so a swap in either direction changes cylinder speed and may need the pipework or fittings changed as well.'],
+      ['What flow do I need for a given cylinder speed?',
+        'Flow follows bore area multiplied by stroke and cycles per minute, and the valve has to pass that with an acceptable pressure drop. Port size alone does not settle it: two 1/4 in valves can differ in Cv, and an undersized valve shows up as a slow stroke or chattering rather than as a leak. State the cycle time in the request.'],
       ['Can a manifold valve be replaced by an inline valve?',
         'Only with new pipework. A manifold or NAMUR valve is sealed against a gasket face and has no threaded ports of its own, so an inline valve changes the plumbing as well as the part. Where the base still exists, the replacement is normally another manifold valve.'],
       ['What matters more than port size for flow?',
@@ -101,7 +157,26 @@ export const CATEGORY_GUIDES = {
       ['Seal material against the medium', 'NBR, PU, FKM and PTFE are chosen against the working fluid and temperature, not against price. A seal that swells in the wrong medium fails within weeks even when dimensions are correct.']
     ],
     reads: ['identify-a-hydraulic-cylinder-seal-without-a-parts-book'],
+    modelTable: {
+      heading: 'Pneumatic cylinder families, and what decides the quote in each one',
+      caption: 'Bore and stroke are the start; mounting, rod end and acting type decide the part',
+      head: ['Series', 'Type', 'Typical use', 'Confirm before quoting'],
+      rows: [
+        ['CXSM', 'Compact, double acting, optional twin-rod guide', 'Clamping and short strokes in tight spaces', 'Bore, stroke, mounting hole pattern, port position'],
+        ['CY1B / CY1L', 'Rod type, double acting, with end cushioning', 'General machine movements, longer strokes', 'Bore, stroke, cushion type, rod thread'],
+        ['MDU / MDUB', 'Compact plate cylinder', 'Small fixtures, ejector movements', 'Bore, stroke, plate thickness, port size'],
+        ['Single acting (spring return)', 'One air port; the spring returns the rod', 'Clamping, pressing, fail-safe return on air loss', 'Spring force, port position, stroke'],
+        ['Guided / twin rod', 'Two rods carrying a plate resist rotation', 'Loads with side force or torque', 'Carriage hole pattern, allowable moment, stroke']
+      ]
+    },
+    faqHeading: 'What buyers ask before a pneumatic cylinder order',
     faqs: [
+      ['Single acting or double acting — how do I tell which I have?',
+        'Count the air ports. One port with a spring return is single acting; two ports is double acting. Single acting cylinders are used where the return has to happen without air, so replacing one with a double acting body changes the machine behaviour even when the dimensions match.'],
+      ['Pneumatic cylinder, air cylinder or cylinder actuator — same part?',
+        'They describe the same item, and all three are used in drawings and purchase lists. What decides the part is the dimensional data: bore, stroke, retracted length, mounting centres and rod thread, plus the acting type. Send those five and the description word no longer matters.'],
+      ['How do I size a cylinder for a load?',
+        'Force is bore area multiplied by gauge pressure, and the retract force is lower because the rod takes area away from the piston. Add a margin for friction and for the pressure actually available at the cylinder, not at the compressor, then check the stroke against the retracted length the machine allows.'],
       ['Same bore and stroke — will the cylinder fit?',
         'Not necessarily. Retracted length, mounting centres and bolt size, rod thread, port position and sensor slot placement all differ between makers at the same bore and stroke. Those five dimensions from the old cylinder decide it faster than the model number.'],
       ['When is a guided actuator needed instead of a plain cylinder?',
@@ -118,7 +193,23 @@ export const CATEGORY_GUIDES = {
       ['Positioner and signal', '4–20 mA with HART, 0–10 V, or a digital protocol, plus whether feedback and limit switches are needed. The positioner also determines the calibration and diagnostics available on site.']
     ],
     reads: [],
+    modelTable: {
+      heading: 'What a control valve quotation is made of',
+      caption: 'Body, trim, actuator and positioner are four separate decisions; a quote that mixes them up fails on site',
+      head: ['Item', 'What it decides', 'Typical types', 'Confirm before quoting'],
+      rows: [
+        ['Body and trim', 'Capacity and shutoff; Cv comes from the duty sheet, not from the line size', 'Globe, cage-guided, eccentric rotary plug', 'Size, pressure class, Cv, shutoff class (Class IV or VI)'],
+        ['Actuator', 'Thrust for shutoff, and the safe position when air fails', 'Spring-return diaphragm, piston', 'Air-to-open or air-to-close, supply pressure, stroke'],
+        ['Positioner', 'How the valve follows the control signal', 'Electro-pneumatic, HART, digital', 'Input signal, feedback, linkage kit, air supply pressure'],
+        ['Accessories', 'What the loop needs beyond the valve', 'Limit switches, solenoid pilot, filter regulator', 'Tag numbers, voltage, switch type']
+      ]
+    },
+    faqHeading: 'What buyers ask before a control valve order',
     faqs: [
+      ['Control valve or flow control valve — is it the same item?',
+        'Not in practice. A control valve is a process item: body, trim, actuator and positioner, sized from Cv and shutoff class. A flow control valve is a function inside a hydraulic or pneumatic circuit that limits actuator speed. If the item sits in a process line and has a positioner, it is a control valve; if it sits on a manifold and sets cylinder speed, it is a flow control valve.'],
+      ['Why does line size not decide the valve size?',
+        'Because capacity is set by Cv at the actual differential pressure, and a reduced-port body is often smaller than the pipe. Sizing from line size alone gives a valve that is either too large (hunting at low load) or too small (cannot pass the design flow). Send flow, inlet and outlet pressure, temperature and the required shutoff class.'],
       ['What do I need to send for a positioner replacement?',
         'The full order code, the actuator type, the stroke or rotation, the linkage kit, the air supply pressure and the communication protocol. A side view of the valve helps identify the bracket and the feedback arrangement.'],
       ['Why does air-to-open or air-to-close matter?',
@@ -135,6 +226,7 @@ export const CATEGORY_GUIDES = {
       ['Output, power and approval', '4–20 mA with HART, fieldbus, or a pulse output; loop-powered or separately supplied; and any area classification or certificate the site requires. These are commercial and safety fields, so they are confirmed before price.']
     ],
     reads: ['rosemount-8750w-cross-reference-what-has-to-match', 'rosemount-8750w-model-code-read-the-tag-before-the-data-sheet', 'electromagnetic-flowmeter-selection-checklist'],
+    faqHeading: 'What buyers ask before a process instrument order',
     faqs: [
       ['Same measuring range — can two transmitters be swapped?',
         'Only if the reference type, process connection, diaphragm material, output and any approval also match. Gauge, absolute and differential pressure are different references, and two units with the same range but different references read differently on the same line.'],
@@ -152,6 +244,7 @@ export const CATEGORY_GUIDES = {
       ['Cartridge or complete unit', 'A cartridge (CHRA) reuses the existing housings and needs the housings to be serviceable. A complete unit is the safer route when the turbine housing is cracked or the actuator is electronic and calibrated.']
     ],
     reads: ['turbocharger-cartridge-or-complete-unit', 'isuzu-excavator-turbo-cross-reference-engine-class', 'komatsu-excavator-turbo-cross-reference-model-to-part-number'],
+    faqHeading: 'What buyers ask before a turbocharger order',
     faqs: [
       ['Casting number or assembly number?',
         'The assembly number. One housing casting appears on several built assemblies, so a casting alone can point at the wrong unit. Send the tag number, the engine model and its serial range together.'],
@@ -169,6 +262,7 @@ export const CATEGORY_GUIDES = {
       ['Case drain and port layout', 'Drain position, port size and whether the motor is used in closed or open circuit affect installation. On excavator travel and swing drives, the reduction gear is frequently part of the required item.']
     ],
     reads: ['excavator-pump-cross-reference-k3v-k5v', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
+    faqHeading: 'What buyers ask before a hydraulic motor order',
     faqs: [
       ['Motor on its own, or the complete travel or swing assembly?',
         'Different quotation scopes. A bare motor, a motor with brake, and a complete reduction drive with gearbox are three different items, and on excavators the assembly is usually what fails. Mark the required items on an exploded view and the scope is fixed in one reply.'],
