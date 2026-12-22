@@ -18,14 +18,14 @@
 
 - Hydraulic pumps (Rexroth hydraulic pump replacement, A10VSO / A4VSO / A2FM / A7V / A11VO families, and pump parts) — https://www.sphyd.com/catalog/hydraulic-pumps
 - Hydraulic pump parts (seal kits, cylinder blocks, valve plates, swash plates, shafts, charge pumps, regulators, and how an old Mannesmann Rexroth plate maps to a current code) — https://www.sphyd.com/catalog/hydraulic-pump-parts
-- Hydraulic valves — https://www.sphyd.com/catalog/hydraulic-valves
-- Solenoid valves — https://www.sphyd.com/catalog/solenoid-valves
-- Pneumatic valves — https://www.sphyd.com/catalog/pneumatic-valves
-- Cylinders and actuators — https://www.sphyd.com/catalog/pneumatic-cylinders
-- Process control valves — https://www.sphyd.com/catalog/process-control-valves
-- Industrial instruments — https://www.sphyd.com/catalog/industrial-instruments
-- Turbochargers — https://www.sphyd.com/catalog/turbochargers
-- Hydraulic motors — https://www.sphyd.com/catalog/hydraulic-motors
+- Hydraulic valves (hydraulic valve replacement: directional, pressure and flow control, spool and interface matching) — https://www.sphyd.com/catalog/hydraulic-valves
+- Solenoid valves (solenoid valve replacement; body and coil quoted as separate items) — https://www.sphyd.com/catalog/solenoid-valves
+- Pneumatic valves (pneumatic valve replacement: 3V, 4V, 4M NAMUR and manifold versions) — https://www.sphyd.com/catalog/pneumatic-valves
+- Cylinders and actuators (pneumatic cylinder replacement by bore, stroke and mounting) — https://www.sphyd.com/catalog/pneumatic-cylinders
+- Process control valves (process control valve and positioner replacement by tag and duty sheet) — https://www.sphyd.com/catalog/process-control-valves
+- Industrial instruments (process instruments quoted from the order code: flowmeters, transmitters, gauges) — https://www.sphyd.com/catalog/industrial-instruments
+- Turbochargers (turbocharger replacement by assembly number and engine reference) — https://www.sphyd.com/catalog/turbochargers
+- Hydraulic motors (hydraulic motor replacement: duty point, shaft, brake and gearbox scope) — https://www.sphyd.com/catalog/hydraulic-motors
 
 ## How buying works
 

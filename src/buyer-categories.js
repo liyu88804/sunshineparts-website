@@ -22,6 +22,8 @@ export const categories = [
     "family": "Valves",
     "slug": "hydraulic-valves",
     "title": "Hydraulic valves",
+    "seoTitle": "Hydraulic valve replacement, matched on function and mounting face",
+    "seoDescription": "Hydraulic valve replacement quoted from the body code and symbol: directional, pressure and flow control valves, DSG and 4WE patterns, coils as a separate item. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "featured": "DSG02",
     "description": "Match a directional, pressure or flow control valve to its circuit. Send the valve symbol and a view of the mounting face along with the code on the body.",
     "checks": [
@@ -36,6 +38,8 @@ export const categories = [
     "family": "Solenoid Valves",
     "slug": "solenoid-valves",
     "title": "Solenoid valves",
+    "seoTitle": "Solenoid valve replacement: the body and the coil quoted together",
+    "seoDescription": "Solenoid valve replacement matched on function, port thread and coil label: 2/2, 3/2, 5/2 and 5/3 bodies, DIN and flying-lead coils, NAMUR pads. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "featured": "4V310-08",
     "description": "Check the valve body and the coil separately. A matching connector can hide a different voltage, seal material or port thread. Specify whether you need the coil or the complete valve.",
     "checks": [
@@ -50,6 +54,8 @@ export const categories = [
     "family": "Pneumatic Valves",
     "slug": "pneumatic-valves",
     "title": "Pneumatic valves",
+    "seoTitle": "Pneumatic valve replacement: 3V, 4V, 4M and NAMUR pads",
+    "seoDescription": "Pneumatic valve replacement quoted from the symbol, the port thread and the rest position: 3V and 4V inline valves, 4M NAMUR valves, manifolds and air-pilot versions. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "featured": "4V310-10",
     "description": "For a cylinder control valve, send the pneumatic symbol and a photo of the manifold or threaded ports. Specify the required rest position and what happens when the control signal is removed.",
     "checks": [
@@ -64,6 +70,8 @@ export const categories = [
     "family": "Cylinders",
     "slug": "pneumatic-cylinders",
     "title": "Cylinders and actuators",
+    "seoTitle": "Pneumatic cylinder replacement: bore, stroke and mounting",
+    "seoDescription": "Pneumatic cylinder replacement matched on bore, stroke, retracted length, mounting centres and rod thread, including compact, guided and standard tie-rod bodies. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "featured": "Cxsm25-20",
     "description": "Identify a replacement air cylinder by its full model, bore, stroke and mounting dimensions. For a guided actuator, include the carriage and hole pattern in the drawing.",
     "checks": [
@@ -78,6 +86,8 @@ export const categories = [
     "family": "Process Control Valves",
     "slug": "process-control-valves",
     "title": "Process control valves",
+    "seoTitle": "Process control valve replacement: body, trim, actuator, positioner",
+    "seoDescription": "Process control valve and positioner replacement quoted from the tag and duty sheet: shutoff class, action on air failure, travel, linkage kit and 4–20 mA signal. MOQ 1 pc, reply within 2 working hours.",
     "featured": "ABB EDP300",
     "description": "Source a valve positioner, regulator or control valve from the installed tag and duty sheet. Identify exactly which parts of the valve assembly the quotation should cover.",
     "checks": [
@@ -92,6 +102,8 @@ export const categories = [
     "family": "Industrial Instruments",
     "slug": "industrial-instruments",
     "title": "Industrial instruments",
+    "seoTitle": "Process instruments: flowmeters, transmitters and gauges by order code",
+    "seoDescription": "Process instrument sourcing quoted from the order code: electromagnetic flowmeters, pressure and differential transmitters, gauges and switches, with wetted material and output confirmed. MOQ 1 pc, reply within 2 working hours.",
     "featured": "Rosemount 3051SF",
     "description": "Request a pressure, level, flow or temperature instrument using the order code and process data. Flag any calibration certificates or material records required for your site.",
     "checks": [
@@ -106,6 +118,8 @@ export const categories = [
     "family": "Turbocharger",
     "slug": "turbochargers",
     "title": "Turbochargers",
+    "seoTitle": "Turbocharger replacement by assembly number, not casting number",
+    "seoDescription": "Turbocharger replacement matched on the assembly number and the engine reference: complete units, cartridges and actuators for excavator, truck and industrial engines. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "featured": "BV55",
     "description": "Use the identification tag on the turbocharger to narrow down the replacement. Include the engine serial number and tell us if you need a complete turbo, cartridge or actuator.",
     "checks": [
@@ -120,6 +134,8 @@ export const categories = [
     "family": "Motors",
     "slug": "hydraulic-motors",
     "title": "Hydraulic motors",
+    "seoTitle": "Hydraulic motor replacement: displacement, shaft, brake and gearbox",
+    "seoDescription": "Hydraulic motor replacement quoted from the duty point and the mounting: travel, swing and fan motors, bare motor or complete assembly with brake and reduction gear. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
     "featured": "Bm2",
     "description": "For a replacement hydraulic motor, identify the driven equipment and the exact assembly required. Specify whether a gearbox, brake or valve block needs to be included.",
     "checks": [

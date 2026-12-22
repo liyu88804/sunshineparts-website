@@ -149,6 +149,11 @@ export function CategoryGuide({ group, phone }) {
       <h2>{group.question}</h2><p>{group.answer}</p>
       <Link to={'/products?family=' + encodeURIComponent(group.family)}>Open the visual catalog →</Link>
     </div></section>
+    <section className="sp-rel sp-wrap">
+      <h2>Other families in the catalog</h2>
+      <div>{categories.filter(item => item.slug !== group.slug).map(item =>
+        <Link key={item.slug} to={categoryPath(item)}>{item.linkLabel || item.title}</Link>)}</div>
+    </section>
     <BuyerLinks />
   </main>;
 }

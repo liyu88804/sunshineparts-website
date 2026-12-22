@@ -95,6 +95,20 @@ const MODEL_TITLE_HINTS = [
   { match: /^a15v/i, phrase: 'Rexroth hydraulic pump replacement' }
 ];
 
+// Fallback phrase per product family, used when a model has no specific hint of its own.
+// It keeps the family keyword in the title of every single-code model page in that family.
+const FAMILY_TITLE_HINTS = {
+  Pumps: 'hydraulic pump replacement',
+  Valves: 'hydraulic valve replacement',
+  'Solenoid Valves': 'solenoid valve replacement',
+  'Pneumatic Valves': 'pneumatic valve replacement',
+  Cylinders: 'pneumatic cylinder replacement',
+  'Process Control Valves': 'process control valve replacement',
+  'Industrial Instruments': 'process instrument replacement',
+  Turbocharger: 'turbocharger replacement',
+  Motors: 'hydraulic motor replacement'
+};
+
 function productMeta(slug) {
   let decoded;
   try { decoded = decodeURIComponent(slug || ''); } catch { return null; }
@@ -102,8 +116,11 @@ function productMeta(slug) {
   if (!product) return null;
   const model = String(product.model || '').trim();
   const label = model ? `${model} ${product.name}` : product.name;
-  // Multi-model keys ("A10vo63, A10vo71") read badly in a title, so the hint only applies to single codes.
-  const hint = model && !/[\s,]/.test(model) ? MODEL_TITLE_HINTS.find((entry) => entry.match.test(model)) : null;
+  // Multi-model keys ("A10vo63, A10vo71") read badly in a title; a space alone is fine ("Rosemount 8750W").
+  const single = model && !model.includes(',');
+  const modelHint = single ? MODEL_TITLE_HINTS.find((entry) => entry.match.test(model)) : null;
+  const phrase = modelHint ? modelHint.phrase : (single ? FAMILY_TITLE_HINTS[product.family] : null);
+  const hint = phrase ? { phrase } : null;
   return {
     title: hint ? `${model} ${hint.phrase} | ${BRAND}` : `${label} · Quotation | ${BRAND}`,
     description: hint
