@@ -40,11 +40,12 @@ const staticPages = [
   ['/contact', '0.5', 'monthly']
 ];
 
+// Model pages only: the 250 rows without a model number are noindex (see productMeta in src/seo.js),
+// so listing them here would only spend crawl budget on pages Google is told not to index.
 const seen = new Set();
 const productUrls = productsWithImages
-  .map((item) => (String(item.model || '').trim()
-    ? `/products/detail/${productSlugOf(item)}`
-    : (item.key ? `/products/item/${item.key}` : null)))
+  .filter((item) => String(item.model || '').trim())
+  .map((item) => `/products/detail/${productSlugOf(item)}`)
   .filter((url) => url && (seen.has(url) ? false : seen.add(url)))
   .slice(0, 2000);
 

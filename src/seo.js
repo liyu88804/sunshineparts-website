@@ -89,7 +89,10 @@ function productMeta(slug) {
     title: `${label} · Quotation | ${BRAND}`,
     description: `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
     path: model ? `/products/detail/${productSlugOf(product)}` : `/products/item/${productSlugOf(product)}`,
-    image: product.image ? `${SITE_URL}${product.image.startsWith('/') ? '' : '/'}${product.image}` : undefined
+    image: product.image ? `${SITE_URL}${product.image.startsWith('/') ? '' : '/'}${product.image}` : undefined,
+    // Catalogue rows without a model number carry no searchable identifier and repeat the same shell
+    // copy 250 times, so they stay crawlable for buyers moving through the catalog but out of the index.
+    noindex: !model
   };
 }
 
