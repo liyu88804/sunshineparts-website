@@ -517,3 +517,135 @@ fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml);
 
 console.log(`prerendered ${written.length} pages (${productsWithImages.length} product URLs in ${DEFAULT_LANGUAGE})`);
 
+
+
+// ASCO buying guides are static documents. Their links use full navigation,
+// including the existing /quote#part= handoff to the interactive RFQ form.
+function writeAscoGuides() {
+  const en = '/asco-solenoid-valves';
+  const ru = '/elektromagnitnye-klapany-asco';
+  const red = '/asco-redhat-solenoid-valves';
+  const link = (slug) => SITE_URL + slug;
+  const e = escapeHtml;
+  const rows = productsWithImages.filter(p =>
+    p.model && /valve/i.test(p.family) && (/\bASCO\b/i.test(p.brand || '') || /^ASCO\b/i.test(p.model))
+  );
+  const byPath = new Map(rows.map(p => [productPath(p),p]));
+  const models = Array.from(byPath.values()).sort((a,b) =>
+    String(a.model).localeCompare(String(b.model),'en',{numeric:true}));
+  const rfq = part => '/quote#part=' + encodeURIComponent(part);
+  const alt = [['en',en],['ru',ru],['x-default',en]].map(([lang,url]) =>
+    '<link rel="alternate" hreflang="'+lang+'" href="'+link(url)+'">').join('\n');
+  const pages = [
+    [en, 'ASCO Solenoid Valves | Models & Quotes | SUNSHINE PARTS',
+      'ASCO Solenoid Valves',
+      'Find an ASCO valve by model number or send a nameplate photo. Request pricing and availability for your quantity and destination.'],
+    [red, 'ASCO RedHat Solenoid Valves | Request a Quote | SUNSHINE PARTS',
+      'ASCO RedHat Solenoid Valves',
+      'Identify your ASCO RedHat valve by its full catalog number, coil voltage and port size. Ask for a quote on a valve, coil or repair kit.'],
+    [ru, 'Электромагнитные клапаны ASCO — подбор и цены | SUNSHINE PARTS',
+      'Электромагнитные клапаны ASCO',
+      'Подбор клапанов ASCO по артикулу или фото шильдика. Укажите количество и город доставки, чтобы запросить цену и срок поставки.']
+  ];
+  const css = `
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;color:#18232b;background:#f5f6f7}
+header,footer{background:white}header{border-top:5px solid #ff801b}
+.wrap{width:min(1120px,92%);margin:auto}nav,.links,.actions,.logo{display:flex;align-items:center;flex-wrap:wrap;gap:14px 23px}
+nav{justify-content:space-between;padding:18px 0}.logo{gap:6px;color:#121920;font-size:19px;font-weight:900;letter-spacing:-.6px}
+.logo b{color:#d35500}.logo img{width:40px;height:auto}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}
+.logo,.btn{text-decoration:none}.hero{background:#14232c;color:white;padding:clamp(28px,5vw,65px) 0}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;align-items:center}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(33px,4.2vw,57px);line-height:1.08;letter-spacing:-.035em;overflow-wrap:anywhere}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.2;letter-spacing:-.025em}
+.hero p{color:#d4dfe5;font-size:18px;max-width:55ch}.eyebrow{color:#ffa458;letter-spacing:2px;font:bold 12px/1.6 Arial;margin-bottom:18px}
+aside,article{background:white;color:#16232b;border:1px solid #d9e0e5;padding:24px;border-radius:9px;min-width:0}
+label{display:block;font-weight:bold;margin-bottom:6px}input{width:100%;padding:13px;font:inherit;border:1px solid #86959d;border-radius:4px}
+small{display:block;color:#465966;margin-top:12px}.actions{margin-top:16px;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 17px;background:#ff8726;color:#10171b;border-radius:4px;font:bold 15px Arial;border:none;cursor:pointer;text-align:center}
+.btn:hover{background:#ffa65b}.secondary{background:#edf1f3}.section{padding:34px 0}.cards{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+article p{color:#465966}article h3{font-size:19px;overflow-wrap:anywhere}article img{width:100%;height:150px;object-fit:contain;margin-bottom:10px}
+.links{font-size:15px}.hero .links{margin-top:22px}.section+.section{border-top:1px solid #d5dde1}
+footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bottom:10px}
+@media(max-width:800px){.grid,.cards{grid-template-columns:1fr;gap:16px}.hero p{font-size:16px}.links{gap:10px 16px}.hero{padding:30px 0}aside,article{padding:18px}}
+`;
+  for (const [slug,title,h1,description] of pages) {
+    const russian = slug === ru;
+    const hat = slug === red;
+    const t = (english, russianText) => russian ? russianText : english;
+    const part = hat ? 'ASCO RedHat' : 'ASCO';
+    const quote = t('Request a quote','Запросить цену');
+    const chat = t('Hello, please quote ', 'Здравствуйте! Прошу сообщить цену на ');
+    const details = t('. Quantity: ___ . Destination: ___', '. Количество: ___ . Город доставки: ___');
+    const wa = 'https://wa.me/8613382230654?text=';
+    const cards = hat ? [
+      ['Valve or spare part?', 'For a complete valve, send the catalog number on the body. For a coil or repair kit, include the valve number and a photo of the part being replaced.'],
+      ['Electrical rating', 'Copy the voltage and AC or DC marking from the coil. Include the frequency for AC and any suffix on the label. A coil code alone may fit several bodies.'],
+      ['Ports and operation', 'Note the port size, thread and flow diagram. Include the medium, pressure range and normal position so we can check the requested configuration.']
+    ] : [
+      [t('2-way valves','Двухходовые клапаны'),t('For opening or closing a line, specify the medium, port size and whether the valve is normally open or closed. Include the full 8210 code if shown.','Укажите среду, размер присоединения и исполнение — нормально открытое или закрытое. Для серии 8210 нужен полный артикул.')],
+      [t('3-way solenoid valves','Трёхходовые клапаны'),t('For a 3-way valve such as an ASCO 8320, send the flow diagram, coil rating and full model suffix.','Для трёхходового клапана ASCO серии 8320 пришлите схему, напряжение катушки и полный код модели.')],
+      [t('Pneumatic valves','Пневматические клапаны'),t('For an actuator valve, include the port layout and mounting style. A photo of the connections helps distinguish similar 551 configurations.','Для клапана управления приводом укажите схему портов и тип монтажа. Для серии 551 полезно фото подключений.')]
+    ];
+    const chosen = hat ? models.filter(p => /red[ -]?hat/i.test([p.model,p.name,p.sourceTitle].join(' '))) : models;
+    const shown = chosen.slice(0,12);
+    const productLinks = shown.map(p => {
+      const name = String(p.model).trim();
+      const label = /^asco\b/i.test(name) ? name : 'ASCO ' + name;
+      const img = /^\/assets\//.test(p.image || '') ? '<img loading="lazy" src="'+e(p.image)+'" alt="'+e(label)+'">' : '';
+      return '<article><a href="'+e(productPath(p))+'">'+img+'<h3>'+e(label)+'</h3></a><a class="btn secondary" href="'+rfq(label)+'">'+quote+'</a></article>';
+    }).join('');
+    const schema = {'@context':'https://schema.org','@type':'CollectionPage',name:h1,description,url:link(slug),inLanguage:t('en','ru')};
+    if (shown.length) schema.mainEntity = {'@type':'ItemList',itemListElement:shown.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.model,url:link(productPath(p))}))};
+    const html = `<!doctype html>
+<html lang="${t('en','ru')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${e(title)}</title><meta name="description" content="${e(description)}">
+<link rel="canonical" href="${link(slug)}">${hat?'':alt}
+<meta property="og:title" content="${e(title)}"><meta property="og:url" content="${link(slug)}"><meta property="og:description" content="${e(description)}">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><style>${css}</style></head>
+<body><header><nav class="wrap"><a class="logo" href="/"><img width="40" height="29" src="/assets/images/sunshine-parts-mark.webp" alt=""><b>SUNSHINE</b> PARTS</a>
+<div class="links"><a href="/catalog/solenoid-valves">${t('Solenoid valves','Все электромагнитные клапаны')}</a>
+<a href="${hat?en:red}">${hat?'All ASCO valves':'ASCO RedHat'}</a>
+<a href="${russian?en:ru}" lang="${russian?'en':'ru'}">${t('Русский','English')}</a></div></nav></header>
+<main><section class="hero"><div class="wrap grid"><div><div class="eyebrow">${t('INDUSTRIAL VALVES','ПРОМЫШЛЕННЫЕ КЛАПАНЫ')}</div>
+<h1>${h1}</h1><p>${description}</p>
+<div class="links"><a href="#selection">${hat?'Read your nameplate':t('Select by function','Подбор по функции')}</a>
+${shown.length?'<a href="#models">'+t('Browse models','Модели')+'</a>':''}</div></div>
+<aside><form id="request" action="/quote"><label for="model">${t('Model or catalog number','Артикул или модель')}</label>
+<input id="model" maxlength="130" placeholder="${hat?'ASCO RedHat':t('Enter the full code','Введите полный код')}" autocomplete="off">
+<div class="actions"><button class="btn" type="submit">${quote}</button><a id="chat" class="btn secondary" href="${wa+encodeURIComponent(chat+part+details)}">WhatsApp</a></div>
+<small>${t('No code? Attach a photo of the nameplate in WhatsApp. Include the quantity and delivery city.','Нет артикула? Прикрепите фото шильдика в WhatsApp и укажите количество и город доставки.')}</small>
+</form></aside></div></section>
+<section class="wrap section" id="selection"><h2>${hat?'How to identify a RedHat replacement':t('Select by valve function','Подбор клапана по функции')}</h2>
+<div class="cards">${cards.map(([name,copy],i)=>'<article><div class="number">0'+(i+1)+'</div><h3>'+name+'</h3><p>'+copy+'</p></article>').join('')}</div></section>
+${shown.length?'<section class="wrap section" id="models"><h2>'+t('Model references','Артикулы для запроса')+'</h2><div class="cards">'+productLinks+'</div></section>':''}
+<section class="wrap section"><h2>${t('Pricing and availability','Цена и срок поставки')}</h2>
+<p>${t('We check the exact configuration, quantity and destination before quoting. If you need the original brand only, please specify that in your request.','Цена и срок поставки зависят от исполнения, количества и места доставки. Если нужен только оригинал ASCO, укажите это в запросе.')}</p>
+<a class="btn" href="${rfq(part)}">${quote}</a></section></main>
+<footer><div class="wrap links"><b>SUNSHINE PARTS</b><a href="/products?brand=ASCO">${t('ASCO catalog','Каталог ASCO')}</a><a href="/contact">${t('Contact','Контакты')}</a><a href="/privacy">${t('Privacy','Конфиденциальность')}</a></div></footer>
+<script>
+const model = document.getElementById('model');
+function requestPart(){
+  const value = model.value.trim();
+  return /^asco/i.test(value) ? value : ('${part} ' + value).trim();
+}
+model.addEventListener('input',function(){
+  document.getElementById('chat').href='${wa}'+encodeURIComponent('${chat}'+requestPart()+'${details}');
+});
+document.getElementById('request').addEventListener('submit',function(event){
+  event.preventDefault();
+  location.assign('/quote#part='+encodeURIComponent(requestPart()));
+});
+</script></body></html>`;
+    const folder = path.join(distDir,slug.slice(1));
+    fs.mkdirSync(folder,{recursive:true});
+    fs.writeFileSync(path.join(folder,'index.html'),html);
+  }
+  for (const [file,urls] of [['sitemap-core.xml',[en,red]],['sitemap-i18n.xml',[ru]]]) {
+    const target = path.join(distDir,file);
+    const xml = fs.readFileSync(target,'utf8');
+    const entries = urls.filter(u => !xml.includes('<loc>'+link(u)+'</loc>'))
+      .map(u => '  <url><loc>'+link(u)+'</loc></url>').join('\n');
+    if (entries) fs.writeFileSync(target,xml.replace('</urlset>',entries+'\n</urlset>'));
+  }
+}
+writeAscoGuides();
