@@ -228,22 +228,22 @@ export const LONG_COPY_5 = {
     ko: '이메일 주소가 사용 가능한가요?', hi: 'क्या ईमेल पता सक्रिय है?', th: 'อีเมลนี้ใช้งานได้หรือไม่',
     tr: 'E-posta adresi aktif mi?', vi: 'Địa chỉ email có hoạt động không?', id: 'Apakah alamat email aktif?'
   },
-  'Eight representative product images per category, followed by the next category route.': {
-    es: 'Ocho imágenes representativas por categoría, seguidas de la ruta a la siguiente categoría.',
-    pt: 'Oito imagens representativas por categoria, seguidas da rota para a próxima categoria.',
-    fr: "Huit visuels représentatifs par catégorie, suivis de l'accès à la catégorie suivante.",
-    de: 'Acht repräsentative Produktbilder je Kategorie, gefolgt vom Weg zur nächsten Kategorie.',
-    it: 'Otto immagini rappresentative per categoria, seguite dal percorso alla categoria successiva.',
-    nl: 'Acht representatieve productafbeeldingen per categorie, gevolgd door de route naar de volgende categorie.',
-    ru: 'Восемь характерных изображений на категорию, затем переход к следующей категории.',
-    ar: 'ثماني صور تمثيلية لكل فئة، ثم مسار الفئة التالية.',
-    ja: '各カテゴリに代表製品画像を8点掲載し、その後に次のカテゴリへの導線を置いています。',
-    ko: '카테고리마다 대표 제품 이미지 8장을 보여주고 다음 카테고리 경로를 이어 배치했습니다.',
-    hi: 'हर श्रेणी में आठ प्रतिनिधि उत्पाद चित्र, उसके बाद अगली श्रेणी का मार्ग।',
-    th: 'ภาพสินค้าตัวอย่างแปดภาพต่อหมวด ตามด้วยเส้นทางไปหมวดถัดไป',
-    tr: 'Kategori başına sekiz temsili ürün görseli, ardından bir sonraki kategori yolu.',
-    vi: 'Tám ảnh sản phẩm tiêu biểu mỗi nhóm, sau đó là lối sang nhóm tiếp theo.',
-    id: 'Delapan gambar produk representatif per kategori, diikuti jalur ke kategori berikutnya.'
+  'Four representative product images per category, followed by the next category route.': {
+    es: 'Cuatro imágenes representativas por categoría, seguidas de la ruta a la siguiente categoría.',
+    pt: 'Quatro imagens representativas por categoria, seguidas da rota para a próxima categoria.',
+    fr: "Quatre visuels représentatifs par catégorie, suivis de l'accès à la catégorie suivante.",
+    de: 'Vier repräsentative Produktbilder je Kategorie, gefolgt vom Weg zur nächsten Kategorie.',
+    it: 'Quattro immagini rappresentative per categoria, seguite dal percorso alla categoria successiva.',
+    nl: 'Vier representatieve productafbeeldingen per categorie, gevolgd door de route naar de volgende categorie.',
+    ru: 'Четыре характерных изображения на категорию, затем переход к следующей категории.',
+    ar: 'أربع صور تمثيلية لكل فئة، ثم مسار الفئة التالية.',
+    ja: '各カテゴリに代表製品画像を4点掲載し、その後に次のカテゴリへの導線を置いています。',
+    ko: '카테고리마다 대표 제품 이미지 4장을 보여주고 다음 카테고리 경로를 이어 배치했습니다.',
+    hi: 'हर श्रेणी में चार प्रतिनिधि उत्पाद चित्र, उसके बाद अगली श्रेणी का मार्ग।',
+    th: 'ภาพสินค้าตัวอย่างสี่ภาพต่อหมวด ตามด้วยเส้นทางไปหมวดถัดไป',
+    tr: 'Kategori başına dört temsili ürün görseli, ardından bir sonraki kategori yolu.',
+    vi: 'Bốn ảnh sản phẩm tiêu biểu mỗi nhóm, sau đó là lối sang nhóm tiếp theo.',
+    id: 'Empat gambar produk representatif per kategori, diikuti jalur ke kategori berikutnya.'
   },
   'Sunshinepower (Wuxi) Co., Ltd. supplies hydraulic and pneumatic components for machinery buyers, maintenance teams and distributors.': {
     es: 'Sunshinepower (Wuxi) Co., Ltd. suministra componentes hidráulicos y neumáticos a compradores de maquinaria, equipos de mantenimiento y distribuidores.',
