@@ -107,8 +107,9 @@ export const categories = [
     "family": "Industrial Instruments",
     "slug": "industrial-instruments",
     "title": "Industrial instruments",
-    "seoTitle": "Process instruments: flowmeters, transmitters and gauges by order code",
-    "seoDescription": "Process instrument sourcing quoted from the order code: electromagnetic flowmeters, pressure and differential transmitters, gauges and switches, with wetted material and output confirmed. MOQ 1 pc, reply within 2 working hours.",
+    "h1": "Process instruments: pressure transmitters, flowmeters and gauges, quoted from the code",
+    "seoTitle": "Pressure transmitter replacement, quoted from the order code",
+    "seoDescription": "Pressure transmitter replacement matched on reference, range, wetted material and output: gauge, absolute and differential units, plus electromagnetic flowmeters, level instruments and gauges. MOQ 1 pc, reply within 2 working hours.",
     "featured": "Rosemount 3051SF",
     "description": "Request a pressure, level, flow or temperature instrument using the order code and process data. Flag any calibration certificates or material records required for your site.",
     "checks": [
@@ -139,8 +140,9 @@ export const categories = [
     "family": "Motors",
     "slug": "hydraulic-motors",
     "title": "Hydraulic motors",
-    "seoTitle": "Hydraulic motor replacement: displacement, shaft, brake and gearbox",
-    "seoDescription": "Hydraulic motor replacement quoted from the duty point and the mounting: travel, swing and fan motors, bare motor or complete assembly with brake and reduction gear. MOQ 1 pc, 18–30 days, reply within 2 working hours.",
+    "h1": "Hydraulic motors: replacement or rebuild, matched on the duty point and mounting",
+    "seoTitle": "Hydraulic motor replacement or rebuild, matched on the duty point",
+    "seoDescription": "Hydraulic motor replacement for travel, swing and fan drives, bare motor or complete assembly with brake and reduction gear, matched from the code plus shaft, mounting and case drain. MOQ 1 pc, reply within 2 working hours.",
     "featured": "Bm2",
     "description": "For a replacement hydraulic motor, identify the driven equipment and the exact assembly required. Specify whether a gearbox, brake or valve block needs to be included.",
     "checks": [

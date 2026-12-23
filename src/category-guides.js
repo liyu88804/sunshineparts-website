@@ -239,6 +239,8 @@ export const CATEGORY_GUIDES = {
       ]
     },
     faqs: [
+      ['What changes between a sanitary and an explosion-proof transmitter?',
+        'The connection and the enclosure, and both are in the code. A sanitary unit uses a clamp or hygienic thread with an acceptable surface finish; an explosion-proof unit uses a certified housing, a sealed cable entry and often an intrinsically safe loop. The measuring range can be identical, so the range does not tell you which one you have.'],
       ['Can a differential pressure transmitter replace a gauge transmitter?',
         'No. A gauge unit measures against atmosphere, a differential unit measures between two ports, and an absolute unit measures against vacuum. The same calibrated range on a different reference reads differently on the same line, and the impulse piping does not match either.'],
       ['Why does the process connection decide so many model codes?',
@@ -272,6 +274,8 @@ export const CATEGORY_GUIDES = {
       ]
     },
     faqs: [
+      ['Wastegate or variable geometry — which does my engine have?',
+        'Look at the turbine housing. A wastegate unit has a pneumatic can with a rod on the compressor side (or an electronic actuator in the same place); a variable geometry unit has a ring of vanes inside the turbine housing driven by an actuator. The two are not interchangeable, and a variable geometry unit needs the vane position calibrated after fitting.'],
       ['Why is the engine serial range needed as well as the assembly number?',
         'Because one assembly number is often superseded part-way through an engine build. The serial range places the engine on the correct side of that change, and without it a unit that fits the model can still be the wrong revision for the machine.'],
       ['Does an electronic VNT turbocharger need calibrating after fitting?',
@@ -309,6 +313,10 @@ export const CATEGORY_GUIDES = {
         'By the drive it sits in. A travel motor drives a final drive with a two-stage reduction and usually has a brake released by the travel circuit; a swing motor drives a single reduction with a swing brake and often a relief and make-up block on the motor itself. The machine parts book names the assembly, which is faster than measuring the motor.'],
       ['What has to match besides displacement?',
         'Shaft and spline, mounting flange and pilot, port and drain positions, and whether a brake or gearbox is part of the item. A motor with the right displacement and the wrong shaft does not fit, and one with the right shaft but no brake cannot hold the load.'],
+      ['Can a worn motor be rebuilt instead of replaced?',
+        'Sometimes, and the housing decides it. A motor whose housing and shaft are sound can take a new rotating group, seals and bearings; one with a scored housing, a worn shaft or a damaged brake is normally replaced as a unit. Send photos of the shaft, the ports and the inside of the case drain, plus the code, and say which route you want quoted.'],
+      ['Which makers\u2019 motors can be matched from a photo and a code?',
+        'Codes from Eaton, Danfoss, Char-Lynn, Parker and Rexroth are read the same way: displacement, shaft, mounting and port layout first, then brake and gearbox. A photo of the label plus the machine model is usually enough to propose a match, because the label carries the size while the machine carries the duty.'],
       ['Motor on its own, or the complete travel or swing assembly?',
         'Different quotation scopes. A bare motor, a motor with brake, and a complete reduction drive with gearbox are three different items, and on excavators the assembly is usually what fails. Mark the required items on an exploded view and the scope is fixed in one reply.'],
       ['Does displacement decide torque?',
