@@ -140,6 +140,14 @@ const loadLanguage = async (language) => {
 
 const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
+// The entry pages are where a slow first paint costs an inquiry, so the built
+// stylesheet is inlined there instead of blocking on a second request. Other
+// pages keep the shared, cacheable stylesheet.
+const criticalCssFile = fs
+  .readdirSync(path.join(distDir, 'assets'))
+  .find((name) => /^index-.*\.css$/.test(name));
+const criticalCss = criticalCssFile ? fs.readFileSync(path.join(distDir, 'assets', criticalCssFile), 'utf8') : '';
+
 const STATIC_PATHS = [
   '/',
   '/products',
@@ -411,6 +419,12 @@ function buildPage(urlPath, lang, bodyHtml) {
   html = replaceTag(html, /<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${escapeHtml(localDescription)}" />`);
   html = replaceTag(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${escapeHtml(image)}" />`);
   if (alternates) html = html.replace('</head>', `${alternates}\n  </head>`);
+  const entryPage = meta.path === '/' || /^\/catalog\/[^/]+$/.test(meta.path);
+  if (criticalCss && entryPage && /<link rel="stylesheet"[^>]*>/.test(html)) {
+    // Inline the whole stylesheet: one request fewer before first paint, and the
+    // document still renders identically with JavaScript disabled.
+    html = html.replace(/<link rel="stylesheet"[^>]*>/, `<style>${criticalCss}</style>`);
+  }
   // Catalogue pages need the model data before they hydrate, so let the browser fetch that chunk
   // alongside the main bundle instead of waiting to discover the dynamic import.
   if (catalogPreload && (meta.path === '/' || meta.path === '' || meta.path.startsWith('/products') || categoryAt(meta.path))) {
