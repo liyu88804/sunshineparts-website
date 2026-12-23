@@ -401,6 +401,80 @@ export const MODEL_NOTES = {
       ['Is RHF55 the same as RHF5?', 'No. RHF5 is the earlier, smaller frame used on Isuzu 4JX1 and the Duramax LB7; RHF55 is the Subaru EJ25 frame. The number after "RHF" is the frame, and it changes the wheels.'],
       ['Cartridge or complete unit?', 'If the housings are sound, a cartridge keeps the original cover and actuator setting. If the wastegate port or the cover is cracked, the complete unit is the safer route.']
     ]
+  },
+  '4v31008': {
+    title: '4V310-08: what the 4V300 series data fixes, and what the machine decides',
+    intro: [
+      'The 4V310-08 is a five-port, two-position inline solenoid valve with 1/4 in. ports, single solenoid and spring return. It is the threaded-port counterpart of the 4M310-08, which carries the same function on a NAMUR pad.',
+      'The series data fixes the function, the port thread, the pressure window and the temperature range. It does not fix the coil: the same body ships with DC12V, DC24V, AC110V or AC220V coils, and the electrical entry and manual override are chosen per order. Those three fields decide whether the valve drops into an existing panel.'
+    ],
+    table: [
+      ['Valve type', '5 port 2 position (5/2), single solenoid, spring return'],
+      ['Port size', 'Inlet = outlet = exhaust = 1/4 in. (08 suffix)'],
+      ['Working pressure', '0.15–0.8 MPa'],
+      ['Proof pressure', '1.2 MPa'],
+      ['Working temperature', '−20 to +70 °C'],
+      ['Body material', 'Aluminium alloy'],
+      ['Mounting', 'Inline, threaded ports — no NAMUR pad']
+    ],
+    fitFor: [
+      'Double-acting cylinders up to the flow the 1/4 in. ports will pass at the working pressure',
+      'Cylinder circuits where the valve sits in the line and the pipework is already threaded 1/4 in.',
+      'Replacements where the old body is a 4V300 series 5/2 unit and the coil is being reused or re-ordered with the same voltage'
+    ],
+    notFitFor: [
+      'A circuit that was built around a NAMUR pad valve (4M series) — the pad has no threaded ports, so the pipework changes',
+      'A cylinder that needs the extra flow of 3/8 in. ports at the same cycle time',
+      'A 5/3 centre condition: the -08 and -10 bodies in this function are 5/2 only'
+    ],
+    confusedWith: [
+      ['4V310-10', 'Same 5/2 function, 3/8 in. ports instead of 1/4 in. Flow capacity changes and the fittings do not interchange.'],
+      ['4M310-08', 'Same function and port thread on the valve side, but the body seals against a NAMUR pad and has no threaded work ports.'],
+      ['3V210-08', 'Three-port 3/2 body for a single-acting cylinder; the port count and the circuit behaviour are different.']
+    ],
+    reading: ['/blog/4v310-08-vs-4v310-10-solenoid-valve', '/blog/rexroth-4we-yuken-dsg-vickers-dg4v-directional-valve-code'],
+    faqs: [
+      ['Is the coil included when I order a 4V310-08?', 'It is ordered with the body but it is a separate line: state the voltage, AC or DC, and the connector type. A body quoted without a coil cannot be commissioned.'],
+      ['Can a 4V310-08 be fitted where a 4M310-08 came off?', 'Only with new pipework. The 4M mounts on the actuator pad and has no threaded work ports, so the two are the same circuit in different plumbing.'],
+      ['What decides whether the 1/4 in. body is enough?', 'The cylinder speed you need. Flow follows bore area times stroke times cycles per minute, and an undersized valve shows up as a slow stroke or chattering rather than as a leak.']
+    ]
+  },
+  '4v31010': {
+    title: '4V310-10: the 3/8 in. body, and when it is the wrong choice',
+    intro: [
+      'The 4V310-10 carries the same five-port, two-position function as the 4V310-08 with 3/8 in. ports instead of 1/4 in. The suffix is the port thread, not the function, so a page or a quote that shows only the series can hide which of the two is being supplied.',
+      'The larger ports pass more flow at the same pressure drop, which is why this body turns up on faster cylinders. It also needs 3/8 in. fittings, so a swap in either direction normally changes the pipework as well as the valve.'
+    ],
+    table: [
+      ['Valve type', '5 port 2 position (5/2), single solenoid, spring return'],
+      ['Port size', 'Inlet = outlet = exhaust = 3/8 in. (10 suffix)'],
+      ['Working pressure', '0.15–0.8 MPa'],
+      ['Proof pressure', '1.2 MPa'],
+      ['Working temperature', '−20 to +70 °C'],
+      ['Body material', 'Aluminium alloy'],
+      ['Mounting', 'Inline, threaded ports — no NAMUR pad']
+    ],
+    fitFor: [
+      'Cylinder circuits where the 1/4 in. body was marginal on cycle time',
+      'Replacements on machines already plumbed with 3/8 in. fittings',
+      'Applications where pressure drop across the valve matters more than valve cost'
+    ],
+    notFitFor: [
+      'A 1/4 in. installation that would need adaptors on every port — the restriction moves, it does not disappear',
+      'A NAMUR pad footprint, which needs the 4M series regardless of port size',
+      'A 5/3 function; this body is 5/2'
+    ],
+    confusedWith: [
+      ['4V310-08', 'Same function with 1/4 in. ports. The two are not interchangeable in pipework even though the bodies look alike.'],
+      ['4V320-10', 'Double solenoid version of the same 5/2 body: it holds position when the signal is removed, which changes the safe state.'],
+      ['4M310-10', 'Same function and port thread, mounted on a NAMUR pad instead of inline.']
+    ],
+    reading: ['/blog/4v310-08-vs-4v310-10-solenoid-valve', '/blog/solenoid-valve-coil-replacement-match-the-label'],
+    faqs: [
+      ['Does the 10 suffix mean 10 mm?', 'No. On this series the suffix is the port thread: 08 is 1/4 in., 10 is 3/8 in., 15 is 1/2 in. The number is a series code, not a bore.'],
+      ['Will a 4V310-10 make the cylinder faster than the -08?', 'It removes a restriction, so the cylinder sees more flow at the same pressure — but only if the rest of the line can pass it. If the tubing or the fittings are 1/4 in., the larger valve on its own changes little.'],
+      ['Can I keep the same coil when changing body size?', 'Yes, if the coil voltage, the power and the connector match and the sleeve diameter is the same. Confirm from the coil label before reusing it.']
+    ]
   }
 };
 
