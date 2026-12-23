@@ -15,9 +15,9 @@ const BRAND = 'SUNSHINE PARTS';
 
 const STATIC_META = {
   '/': {
-    title: `${BRAND} | Hydraulic, Pneumatic & Process Instrumentation`,
+    title: `ASCO Solenoid Valves & Industrial Parts | ${BRAND}`,
     description:
-      'SUNSHINE PARTS supplies hydraulic pumps and valves, solenoid and pneumatic valves, cylinders, process control valves and industrial instruments for excavators, mobile machinery and process plants. Send a model number for a quotation.'
+      'Find ASCO solenoid valves, hydraulic pumps, pneumatic parts and process instruments. Send a model number or nameplate photo to request pricing and availability.'
   },
   '/products': {
     title: `Product Catalog · Hydraulic Pumps, Valves, Cylinders | ${BRAND}`,
