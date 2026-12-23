@@ -517,3 +517,14 @@ button,a,input,textarea{min-width:0}
 #capability .capability-copy .eyebrow{color:#8497a5}
 #about h2 em{color:#bf7f14}
 #inquiry .inquiry-actions a.button{background:#178546}
+
+/* Mobile legibility and touch spacing: card copy was 9-10px and footer/chip
+   tap rows were 20-25px tall (Lighthouse font-size / tap-targets). */
+@media(max-width:760px){
+  .home-category-block .product-content p{font-size:12px;height:44px;min-height:44px}
+  .home-category-block .product-card-facts b{font-size:12px}
+  .home-category-block .product-card-facts small{font-size:11px}
+  .home-category-block .product-card-cta{font-size:12px}
+  footer.site-footer a{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px}
+  .family-brands .brand-chip{min-height:40px;padding:10px 14px}
+}
