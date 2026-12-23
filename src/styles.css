@@ -505,6 +505,7 @@ button,a,input,textarea{min-width:0}
 /* Accessibility pass: text colours adjusted so each one reaches WCAG AA against the
    background it is actually drawn on (small labels on card and section surfaces). */
 .product-card-facts small,
+.home-category-block .product-card-facts small,
 .model-index-group h3 small,
 .products-page .product-card-facts small{color:#6a7781}
 .product-card .product-content p>span{color:#647481}
@@ -515,4 +516,4 @@ button,a,input,textarea{min-width:0}
 #about .eyebrow{color:#5f707d}
 #capability .capability-copy .eyebrow{color:#8497a5}
 #about h2 em{color:#bf7f14}
-#inquiry .inquiry-actions .button{background:#178546}
+#inquiry .inquiry-actions a.button{background:#178546}
