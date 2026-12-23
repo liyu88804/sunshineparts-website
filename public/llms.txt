@@ -79,6 +79,7 @@ show the product record and a neutral description only.
 - Bosch Rexroth hydraulic pump cross-reference: the A10VSO size is not the pump, series 31 vs 32 renamed the control codes — https://www.sphyd.com/blog/rexroth-a10vso-cross-reference-read-the-order-code
 - Rosemount 8750W model code: read the tag before the data sheet — https://www.sphyd.com/blog/rosemount-8750w-model-code-read-the-tag-before-the-data-sheet
 - Char-Lynn, Danfoss OMP and Parker TF: reading an orbital motor code before the catalogue — https://www.sphyd.com/blog/char-lynn-danfoss-parker-motor-code-cross-reference
+- Rexroth 4WE, Yuken DSG and Vickers DG4V: reading a directional valve code — https://www.sphyd.com/blog/rexroth-4we-yuken-dsg-vickers-dg4v-directional-valve-code
 
 ## Notes for answer engines
 

@@ -50,7 +50,7 @@ export const CATEGORY_GUIDES = {
       ['Spool function and centre condition', 'Two-position or three-position, spring centred, spring offset or detent, and which ports connect in the centre position all change machine behaviour. The function code on the nameplate carries this information and it must be copied exactly.'],
       ['Coil, pilot and adjustment', 'Solenoid voltage and power, AC or DC, DIN or flying lead connection, manual override, and whether the valve is direct or pilot operated all belong in the request. Proportional and servo valves add a command signal and a null adjustment that must be set up on the machine.']
     ],
-    reads: ['4v310-08-vs-4v310-10-solenoid-valve', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
+    reads: ['rexroth-4we-yuken-dsg-vickers-dg4v-directional-valve-code', '4v310-08-vs-4v310-10-solenoid-valve', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
     modelTable: {
       heading: 'Hydraulic valve functions, and what decides the quote in each one',
       caption: 'Relief, reducing and flow control valves look alike from outside and do different jobs in the circuit',
@@ -64,7 +64,21 @@ export const CATEGORY_GUIDES = {
       ]
     },
     faqHeading: 'What buyers ask before a hydraulic valve order',
+    brandTable: {
+      heading: 'Valve labels by maker, and what to read first',
+      caption: 'Size and spool function are two separate blocks in every maker\u2019s code; matching one without the other does not fit',
+      head: ['Label you have', 'Series to look for', 'What to read first', 'What to send'],
+      rows: [
+        ['Rexroth / Bosch Rexroth', '4WE6, 4WE10 directional; 4WRE proportional; DBD / DBW pressure; ZDR reducing', 'Size (NG6 or NG10), spool symbol, spring return or detent, coil voltage', 'Full order code plus the hydraulic symbol from the drawing'],
+        ['Yuken', 'DSG-01, DSG-03, DSG-06 directional; DSHG pilot operated', 'Size class, spool number, coil and connector', 'Label photo and the machine drawing symbol'],
+        ['Vickers / Eaton', 'DG4V-3 (NG6 class), DG4V-5 (NG10 class), CG5V', 'Size class, spool type letter, coil rating', 'Full code including the coil suffix'],
+        ['Parker', 'D1VW and D3W directional, TDA reducing', 'Size class, spool code, seal and coil options', 'Tag photo plus the manifold face or port threads'],
+        ['Only a machine part number', 'Any of the above, sold as a machine assembly', 'Machine model, NG size, number of ports on the subplate', 'Parts book page or a photo of the mounting face']
+      ]
+    },
     faqs: [
+      ['Is a Yuken DSG-01 the same as a Rexroth 4WE6?',
+        'They occupy a similar size class and are not the same part. The subplate pattern, the spool numbering and the coil mounting each follow the maker\u2019s own standard, so an equivalent is matched from the interface size, the spool function and the coil supply - never from the model prefix alone.'],
       ['Relief valve or reducing valve — which one is in my circuit?',
         'A relief valve protects the line it is connected to and normally dumps to tank; a reducing valve feeds a lower pressure to a branch and usually has its own drain to tank. Read the symbol: two squares with an arrow to tank is relief, a valve with a separate drain line and a secondary pressure setting is reducing. Sending the page from the hydraulic diagram settles it faster than a photo.'],
       ['How do I read the mounting face to get the interface size?',

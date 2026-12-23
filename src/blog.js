@@ -1327,6 +1327,78 @@ export const POSTS = [
       { label: 'Excavator pump cross-reference: K3V and K5V', href: '/blog/excavator-pump-cross-reference-k3v-k5v' },
       { label: 'Send the label for a match', href: '/quote' }
     ]
+  },
+  {
+    slug: 'rexroth-4we-yuken-dsg-vickers-dg4v-directional-valve-code',
+    englishOnly: true,
+    date: '2026-12-23',
+    title: 'Rexroth 4WE, Yuken DSG and Vickers DG4V: reading a directional valve code',
+    description:
+      'Three makers, three code systems, the same two decisions: which interface size the valve bolts to, and what the spool does. Everything else in the code follows from those.',
+    kicker: 'VALVE CROSS-REFERENCE',
+    intro:
+      'Directional valve inquiries often arrive as a series name only: 4WE6, DSG-01, DG4V-3. Each of those names describes a size class and a body style, not a valve, because the spool function, the spring arrangement and the coil are separate blocks in the same code.',
+    sections: [
+      {
+        heading: 'The two decisions that come first',
+        paragraphs: [
+          'A directional valve is fixed by its interface and by its function. The interface is the mounting pattern and port size \u2014 the CETOP / NG size or the maker\u2019s equivalent subplate. The function is what the spool does in each position, including what happens in the centre position and when the coil is de-energised.',
+          'Everything else \u2014 coil voltage, connector, manual override, seal material \u2014 is chosen after those two, and none of it rescues a valve with the wrong interface or the wrong spool.'
+        ]
+      },
+      {
+        heading: 'Rexroth 4WE and its neighbours',
+        paragraphs: [
+          'In the Rexroth code the size follows the series: 4WE6 and 4WE10 are the two common directional sizes, with proportional versions in 4WRE and pilot-operated directional valves alongside them. Pressure functions live in separate families \u2014 DBD and DBW for relief, ZDR for reducing, 2FRM for flow control.',
+          'The spool symbol is the part that gets misread most often: it describes port connections in each position, not just the number of positions. Two 4WE6 valves with different spool symbols bolt to the same subplate and make the machine behave differently.'
+        ]
+      },
+      {
+        heading: 'Yuken DSG',
+        paragraphs: [
+          'Yuken numbers its directional valves by size class (DSG-01, DSG-03, DSG-06) and then by spool number, with DSHG covering pilot-operated versions. The size class decides the subplate; the spool number decides the circuit.',
+          'Because the spool is a number rather than a symbol in the code, ask for the drawing symbol as well as the label: the same number can be printed on valves sold into different machine programmes.'
+        ]
+      },
+      {
+        heading: 'Vickers DG4V',
+        paragraphs: [
+          'Vickers (now under Eaton) uses DG4V-3 and DG4V-5 for the two common directional sizes, with CG5V for pilot-operated bodies. The letters after the size describe the spool type and the spring arrangement.',
+          'Coils are coded in the same string, so a complete code tells you the voltage and the connector. A quotation that quotes the body without the coil suffix is quoting half the item.'
+        ]
+      },
+      {
+        heading: 'Why a size class is not a cross-reference',
+        paragraphs: [
+          'A Yuken DSG-01, a Rexroth 4WE6 and a Vickers DG4V-3 all sit in the same working size class, and they are not interchangeable. Bolt spacing, port positions, locating pins and coil fixing differ between makers, and the spool numbering does not transfer either.',
+          'That is why an equivalent is proposed from three facts: the interface size measured on the subplate, the function taken from the drawing symbol, and the coil supply from the label.'
+        ]
+      },
+      {
+        heading: 'What to send for a valve quotation',
+        paragraphs: ['A complete first message is short:'],
+        list: [
+          'The full code from the valve body, including the spool and coil blocks',
+          'The hydraulic symbol from the machine drawing, if it is available',
+          'A photo of the mounting face or the subplate',
+          'Coil voltage and connector type from the coil label',
+          'Quantity and destination'
+        ]
+      }
+    ],
+    faqs: [
+      ['Can a Vickers DG4V-3 be replaced by a Rexroth 4WE6?',
+        'Only when the interface, the spool function and the coil supply all match. The two sit in the same size class, but bolt spacing, port positions and spool numbering follow each maker\u2019s standard, so the substitute is confirmed from the subplate and the drawing symbol rather than from the series.'],
+      ['Do I need the drawing symbol if I have the full code?',
+        'It removes the doubt. Spool codes are maker-specific and occasionally reused across machine programmes, while the symbol states which ports connect in each position. A photo of the page in the hydraulic diagram is enough.'],
+      ['Is the coil part of the valve code?',
+        'In most maker codes, yes \u2014 voltage and connector sit at the end of the same string. A quote that lists the body only is incomplete, because the coil is ordered as a separate line and the connector has to match the existing plug.']
+    ],
+    related: [
+      { label: 'Hydraulic valves in the catalog', href: '/catalog/hydraulic-valves' },
+      { label: 'Solenoid valve coil replacement: match the label', href: '/blog/solenoid-valve-coil-replacement-match-the-label' },
+      { label: 'Send the code and the symbol', href: '/quote' }
+    ]
   }
 ];
 
