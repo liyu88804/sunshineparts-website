@@ -1255,6 +1255,78 @@ export const POSTS = [
       { label: "Industrial instruments in the catalog", href: "/catalog/industrial-instruments" },
       { label: "Send the tag string for a comparison", href: "/quote" }
     ]
+  },
+  {
+    slug: 'char-lynn-danfoss-parker-motor-code-cross-reference',
+    englishOnly: true,
+    date: '2026-12-23',
+    title: 'Char-Lynn, Danfoss OMP and Parker TF: reading an orbital motor code before the catalogue',
+    description:
+      'Eaton, Danfoss and Parker all build orbital motors, and the series letters only tell you the family. Displacement, shaft, mounting and drain decide whether a replacement drops in.',
+    kicker: 'MOTOR CROSS-REFERENCE',
+    intro:
+      'A hydraulic motor inquiry usually arrives with a series name and nothing else: Char-Lynn, OMP, TF. The series narrows the search, but it does not identify a part, because each of those families is built in a dozen displacements and several shaft and mounting patterns.',
+    sections: [
+      {
+        heading: 'What the label actually carries',
+        paragraphs: [
+          'An orbital motor label records four things that matter to a replacement: displacement in cm\u00b3/rev, the shaft (spline or keyed, and its size), the mounting pilot and bolt pattern, and the port arrangement including the drain.',
+          'Everything else on the label \u2014 the series letters, a date code, a customer suffix \u2014 is context. Two motors with the same series letters and different displacement are different parts, and a motor with the right displacement and the wrong shaft will not fit.'
+        ]
+      },
+      {
+        heading: 'Eaton and Char-Lynn',
+        paragraphs: [
+          'Char-Lynn motors carry series names such as S, T, 2000 and 4000, and the same label usually shows the displacement directly in cm\u00b3/rev. The series indicates the size class and the general mounting family; the displacement and the shaft code identify the part.',
+          'Because these motors have been in service for decades, the same series turns up under Eaton, Char-Lynn and older brand lines. The label is still the starting point: the number that describes the size does not change with the brand name above it.'
+        ]
+      },
+      {
+        heading: 'Danfoss orbital motors',
+        paragraphs: [
+          'Danfoss (including the Sauer-Danfoss period) uses OMP, OMR, OMH, OMS, OMT and OMV to describe orbital motors in rising size and torque classes, with shafts, ports and drain positions coded after the series.',
+          'Reading only the series tells you the class, not the part. A complete type code carries the displacement, the shaft, the port version and the drain, and it is worth copying in full even when it is long.'
+        ]
+      },
+      {
+        heading: 'Parker',
+        paragraphs: [
+          'Parker covers the same duty range with two very different families: TF, TE and TB orbital motors, and the F11 / F12 axial piston motors used where speed and pressure are higher. A quotation request that says only "Parker motor" can point at either.',
+          'For an axial piston motor the control and the displacement are separate blocks in the code, so the same series can be built for very different duties.'
+        ]
+      },
+      {
+        heading: 'Why the series letters do not cross-reference',
+        paragraphs: [
+          'Shaft splines, pilot diameters, bolt spacing and port centres follow each maker\u2019s own standard. A Char-Lynn S series motor and a Danfoss OMP of similar displacement can both do the same job in the circuit and still not fit the same bracket or hose ends.',
+          'That is why a match is proposed from displacement plus the four dimensions, and why a photo of the mounting face is more useful than a longer description.'
+        ]
+      },
+      {
+        heading: 'What to send for a motor quotation',
+        paragraphs: ['A complete first message is short:'],
+        list: [
+          'The full label string, photographed straight on',
+          'Displacement, and the machine it drives',
+          'A photo of the mounting face and the shaft',
+          'Whether a brake, gearbox or valve block is part of the item',
+          'Quantity and destination'
+        ]
+      }
+    ],
+    faqs: [
+      ['Can a Danfoss OMS be replaced by a Char-Lynn 2000 series motor?',
+        'Only after the interface is checked. Similar displacement does not guarantee the same shaft spline, pilot diameter, bolt spacing or port centres, and the drain position may differ. Compare the four dimensions before either is quoted as a substitute.'],
+      ['Does the drain position matter on a replacement motor?',
+        'Yes. A drain port in the wrong place can foul the bracket or sit above the case level, and a motor without a drain cannot be used where the case has to be vented. Photograph the ports and note which one is the drain.'],
+      ['Is a repair kit an option instead of a replacement motor?',
+        'Only when the housing, shaft and bearing seats are sound. A seal kit solves a leaking motor; a worn rotating group or a scored housing needs a new unit. Send photos of the shaft and the inside of the case drain so the two routes can be compared.']
+    ],
+    related: [
+      { label: 'Hydraulic motors in the catalog', href: '/catalog/hydraulic-motors' },
+      { label: 'Excavator pump cross-reference: K3V and K5V', href: '/blog/excavator-pump-cross-reference-k3v-k5v' },
+      { label: 'Send the label for a match', href: '/quote' }
+    ]
   }
 ];
 

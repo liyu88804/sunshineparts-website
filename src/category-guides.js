@@ -295,8 +295,20 @@ export const CATEGORY_GUIDES = {
       ['Shaft, mounting and brake', 'Spline or keyed shaft, pilot diameter, bolt pattern, and whether a brake, gearbox or valve block is part of the assembly. A swing motor assembly is a different quotation scope from a bare motor.'],
       ['Case drain and port layout', 'Drain position, port size and whether the motor is used in closed or open circuit affect installation. On excavator travel and swing drives, the reduction gear is frequently part of the required item.']
     ],
-    reads: ['excavator-pump-cross-reference-k3v-k5v', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
+    reads: ['char-lynn-danfoss-parker-motor-code-cross-reference', 'excavator-pump-cross-reference-k3v-k5v', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
     faqHeading: 'What buyers ask before a hydraulic motor order',
+    brandTable: {
+      heading: 'Motor labels by maker, and what to read first',
+      caption: 'The label carries the size, the machine carries the duty; both are needed before a match is proposed',
+      head: ['Label you have', 'Series to look for', 'What to read first', 'What to send'],
+      rows: [
+        ['Eaton / Char-Lynn', 'S, T, 2000 and 4000 series, VIS', 'Displacement, mounting pilot, shaft spline', 'Label photo plus the machine model'],
+        ['Danfoss (Sauer-Danfoss)', 'OMP, OMR, OMH, OMS, OMT, OMV orbital motors', 'Size class, shaft and port arrangement, drain position', 'The complete type code, not just the series letters'],
+        ['Parker', 'TF, TE and TB orbital motors; F11 / F12 axial piston', 'Series, displacement, shaft, mounting', 'Tag photo plus torque and speed at the duty point'],
+        ['Rexroth / Bosch Rexroth', 'A2FM and A10FM fixed, A6VM variable, MCR radial piston', 'Displacement, control type on A6VM, direction of rotation', 'Order code including the control block'],
+        ['Machine part number only', 'Excavator travel and swing assemblies', 'Machine model, serial range, assembly number', 'Parts book page, or a photo of the assembly in place']
+      ]
+    },
     modelTable: {
       heading: 'Motor and drive assemblies, and what decides the quote in each one',
       caption: 'A bare motor, a motor with brake and a complete travel or swing drive are three different items',
@@ -313,6 +325,8 @@ export const CATEGORY_GUIDES = {
         'By the drive it sits in. A travel motor drives a final drive with a two-stage reduction and usually has a brake released by the travel circuit; a swing motor drives a single reduction with a swing brake and often a relief and make-up block on the motor itself. The machine parts book names the assembly, which is faster than measuring the motor.'],
       ['What has to match besides displacement?',
         'Shaft and spline, mounting flange and pilot, port and drain positions, and whether a brake or gearbox is part of the item. A motor with the right displacement and the wrong shaft does not fit, and one with the right shaft but no brake cannot hold the load.'],
+      ['Is a Char-Lynn S series the same as a Danfoss OMP?',
+        'They do the same job at a similar size and are not interchangeable. Shaft spline, mounting pilot, port centres and drain position follow each maker\u2019s own standard, so a match is proposed from displacement plus those four dimensions, not from the series letter. Send the label of the old unit and the mounting face.'],
       ['Can a worn motor be rebuilt instead of replaced?',
         'Sometimes, and the housing decides it. A motor whose housing and shaft are sound can take a new rotating group, seals and bearings; one with a scored housing, a worn shaft or a damaged brake is normally replaced as a unit. Send photos of the shaft, the ports and the inside of the case drain, plus the code, and say which route you want quoted.'],
       ['Which makers\u2019 motors can be matched from a photo and a code?',

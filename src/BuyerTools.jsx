@@ -121,6 +121,16 @@ export function CategoryGuide({ group, phone }) {
         <Link to={guide.partsNote.href || quotePath(group.title + ' parts')}>{guide.partsNote.linkLabel || 'Ask for a parts match →'}</Link>
       </div>}
     </section>}
+    {guide && guide.brandTable && <section className="sp-guide sp-wrap sp-model-map">
+      <h2>{guide.brandTable.heading}</h2>
+      <div className="sp-table-scroll"><table>
+        <caption>{guide.brandTable.caption}</caption>
+        <thead><tr>{guide.brandTable.head.map(cell => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+        <tbody>{guide.brandTable.rows.map(row => <tr key={row[0]}>
+          {row.map((cell, index) => index === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}
+        </tr>)}</tbody>
+      </table></div>
+    </section>}
     {guide && guide.faqs && <section className="sp-faq sp-wrap">
       <h2>{guide.faqHeading || 'What buyers ask before ordering'}</h2>
       <div className="sp-faq-list">{guide.faqs.map(([question, answer]) => <details key={question}>
