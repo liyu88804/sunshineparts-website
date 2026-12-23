@@ -75,7 +75,7 @@ export const categories = [
     "title": "Cylinders and actuators",
     "h1": "Pneumatic cylinders: bore, stroke and mounting, single or double acting",
     "seoTitle": "Pneumatic cylinder replacement: bore, stroke and acting type",
-    "seoDescription": "Pneumatic cylinder replacement matched on bore, stroke, retracted length, mounting centres and rod thread, including compact, guided and single or double acting bodies. MOQ 1 pc, reply within 2 working hours.",
+    "seoDescription": "Pneumatic cylinder replacement matched on bore, stroke, retracted length, mounting centres and rod thread, including compact, guided and single or double acting air cylinders. MOQ 1 pc, reply within 2 working hours.",
     "featured": "Cxsm25-20",
     "description": "Compact, rod, guided and single or double acting pneumatic cylinders, identified by bore, stroke and mounting dimensions. For a guided actuator, include the carriage and hole pattern in the drawing.",
     "checks": [

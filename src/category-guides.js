@@ -227,7 +227,22 @@ export const CATEGORY_GUIDES = {
     ],
     reads: ['rosemount-8750w-cross-reference-what-has-to-match', 'rosemount-8750w-model-code-read-the-tag-before-the-data-sheet', 'electromagnetic-flowmeter-selection-checklist'],
     faqHeading: 'What buyers ask before a process instrument order',
+    modelTable: {
+      heading: 'Instrument records, and what decides the quote in each one',
+      caption: 'Two transmitters with the same range are still different instruments; the code carries the difference',
+      head: ['Item', 'What it decides', 'Typical types', 'Confirm before quoting'],
+      rows: [
+        ['Pressure transmitter', 'The reference (gauge, absolute or differential) and the calibrated range', 'Gauge and differential transmitters, 3051-style bodies', 'Reference type, range and span, diaphragm material, process connection'],
+        ['Electromagnetic flowmeter', 'Flow from conductivity; the fluid decides the liner and the electrode', 'Full-bore and sanitary mag meters', 'Liner and electrode material, conductivity, straight runs, size at a stated velocity'],
+        ['Level and interface', 'Whether the measurement is a point or continuous', 'Radar, guided wave, differential pressure level', 'Process connection, dielectric, tank geometry'],
+        ['Gauge, switch and accessory', 'Local indication, or a trip point for the control system', 'Bourdon gauges, pressure switches, manifolds', 'Range, thread, contact rating, wetted material']
+      ]
+    },
     faqs: [
+      ['Can a differential pressure transmitter replace a gauge transmitter?',
+        'No. A gauge unit measures against atmosphere, a differential unit measures between two ports, and an absolute unit measures against vacuum. The same calibrated range on a different reference reads differently on the same line, and the impulse piping does not match either.'],
+      ['Why does the process connection decide so many model codes?',
+        'Because the connection carries the diaphragm, the seal and the flange rating at once. A 1/2 in NPT thread, a DN50 flange and a sanitary clamp use different bodies and different wetted parts, so the same measuring range ends up as three different order codes.'],
       ['Same measuring range — can two transmitters be swapped?',
         'Only if the reference type, process connection, diaphragm material, output and any approval also match. Gauge, absolute and differential pressure are different references, and two units with the same range but different references read differently on the same line.'],
       ['Which data decides a flowmeter liner and electrode?',
@@ -245,7 +260,22 @@ export const CATEGORY_GUIDES = {
     ],
     reads: ['turbocharger-cartridge-or-complete-unit', 'isuzu-excavator-turbo-cross-reference-engine-class', 'komatsu-excavator-turbo-cross-reference-model-to-part-number'],
     faqHeading: 'What buyers ask before a turbocharger order',
+    modelTable: {
+      heading: 'Turbocharger configurations, and what decides the quote in each one',
+      caption: 'The same turbocharger is sold as a built unit and as a cartridge; the scope changes with it',
+      head: ['Configuration', 'What it covers', 'Typical use', 'Confirm before quoting'],
+      rows: [
+        ['Complete turbocharger', 'Both housings, the rotating assembly and the actuator, built and set', 'Housing damage, actuator failure, unknown history', 'Assembly number, engine model and serial range, actuator type'],
+        ['Cartridge (CHRA)', 'Rotating assembly only; the existing housings are reused', 'Bearing or seal failure with serviceable housings', 'Assembly number, housing condition, balancing requirement'],
+        ['Wastegate actuator', 'Pneumatic can and linkage, no rotating parts', 'Boost control fault with a healthy cartridge', 'Actuator part number, spring setting, rod length'],
+        ['Electronic actuator or VNT', 'Motor-driven variable nozzle with a calibration step', 'Modern engines; fitting needs a calibration routine', 'Actuator number, calibration requirement, diagnostic access']
+      ]
+    },
     faqs: [
+      ['Why is the engine serial range needed as well as the assembly number?',
+        'Because one assembly number is often superseded part-way through an engine build. The serial range places the engine on the correct side of that change, and without it a unit that fits the model can still be the wrong revision for the machine.'],
+      ['Does an electronic VNT turbocharger need calibrating after fitting?',
+        'Yes. The nozzle position is learned against the actuator, and a unit fitted without that routine runs with the wrong vane position - low boost or overboost depending on the direction of the error. State whether the machine has the diagnostic access for the routine.'],
       ['Casting number or assembly number?',
         'The assembly number. One housing casting appears on several built assemblies, so a casting alone can point at the wrong unit. Send the tag number, the engine model and its serial range together.'],
       ['Cartridge or complete turbocharger?',
@@ -263,7 +293,22 @@ export const CATEGORY_GUIDES = {
     ],
     reads: ['excavator-pump-cross-reference-k3v-k5v', 'hydraulic-pump-replacement-five-details-that-decide-fit'],
     faqHeading: 'What buyers ask before a hydraulic motor order',
+    modelTable: {
+      heading: 'Motor and drive assemblies, and what decides the quote in each one',
+      caption: 'A bare motor, a motor with brake and a complete travel or swing drive are three different items',
+      head: ['Item', 'What it covers', 'Typical use', 'Confirm before quoting'],
+      rows: [
+        ['Bare hydraulic motor', 'Motor only, shaft and ports', 'Fan drives, conveyors, augers', 'Displacement, shaft type, mounting, port layout, case drain'],
+        ['Motor with brake', 'Motor plus an integrated parking brake', 'Winches and holding loads', 'Brake torque, release pressure, brake port'],
+        ['Travel or swing assembly', 'Motor with reduction gearbox, often with brake and valve block', 'Excavator final drive and swing', 'Machine model and serial, assembly part number, reduction ratio'],
+        ['Radial piston motor', 'High torque at low speed on an eccentric shaft', 'Winches, crushers, feeder drives', 'Displacement, shaft key, drain position, speed range']
+      ]
+    },
     faqs: [
+      ['How do I tell a travel motor from a swing motor?',
+        'By the drive it sits in. A travel motor drives a final drive with a two-stage reduction and usually has a brake released by the travel circuit; a swing motor drives a single reduction with a swing brake and often a relief and make-up block on the motor itself. The machine parts book names the assembly, which is faster than measuring the motor.'],
+      ['What has to match besides displacement?',
+        'Shaft and spline, mounting flange and pilot, port and drain positions, and whether a brake or gearbox is part of the item. A motor with the right displacement and the wrong shaft does not fit, and one with the right shaft but no brake cannot hold the load.'],
       ['Motor on its own, or the complete travel or swing assembly?',
         'Different quotation scopes. A bare motor, a motor with brake, and a complete reduction drive with gearbox are three different items, and on excavators the assembly is usually what fails. Mark the required items on an exploded view and the scope is fixed in one reply.'],
       ['Does displacement decide torque?',
