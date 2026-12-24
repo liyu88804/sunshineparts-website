@@ -294,7 +294,9 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
     // The catalog already carries the listed FOB range, so it is reused verbatim:
     // a single value becomes an Offer, a range becomes an AggregateOffer.
     const byRequest = /valve/i.test(product.family) && (/\bASCO\b/i.test(product.brand || '') || /^ASCO\b/i.test(product.model || ''));
-    const priceRange = byRequest ? null : parsePriceRange(product.price);
+    const candidate = byRequest || meta.noindex || !product.price ? null : parsePriceRange(product.price);
+    const priceRange = candidate && Number.isFinite(candidate.low) && Number.isFinite(candidate.high) &&
+      candidate.low > 0 && candidate.high >= candidate.low ? candidate : null;
     const offers = priceRange ? (priceRange.low === priceRange.high
       ? {
           '@type': 'Offer',
