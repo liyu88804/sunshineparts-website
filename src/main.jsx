@@ -754,6 +754,9 @@ function PartGuide({ language, path }) {
 // Every model in the current view, as plain links. The card grid only shows the first eight,
 // so without this list most product pages have no internal link pointing at them.
 function ModelIndex({ items, language }) {
+  // Keep numbered models discoverable. Expand translated photo-only rows on demand
+  // instead of publishing hundreds of links to noindex pages on every locale.
+  const [expandedPhotos, setExpandedPhotos] = useState({});
   const groups = useMemo(() => {
     const map = new Map();
     items.forEach((item) => {
@@ -776,7 +779,12 @@ function ModelIndex({ items, language }) {
       return <div className="model-index-group" key={family}>
         <h3>{localizedFamilyLabel(family, language)} <small>{list.length}</small></h3>
         {numbered.length > 0 && <ul>{numbered.map((item, index) => <li key={`${item.key || item.model}-${index}`}><Link to={detailHref(item)}>{modelLabel(item)}</Link></li>)}</ul>}
-        {unnumbered.length > 0 && <ul className="model-index-rest">{unnumbered.map((item, index) => <li key={`${item.key || item.name}-${index}`}><Link to={detailHref(item)}>{localizeProduct(item, language).name}</Link></li>)}</ul>}
+        {unnumbered.length > 0 && language !== DEFAULT_LANGUAGE && <button type="button"
+          aria-expanded={Boolean(expandedPhotos[family])}
+          onClick={() => setExpandedPhotos(previous => ({ ...previous, [family]: !previous[family] }))}>
+          {expandedPhotos[family] ? '−' : '+'} {({ es: 'Referencias sin modelo', pt: 'Referências sem modelo', it: 'Articoli senza modello', de: 'Artikel ohne Modellnummer', ar: 'منتجات بدون رقم طراز' })[language] || 'Items without model numbers'} ({unnumbered.length})
+        </button>}
+        {unnumbered.length > 0 && (language === DEFAULT_LANGUAGE || expandedPhotos[family]) && <ul className="model-index-rest">{unnumbered.map((item, index) => <li key={`${item.key || item.name}-${index}`}><Link to={detailHref(item)}>{localizeProduct(item, language).name}</Link></li>)}</ul>}
       </div>;
     })}
   </section>;
