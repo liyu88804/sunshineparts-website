@@ -118,8 +118,10 @@ function productMeta(slug) {
   const ascoCode = single && product.family === 'Solenoid Valves' && /\bASCO\b/i.test(product.brand || '')
     ? model.replace(/^ASCO\s+/i, '').toUpperCase() : '';
   return {
-    title: ascoCode ? `ASCO ${ascoCode} Solenoid Valve | Quote | ${BRAND}` : hint ? `${model} ${hint.phrase} | ${BRAND}` : `${label} · Quotation | ${BRAND}`,
-    description: ascoCode
+    title: /^Rosemount\s+8750W$/i.test(model) ? `Rosemount 8750W Magnetic Flow Meter | Quote | ${BRAND}` : ascoCode ? `ASCO ${ascoCode} Solenoid Valve | Quote | ${BRAND}` : hint ? `${model} ${hint.phrase} | ${BRAND}` : `${label} · Quotation | ${BRAND}`,
+    description: /^Rosemount\s+8750W$/i.test(model)
+      ? 'Request a Rosemount 8750W magnetic flow meter quote. Send the full model code, line size and quantity, or a nameplate photo for a replacement or project order.'
+      : ascoCode
       ? `Request pricing and availability for the ASCO ${ascoCode} solenoid valve. Send the coil voltage, nameplate photo, quantity and destination for matching.`
       : hint
       ? `${model} ${hint.phrase.toLowerCase()}. MOQ ${MOQ_DEFAULT}, ${LEAD_TIME}, reply within ${REPLY_WINDOW}.`
