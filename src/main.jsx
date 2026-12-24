@@ -211,7 +211,21 @@ async function prepareAttachment(file) {
   return { name: `${file.name.replace(/\.[^.]+$/, '') || 'photo'}.jpg`, type: 'image/jpeg', data: dataUrl.split(',')[1] };
 }
 
+const RFQ_MAX = 12000;
+function requestSummary(data) {
+  const labels = [['Company',data.company],['Contact',data.name],['Email',data.email],['Phone',data.phone],['Destination',data.destination],['Request',data.product],['Quantity',data.quantity && data.quantity!=='See line items' ? data.quantity : '']];
+  return [...labels.filter(([,v])=>String(v||'').trim()).map(([k,v])=>k+': '+String(v).trim()),'',data.message || ''].join('\n').trim();
+}
 function InquiryModal({ product, onClose, copy = COPY.en }) {
+  const [copyStatus,setCopyStatus]=useState('');
+  const [manualCopy,setManualCopy]=useState('');
+  const copySingle = async ev=>{
+    const fields=Object.fromEntries(new FormData(ev.currentTarget.form).entries());
+    const summary=requestSummary(fields);
+    if(!summary){setCopyStatus('Enter the model and quantity first.');return;}
+    try{await navigator.clipboard.writeText(summary);setCopyStatus('Copied. Attach any photos separately.');}
+    catch{setManualCopy(summary);setCopyStatus('Select the details below and copy them.');}
+  };
   const [status, setStatus] = useState('idle');
   useEffect(() => { trackEvent('inquiry_form_open'); }, []);
   const [failure, setFailure] = useState('');
@@ -225,7 +239,7 @@ function InquiryModal({ product, onClose, copy = COPY.en }) {
     const file = form.get('attachment');
     delete data.attachment;
     data.page = `${window.location.pathname}${window.location.search}`;
-    if (!String(data.message||'').trim() || String(data.message).length>5000) {
+    if (!String(data.message||'').trim() || String(data.message).trim().length>RFQ_MAX) {
       setFailure('MESSAGE');setStatus('error');return;
     }
     if (file && file.size) {
@@ -240,7 +254,7 @@ function InquiryModal({ product, onClose, copy = COPY.en }) {
     try {
       const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok || payload.ok !== true || !payload.reference || payload.reference==='ignored') {
+      if (!response.ok || payload.ok !== true || payload.status!=='accepted' || !payload.reference || payload.reference==='ignored') {
         trackEvent('inquiry_error');
         setStatus('error');
         setFailure(response.status === 503 ? 'MAIL_NOT_CONFIGURED' : payload.error || 'DELIVERY_FAILED');
@@ -248,7 +262,7 @@ function InquiryModal({ product, onClose, copy = COPY.en }) {
       }
       setReference(payload.reference || '');
       setStatus('sent');
-      trackEvent('generate_lead', { has_product: Boolean(data.product), has_attachment: Boolean(data.attachment) });
+      try { trackEvent('generate_lead', { has_product: Boolean(data.product), has_attachment: Boolean(data.attachment) }); } catch { /* Delivery is independent of analytics. */ }
     } catch {
       trackEvent('inquiry_error');
       setStatus('error');
@@ -262,7 +276,7 @@ function InquiryModal({ product, onClose, copy = COPY.en }) {
       <button className="icon-button modal-close" onClick={onClose} aria-label="Close inquiry"><X size={20} /></button>
       <div className="modal-kicker">PRODUCT INQUIRY / {product?.model || 'GENERAL REQUEST'}</div>
       <h2 id="inquiry-title">{copy.inquiryTitle}</h2>
-      {status === 'sent' ? <div className="success-state"><ShieldCheck size={34} /><h3>Inquiry received.</h3><p>Your request{reference ? ` (${reference})` : ''} has been sent to our sales team. {REPLY_NOTE}</p><p className="muted-small">Need a faster answer? Message us on WhatsApp with the same model number.</p><div className="success-actions"><button className="button primary" onClick={onClose}>Close <ArrowUpRight size={16} /></button><a className="button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp</a></div></div> : <form onSubmit={submit} className="inquiry-form">
+      {status === 'sent' ? <div className="success-state"><ShieldCheck size={34} /><h3>Inquiry submitted</h3><p>Keep your reference <strong>{reference}</strong> for follow-up.</p><a style={{textDecoration:'underline'}} href={'mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Additional files '+reference)}>Email photos or drawings ↗</a><p className="muted-small">Need a faster answer? Message us on WhatsApp with the same model number.</p><div className="success-actions"><button className="button primary" onClick={onClose}>Close <ArrowUpRight size={16} /></button><a className="button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp</a></div></div> : <form onSubmit={submit} className="inquiry-form" onChange={()=>{setCopyStatus('');setManualCopy('');if(status==='error')setStatus('idle');}}>
         <input type="hidden" name="product" value={product?.model || ''} /><input type="hidden" name="sourceTitle" value={product?.sourceTitle || product?.name || ''} />
         <div className="form-grid"><label>Name<input name="name" required placeholder="Your name" /></label><label>Company<input name="company" placeholder="Company name" /></label></div>
         <div className="form-grid"><label>Work email<input name="email" type="email" required placeholder="you@company.com" /></label><label>WhatsApp / phone<input name="phone" placeholder="Country code + number" /></label></div>
@@ -270,8 +284,11 @@ function InquiryModal({ product, onClose, copy = COPY.en }) {
         <label>Requirement<textarea name="message" defaultValue={product?.draft || ''} required rows="4" placeholder="Machine model, part number, application, target delivery..."></textarea></label>
         <label className="upload-box"><Upload size={18} /><span>Attach nameplate or product photo <small>JPG, PNG or WEBP · one file · up to 20 MB · resized automatically</small></span><input name="attachment" type="file" accept="image/jpeg,image/png,image/webp" /></label>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp-field" aria-hidden="true" />
-        {status === 'error' && <div className="form-error" role="alert"><strong>Delivery has not been confirmed.</strong>{failure==='PHOTO'?<p>The photo could not be attached. Choose a smaller JPG or remove the file before retrying.</p>:failure==='MESSAGE'?<p>Enter a requirement of up to 5,000 characters. Email longer lists as a file.</p>:failure === 'MAIL_NOT_CONFIGURED' ? <p className="muted-small">Our online form is being configured. Please send the same details by email or WhatsApp — it takes one click.</p> : <p className="muted-small">Please retry, or send the model, quantity and destination by email or WhatsApp.</p>}<div className="form-error-actions"><a className="button secondary" href={mailtoHref}>Email instead <ArrowUpRight size={15} /></a><a className="button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a></div></div>}
-        <button className="button primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send inquiry'} <ArrowUpRight size={16} /></button>
+        {status === 'error' && <div className="form-error" role="alert"><strong>Delivery has not been confirmed.</strong>{failure==='PHOTO'?<p>The photo could not be attached. Choose a smaller JPG or remove the file before retrying.</p>:failure==='MESSAGE'?<p>Enter a requirement of up to 12,000 characters. Email longer lists as a file.</p>:failure === 'MAIL_NOT_CONFIGURED' ? <p className="muted-small">Copy the request below, then paste it into your email or WhatsApp. Attach any photo separately.</p> : <p className="muted-small">Please retry, or send the model, quantity and destination by email or WhatsApp.</p>}<div className="form-error-actions"><a className="button secondary" href={mailtoHref}>Email instead <ArrowUpRight size={15} /></a><a className="button whatsapp" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a></div></div>}
+        <button type="submit" className="button primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send inquiry'} <ArrowUpRight size={16} /></button>
+        <button type="button" style={{background:'none',border:0,padding:'8px',fontWeight:700,color:'#174568',textDecoration:'underline',cursor:'pointer'}} onClick={copySingle}>Copy inquiry details</button>
+        {copyStatus && <span role="status">{copyStatus}</span>}
+        {manualCopy && <textarea rows={5} readOnly aria-label="Inquiry details" value={manualCopy} onFocus={e=>e.currentTarget.select()}/>} 
       </form>}
     </section>
   </div>;
@@ -425,14 +442,23 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
   const [ref,setRef] = useState('');
   const [notes,setNotes] = useState('');
   const [copyNote,setCopyNote] = useState('');
+  const [preview,setPreview]=useState(null);
+  const [receipt,setReceipt]=useState('');
+  const [extraInputs,setExtraInputs]=useState({});
+  const reviewRequest=ev=>{
+    const form=ev.currentTarget.form;
+    const data=makeData(form);
+    const file=form.elements.namedItem('attachment')?.files?.[0];
+    setPreview({text:requestSummary(data),file:file?.name || ''});
+  };
   const lines = list.split(/\r?\n/).map(row=>row.trim()).filter(Boolean);
   const firstRow=lines[0]?.replace(/^\uFEFF/,'').replace(/\t/g,',');
   if(firstRow && /^(?:Part number,Brand,Quantity,Unit,Voltage or specification,Delivery date,Notes|Артикул,Бренд,Количество,Единица,Напряжение или исполнение,Дата поставки,Примечания)$/i.test(firstRow))lines.shift();
-  const cleanList = lines.map(row=>row.replace(/\t+/g,' | ')).join('\n');
+  const cleanList = lines.map((row,i)=> i===0 && onePart && firstQty.trim() ? row+' | '+firstQty.trim() : row.replace(/\t/g,' | ')).join('\n');
   const sending = stage === 'sending';
   const makeData = form => {
-    const fields = new FormData(form);
-    const val = k => String(fields.get(k)||'').trim();
+    const fields = form ? new FormData(form) : null;
+    const val = k => String(fields ? (fields.get(k)||'') : (k==='purchase' ? purchase : extraInputs[k] ?? (k==='source' ? 'Specified brand only' : ''))).trim();
     const message = [
       'Procurement: '+val('purchase'),
       'Brand requirements: '+val('source'),
@@ -441,7 +467,7 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
       deadline.trim() && 'Quote deadline: '+deadline.trim(),
       schedule.trim() && 'Volume and delivery schedule: '+schedule.trim(),
       documents.trim() && 'Required documents: '+documents.trim(),
-      'Parts and quantities ('+lines.length+' lines)',onePart && firstQty.trim() ? [lines[0]+' | '+firstQty.trim(),...lines.slice(1).map(row=>row.replace(/\t+/g,' | '))].join('\n') : cleanList,
+      'Parts and quantities ('+lines.length+' lines)',cleanList,
       val('scope') && '8750W supply scope: '+val('scope'),
       val('lineSize') && '8750W line size and connection: '+val('lineSize'),
       val('outputSignal') && '8750W output / mounting: '+val('outputSignal'),
@@ -451,12 +477,14 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
     ].filter(Boolean).join('\n');
     return {product:'Project RFQ / '+purchase+' ('+lines.length+(lines.length===1?' line)':' lines)'),name:val('name'),company:val('company'),email:val('email'),phone:val('phone'),quantity:onePart && lines.length===1 && firstQty.trim() ? firstQty.trim() : 'See line items',destination:val('destination'),message,website:val('website'),page:'/quote'};
   };
+  const messageLength=makeData(null).message.length;
+  const tooLong=messageLength>RFQ_MAX;
   const copyRequest=async ev=>{
     const d=makeData(ev.currentTarget.form);
     try {
-      await navigator.clipboard.writeText([d.company,d.name,d.email,d.phone,d.destination,d.message].filter(Boolean).join('\n'));
+      await navigator.clipboard.writeText(requestSummary(d));
       setCopyNote(tr('Copied. Attach any files separately.','Скопировано. Файлы прикрепите отдельно.'));
-    } catch { setCopyNote(tr('Select and copy the list above.','Выделите и скопируйте список выше.')); }
+    } catch { setPreview({text:requestSummary(d)}); setCopyNote(tr('Select and copy the request above.','Выделите и скопируйте запрос выше.')); }
   };
   async function submit(event){
     event.preventDefault();
@@ -467,7 +495,7 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
     const fail=text=>{setNotice(text);setStage('error');};
     if(!lines.length || !data.company || !data.name || !data.email || !data.destination)return fail(tr('Enter the items, your contact details and delivery location.','Укажите позиции, контактные данные и место доставки.'));
     if(onePart && !firstQty.trim())return fail(tr('Enter the quantity for the selected part.','Введите количество для выбранной позиции.'));
-    if(data.message.length>5000)return fail(tr('Your list is too long for this form. Email the full file or shorten your list.','Список слишком длинный. Отправьте файл по почте или сократите список.'));
+    if(data.message.length>RFQ_MAX)return fail(tr('Your list is too long for this form. Email the full file or shorten your list.','Список слишком длинный. Отправьте файл по почте или сократите список.'));
     if(data.website)return;
     setStage('sending');setNotice('');
     if(image){
@@ -480,15 +508,15 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
     try {
       const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const result=await response.json();
-      if(!response.ok || result.ok!==true || !result.reference || result.reference==='ignored')throw new Error('delivery');
-      setRef(result.reference);setStage('sent');
+      if(!response.ok || result.ok!==true || result.status!=='accepted' || !result.reference || result.reference==='ignored')throw new Error('delivery');
+      setReceipt(requestSummary(data));setRef(result.reference);setStage('sent');
     } catch {
       fail(tr('Delivery was not confirmed. Your entries are still here. Retry or copy the request and email it to us.','Отправка не подтверждена. Данные сохранены в форме. Повторите попытку или скопируйте запрос и отправьте по почте.'));
       trackEvent('inquiry_error');return;
     }
-    trackEvent('generate_lead',{has_product:true,has_attachment:Boolean(data.attachment),form_type:'project_rfq',buyer_type:program?.id || (purchase==='Repeat supply'?'repeat':'project'),list_size:lines.length>=10?'10_plus':lines.length>=2?'2_9':'1'});
+    try { trackEvent('generate_lead',{has_product:true,has_attachment:Boolean(data.attachment),form_type:'project_rfq',buyer_type:program?.id || (purchase==='Repeat supply'?'repeat':'project'),list_size:lines.length>=10?'10_plus':lines.length>=2?'2_9':'1'}); } catch { /* Analytics must not interrupt confirmation. */ }
   }
-  const emailLink='mailto:'+CONTACT_EMAIL+'?subject=Project%20RFQ';
+  const emailLink='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(ref ? 'Project RFQ '+ref : 'Project RFQ');
   const chat='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(tr('Hello, I would like to send a parts list for a project quote.','Здравствуйте! Хочу отправить список позиций для расчёта стоимости.'));
   return <main className="project-rfq" lang={russian?'ru':'en'}>
     <style>{"\n.global-float-actions{display:none!important}\n.project-rfq{--ink:#102438;--line:#d4dce3;--orange:#ff932e;background:#f3f6f8;color:var(--ink);font:16px/1.5 Arial,sans-serif;padding:clamp(24px,4vw,60px) max(4vw,calc((100% - 1190px)/2)) 92px;min-height:75vh}\n.project-rfq *{box-sizing:border-box;min-width:0}.project-rfq .rfq-grid{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.62fr);gap:clamp(20px,4vw,62px);align-items:start}\n.project-rfq h1,.project-rfq h2,.project-rfq h3,.project-rfq p{font-family:inherit;margin:0;text-transform:none;color:inherit;line-height:1.18}\n.project-rfq h1{font-size:clamp(34px,3.6vw,52px);letter-spacing:-.045em;margin:13px 0 18px;overflow-wrap:anywhere}.project-rfq h2{font-size:22px;letter-spacing:-.03em}.project-rfq h3{font-size:17px}\n.project-rfq p{line-height:1.55;font-size:16px;color:#43586b}.project-rfq .rfq-kicker{font:bold 12px/1.4 Arial;letter-spacing:.12em;color:#994004}\n.project-rfq .rfq-panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #182b3c09;overflow:hidden}.project-rfq .rfq-panel section{margin:0;padding:clamp(18px,2.3vw,30px)}.project-rfq section+section{border-top:1px solid #dee5eb}\n.project-rfq .rfq-note{background:#102438;border-radius:10px;color:white;padding:22px;margin:24px 0}.project-rfq .rfq-note p{color:#d4e0e9;font-size:14px;margin:10px 0 16px}.project-rfq .rfq-note a{color:#ffad5f;font-weight:bold;overflow-wrap:anywhere}\n.project-rfq .rfq-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.project-rfq label{display:block;font-size:14px;font-weight:700;margin:15px 0 0;line-height:1.42}\n.project-rfq input,.project-rfq textarea,.project-rfq select{display:block;background:#fff;border:1px solid #abbcc9;border-radius:5px;padding:11px;width:100%;margin:6px 0 0;font:400 16px/1.4 Arial;color:#102438;max-width:100%}\n.project-rfq input:focus,.project-rfq textarea:focus,.project-rfq select:focus{outline:2px solid #ab5100;outline-offset:1px}.project-rfq textarea{resize:vertical}.project-rfq textarea.rfq-lines{tab-size:14;background:#f9fbfc;font:15px/1.65 monospace;min-height:112px;white-space:pre-wrap;overflow-wrap:anywhere}\n.project-rfq .rfq-tip{display:block;font-size:13px;color:#475f73;margin-top:7px;line-height:1.45}.project-rfq .rfq-count{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.project-rfq .rfq-index{color:#a74300;font:700 14px monospace;margin-right:12px}\n.project-rfq button{cursor:pointer;font:700 15px/1.35 Arial;text-transform:none;letter-spacing:0}.project-rfq .rfq-send{border:none;background:var(--orange);color:#132134;padding:15px 20px;border-radius:6px;display:inline-flex;gap:18px;align-items:center;justify-content:center}.project-rfq .rfq-send:hover{background:#ffaf5e}.project-rfq button:disabled{opacity:.55;cursor:wait}.project-rfq .rfq-link{display:inline-block;padding:0;border:none;background:transparent;color:#173e5d;text-decoration:underline;text-underline-offset:3px}.project-rfq .rfq-errors{padding:14px;color:#8c250f;background:#fff2ee;margin-bottom:16px;overflow-wrap:anywhere}.project-rfq summary{font-weight:bold;cursor:pointer;padding:8px 0}.project-rfq details{margin-top:14px}.project-rfq .rfq-action{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.project-rfq .rfq-mail{overflow-wrap:anywhere;color:inherit;text-decoration:underline}\n@media(max-width:880px){.project-rfq .rfq-grid{grid-template-columns:100%}.project-rfq aside{display:contents}.project-rfq .rfq-contact{order:3}.project-rfq .rfq-note{margin:0 0 16px}.project-rfq h1{margin:8px 0 12px}.project-rfq .rfq-panel{order:2}}\n@media(max-width:560px){.project-rfq .rfq-row{grid-template-columns:100%}.project-rfq .rfq-send{width:100%}.project-rfq h2{font-size:20px}.project-rfq .rfq-kicker{font-size:11px}}\n"}</style>
@@ -512,8 +540,18 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
           <div className="rfq-action"><a className="rfq-link" href={chat} target="_blank" rel="noreferrer">WhatsApp ↗</a><button className="rfq-link" type="button" onClick={()=>{showWechat(true);trackEvent('wechat_open',{page:'/quote'});}}>WeChat</button><a className="rfq-link" href={russian?'/elektromagnitnye-klapany-asco':'/asco-solenoid-valves'}>{tr('Browse ASCO valves','Клапаны ASCO')} ↗</a></div>
         </div>
       </aside>
-      {stage==='sent' ? <div className="rfq-panel" role="status"><section><h2>{tr('Request received','Запрос получен')}</h2><p>{tr('Your reference','Номер запроса')} <strong>{ref}</strong></p><p>{tr('Use this reference when sending additional files.','Укажите этот номер при отправке дополнительных файлов.')}</p><a href={emailLink}>{CONTACT_EMAIL}</a></section></div> :
-      <form className="rfq-panel" onSubmit={submit} aria-busy={sending} onChange={()=>setCopyNote('')}>
+      {stage==='sent' ? <div className="rfq-panel" role="status"><section><h2>{tr('Request submitted','Запрос отправлен')}</h2><p>{tr('Your reference','Номер запроса')} <strong>{ref}</strong></p><p>{tr('Use this reference when sending additional files.','Укажите этот номер при отправке дополнительных файлов.')}</p><a href={emailLink}>{CONTACT_EMAIL} ↗</a>
+        <details><summary>{tr('View submitted details','Показать отправленные данные')}</summary><pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere',fontSize:14}}>{receipt}</pre></details>
+        <a className="rfq-link" style={{marginTop:15}} href={russian?'/quote#lang=ru':'/quote'} onClick={e=>{e.preventDefault();window.location.hash=russian?'lang=ru':'';window.location.reload();}}>{tr('Start another request','Создать новый запрос')}</a>
+        </section></div> :
+      <form className="rfq-panel" onSubmit={submit} aria-busy={sending} onChange={e=>{
+        const el=e.target;
+        if(['source','reference','date','scope','lineSize','outputSignal','coil','ports'].includes(el.name)){
+          const {name,value}=el;setExtraInputs(prev=>({...prev,[name]:value}));
+        }
+        setCopyNote('');setPreview(null);
+        if(stage==='error'){setStage('draft');setNotice('');}
+      }}>
         <section>
           <h2><span className="rfq-index">01</span>{tr('Parts and quantities','Артикулы и количество')}</h2>
           <label>{tr('One item per line · paste columns from Excel','Одна позиция в строке · можно вставить из Excel')} *
@@ -556,8 +594,15 @@ function ProjectRFQ({part, russian, onSingle, switchLanguage, buyer}) {
           <div hidden><input type="text" name="website" tabIndex={-1} autoComplete="off" /></div>
         </section>
         <section>
+          <div style={{margin:'12px 0',fontSize:14,color:tooLong?'#962e0e':'#475e6b'}}>{tr('Request length','Объём запроса')} · {messageLength.toLocaleString(russian?'ru-RU':'en-US')} / {RFQ_MAX.toLocaleString(russian?'ru-RU':'en-US')}</div>
+          {tooLong && <div className="rfq-errors" role="alert">{tr('This list is over the form limit. Copy the full request and email it, or attach your spreadsheet in your email app.','Запрос превышает лимит формы. Скопируйте его целиком и отправьте по почте или прикрепите таблицу в почтовой программе.')} <a className="rfq-mail" href={emailLink}>{CONTACT_EMAIL}</a></div>}
+          {preview && <div style={{padding:16,marginBottom:16,background:'#f2f6f8',borderLeft:'4px solid #ed852a',minWidth:0}}>
+            <strong>{tr('Request preview','Предпросмотр запроса')}</strong>
+            <pre style={{fontSize:14,whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:320,overflowY:'auto'}}>{preview.text}</pre>
+            {preview.file && <p style={{overflowWrap:'anywhere'}}>{tr('Selected photo','Выбранное фото')} · {preview.file}</p>}
+          </div>}
           {stage==='error' && <div className="rfq-errors" role="alert">{notice} <a className="rfq-mail" href={emailLink}>{CONTACT_EMAIL}</a></div>}
-          <div className="rfq-action"><button className="rfq-send" disabled={sending} type="submit">{sending?tr('Sending…','Отправка…'):tr('Send RFQ','Отправить запрос')} <ArrowUpRight size={18}/></button><button className="rfq-link" type="button" onClick={copyRequest}>{tr('Copy request','Скопировать запрос')}</button></div>
+          <div className="rfq-action"><button className="rfq-send" disabled={sending||tooLong} type="submit">{sending?tr('Sending…','Отправка…'):tr('Send RFQ','Отправить запрос')} <ArrowUpRight size={18}/></button><button type="button" className="rfq-link" aria-expanded={!!preview} onClick={preview?()=>setPreview(null):reviewRequest}>{preview?tr('Hide preview','Скрыть просмотр'):tr('Review RFQ','Проверить запрос')}</button><button className="rfq-link" type="button" onClick={copyRequest}>{tr('Copy request','Скопировать запрос')}</button></div>
           <span className="rfq-tip" role="status">{copyNote}</span>
           <a className="rfq-tip" href="/privacy" target="_blank" rel="noreferrer">{tr('Privacy policy','Политика конфиденциальности')}</a>
         </section>
