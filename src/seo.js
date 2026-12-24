@@ -20,24 +20,20 @@ const STATIC_META = {
       'Find ASCO solenoid valves, hydraulic pumps, pneumatic parts and process instruments. Send a model number or nameplate photo to request pricing and availability.'
   },
   '/products': {
-    title: `Product Catalog · Hydraulic Pumps, Valves, Cylinders | ${BRAND}`,
-    description:
-      'Search the SUNSHINE PARTS catalog by model or product family: hydraulic pumps, hydraulic valves, solenoid valves, pneumatic valves, cylinders and actuators.'
+    title: `Industrial Parts Catalog | ASCO Valves & Hydraulic Pumps | ${BRAND}`,
+    description: 'Search industrial components by brand, part number or product family. Compare ASCO solenoid valves, hydraulic pumps and pneumatic parts or send a parts list.'
   },
   '/quote': {
-    title: `Request a Quotation | ${BRAND}`,
-    description:
-      'Send the model number, quantity and destination. Attach a nameplate photo for faster matching. SUNSHINE PARTS replies within 2 working hours during office hours and confirms MOQ, FOB range and lead time per model.'
+    title: `Industrial Parts RFQ | Bulk & Project Quotes | ${BRAND}`,
+    description: 'Paste your parts list for an itemized quote on ASCO valves, hydraulic parts and automation components. Include quantities, delivery dates and document requests.'
   },
   '/about': {
-    title: `About ${BRAND} · Sunshinepower (Wuxi) Co., Ltd.`,
-    description:
-      'Sunshinepower (Wuxi) Co., Ltd. supplies hydraulic and pneumatic components for machinery buyers, maintenance teams and distributors worldwide.'
+    title: `Industrial Parts Supplier | Sunshinepower (Wuxi) | ${BRAND}`,
+    description: 'Learn how SUNSHINE PARTS handles ASCO valve, hydraulic and pneumatic parts inquiries for industrial distributors, maintenance teams and equipment builders.'
   },
   '/solutions': {
-    title: `Application Solutions · Model Matching | ${BRAND}`,
-    description:
-      'Model matching, replacement sourcing and export inquiry support for hydraulic and pneumatic components.'
+    title: `Industrial Parts Supply for MRO, EPC & Distributors | ${BRAND}`,
+    description: 'Prepare an RFQ for distributor stock, factory maintenance, EPC tenders or OEM production. Check what to include for ASCO valves and mixed parts orders.'
   },
   '/industries': {
     title: `Industries We Supply · Construction, Industrial, Maintenance | ${BRAND}`,
@@ -45,14 +41,12 @@ const STATIC_META = {
       'Components for construction equipment, industrial systems, maintenance programs and component distributors.'
   },
   '/cases': {
-    title: `Sourcing Cases · From Model to Quote | ${BRAND}`,
-    description:
-      'Examples of how a model number, nameplate photo or application detail becomes a focused component inquiry.'
+    title: `Industrial RFQ Examples | Valves, Spares & Tenders | ${BRAND}`,
+    description: 'Use sample requests for ASCO valve replacement, scheduled maintenance and EPC bids to prepare your own parts list, delivery schedule and document requirements.'
   },
   '/certifications': {
-    title: `Quality & Documentation | ${BRAND}`,
-    description:
-      'Product traceability, specification confirmation and documentation review before a quotation is issued.'
+    title: `Industrial Parts Documentation & Inspection Requests | ${BRAND}`,
+    description: 'Request a datasheet, inspection report or certificate for a specific part. Identify the model, applicable standard and required stage for document review.'
   },
   '/contact': {
     title: `Contact ${BRAND} · Email, WhatsApp, Quotation`,
