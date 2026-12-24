@@ -176,7 +176,7 @@ export function CategoryGuide({ group, phone }) {
         {(valves || meters) && <div className="sp-actions">
           <a className="sp-msg" href={valves ? '/asco-solenoid-valves-bulk-quote' : '/rosemount-8750w-data-sheet'}>{valves ? 'ASCO bulk pricing & Excel list' : 'Rosemount 8750W data sheet & price'} →</a>
           <a className="sp-msg" lang="ru" href={valves ? '/klapany-asco-optom' : '/rashodomer-rosemount-8750w'}>{valves ? 'Клапаны ASCO оптом' : 'Документация 8750W'} →</a>
-        </div>
+        </div>}
         <div className="sp-actions">
           <Link className="sp-go" to={quotePath(group.title)}>Request a quote →</Link>
           <a className="sp-msg" href={'https://wa.me/' + phone + '?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">WhatsApp →</a>
