@@ -61,7 +61,13 @@ export function QuickRFQ({ initial = '', placement, heading, hint, expanded = fa
       eventFor('inquiry_error', placement);
     }
   };
-  return <details open={expanded} className="sp-fast">
+  const showMeter = placement === '8750w_detail' || placement === '8750w_guide';
+  return <>
+    {(showMeter || placement === 'asco_detail') && <nav aria-label="Purchasing resources" style={{display:'flex',flexWrap:'wrap',gap:'8px 20px',margin:'16px auto',maxWidth:1120,fontSize:16}}>
+      <a style={{fontWeight:700,color:'#164e77',textDecoration:'underline'}} href={showMeter ? '/rosemount-8750w-data-sheet' : '/asco-solenoid-valves-bulk-quote'}>{showMeter ? '8750W data sheet (Emerson PDF) & ordering options' : 'ASCO volume pricing & Excel RFQ template'} →</a>
+      <a style={{color:'#164e77',textDecoration:'underline'}} lang="ru" href={showMeter ? '/rashodomer-rosemount-8750w' : '/klapany-asco-optom'}>{showMeter ? 'Документация и цена 8750W' : 'Оптовая закупка ASCO'} →</a>
+    </nav>}
+    <details open={expanded} className="sp-fast">
     <style>{".sp-fast{margin:20px auto;padding:clamp(15px,2vw,26px);border:1px solid #ccd5dd;border-left:4px solid #ed780b;border-radius:8px;background:#f6f8fa;color:#152535;text-align:left;max-width:1120px;box-sizing:border-box;min-width:0;overflow-wrap:anywhere;font:15px/1.5 Arial,sans-serif}.sp-fast summary{cursor:pointer;font-size:19px;font-weight:700;color:#152535}.sp-fast .sf-note{font-size:14px;color:#415468;margin:6px 0 14px}.sp-fast .sf-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;border:none;margin:0;padding:0;min-width:0}.sp-fast label{display:grid;gap:5px;min-width:0;font:600 14px/1.4 Arial,sans-serif;text-transform:none;letter-spacing:normal;color:#243647}.sp-fast .sf-fields input,.sp-fast .sf-fields textarea{width:100%;min-width:0;box-sizing:border-box;background:white;border:1px solid #a6b4c0;padding:11px;border-radius:5px;color:#172839;font:16px/1.4 Arial,sans-serif}.sp-fast .sf-wide{grid-column:1/-1}.sp-fast .sf-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.sp-fast .sf-foot button{padding:12px 16px;cursor:pointer;background:#172e42;color:white;border:none;border-radius:5px;font:700 15px/1.4 Arial,sans-serif}.sp-fast .sf-foot button[type=submit]{background:#ff8a16;color:#171e25}.sp-fast a{color:#164e77;font-weight:600;text-decoration:underline}.sp-fast .sf-alert{color:#92200a;margin-top:10px}.sp-fast .sf-info{margin-top:10px;white-space:pre-wrap}"}</style>
     <summary>{heading || 'Request a quote on this page'}</summary>
     {receipt ? <div className="sf-info" role="status">Thank you. Your request for {part} was accepted. Reference <strong>{receipt}</strong>.</div> :
@@ -87,7 +93,7 @@ export function QuickRFQ({ initial = '', placement, heading, hint, expanded = fa
         {state === 'missing' && <div className="sf-alert" role="alert">Enter your part, name or company and email.</div>}
         {state === 'error' && <div className="sf-alert" role="alert">Delivery unconfirmed. Retry or copy your request and email <a href="mailto:wxldpack@gmail.com">wxldpack@gmail.com</a>.</div>}
       </form>}
-  </details>;
+  </details></>;
 }
 
 
@@ -132,6 +138,8 @@ export function BuyerLinks() {
       {categories.map(g => <Link key={g.slug} to={categoryPath(g)}>{g.linkLabel || g.title}</Link>)}
     </div></div>
     <div><strong>Buyer guides</strong><div>
+      <a href="/asco-solenoid-valves-bulk-quote">ASCO bulk valve pricing &amp; Excel RFQ</a>
+      <a href="/rosemount-8750w-data-sheet">Rosemount 8750W data sheet &amp; price</a>
       {POSTS.slice(0, 2).map(p => <Link key={p.slug} to={postHref(p)}>{p.title}</Link>)}
     </div></div>
   </nav>;
@@ -165,6 +173,10 @@ export function CategoryGuide({ group, phone }) {
       <div><div className="sp-kicker"><Link to="/products">Product catalog</Link> / {rows.length} listings</div>
         <h1>{group.h1 || group.title}</h1><p>{group.description}</p>
         {guide && <p className="sp-lead">{guide.lead}</p>}
+        {(valves || meters) && <div className="sp-actions">
+          <a className="sp-msg" href={valves ? '/asco-solenoid-valves-bulk-quote' : '/rosemount-8750w-data-sheet'}>{valves ? 'ASCO bulk pricing & Excel list' : 'Rosemount 8750W data sheet & price'} →</a>
+          <a className="sp-msg" lang="ru" href={valves ? '/klapany-asco-optom' : '/rashodomer-rosemount-8750w'}>{valves ? 'Клапаны ASCO оптом' : 'Документация 8750W'} →</a>
+        </div>
         <div className="sp-actions">
           <Link className="sp-go" to={quotePath(group.title)}>Request a quote →</Link>
           <a className="sp-msg" href={'https://wa.me/' + phone + '?text=' + encodeURIComponent(message)} target="_blank" rel="noreferrer">WhatsApp →</a>
