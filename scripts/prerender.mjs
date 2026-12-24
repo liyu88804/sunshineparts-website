@@ -620,6 +620,109 @@ article p{color:#465966}article h3{font-size:19px;overflow-wrap:anywhere}article
 footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bottom:10px}
 @media(max-width:800px){.grid,.cards{grid-template-columns:1fr;gap:16px}.hero p{font-size:16px}.links{gap:10px 16px}.hero{padding:30px 0}aside,article{padding:18px}}
 `;
+  // Link each purchasing task to the matching language and RFQ workflow.
+  const volumePages = ['/asco-solenoid-valves-bulk-quote','/klapany-asco-optom'];
+  const meterPages = ['/rosemount-8750w-data-sheet','/rashodomer-rosemount-8750w'];
+  const dataSheet = 'https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/flow-magnetic/documents/doc-rosemount-8750w-00813-0300-4750.pdf';
+  const alternates = pair => [['en',pair[0]],['ru',pair[1]],['x-default',pair[0]]]
+    .map(([locale,p]) => '<link rel="alternate" hreflang="'+locale+'" href="'+link(p)+'">').join('\n');
+  for (const pair of [volumePages,meterPages]) {
+    for (const [index,slug] of pair.entries()) {
+      const isRu = index === 1;
+      const lang = isRu ? 'ru' : 'en';
+      const other = isRu ? 'en' : 'ru';
+      const t = (english,russian) => isRu ? russian : english;
+      const meter = pair === meterPages;
+      const formUrl = (buyer,part='') => '/quote#' + (isRu ? 'lang=ru&' : '') + 'buyer=' + buyer + (part ? '&part='+encodeURIComponent(part) : '');
+      const ref = meter ? 'Rosemount 8750W' : '';
+      const title = meter ? t('Rosemount 8750W Data Sheet (PDF) & Price Request','Rosemount 8750W — технические данные и запрос цены') :
+        t('ASCO Solenoid Valves | Bulk Pricing & Parts List RFQ','Клапаны ASCO оптом — цены по списку артикулов');
+      const h1 = meter ? t('Rosemount 8750W data sheet and quotation','Расходомер Rosemount 8750W — документация и цена') :
+        t('ASCO solenoid valves for bulk orders','Оптовая закупка электромагнитных клапанов ASCO');
+      const description = meter ?
+        t('Open the Emerson 8750W product data sheet (PDS) and request a quote for a magnetic flow meter, a replacement sensor or a transmitter.',
+          'Откройте техническое описание Emerson в PDF и запросите цену на электромагнитный расходомер Rosemount 8750W в сборе, датчик или преобразователь.') :
+        t('Request ASCO valve pricing by part number and quantity. Send an Excel list for distributor stock, scheduled OEM releases or plant maintenance.',
+          'Запросите цены на клапаны ASCO по артикулам и количеству. Приложите перечень для пополнения склада, серийного производства или планового ремонта.');
+      const header = t('Part number,Brand,Quantity,Unit,Voltage or specification,Delivery date,Notes','Артикул,Бренд,Количество,Единица,Напряжение или исполнение,Дата поставки,Примечания');
+      const file = '/asco-rfq-' + lang + '.csv';
+      if (!meter) fs.writeFileSync(path.join(distDir,file.slice(1)), '\uFEFF'+header+'\r\n');
+      const cards = meter ? [
+        ['mro',t('Replace a sensor','Замена датчика'),t('Send the sensor tag, nominal size, flange standard and pressure class. List the liner and electrode materials if visible. Include the transmitter code if it will stay in service.','Пришлите фото шильдика датчика. Укажите DN, стандарт и класс давления фланца, материал футеровки и электродов. Если сохраняете преобразователь, добавьте его код.'),t('Quote a sensor','Запросить цену датчика')],
+        ['mro',t('Replace a transmitter','Замена преобразователя'),t('Record the mounting arrangement, power supply and output protocol from the existing unit. Specify whether you also need a cable or mounting accessories.','Укажите тип монтажа, питание и протокол связи с таблички прибора. Отметьте, нужны ли кабель и монтажные принадлежности.'),t('Quote a transmitter','Запросить цену преобразователя')],
+        ['epc',t('Specify a complete meter','Расходомер для проекта'),t('For a new line, provide the process fluid, operating range, pipe size and site requirements. List each instrument tag separately and include the project document schedule.','Для новой линии укажите среду, рабочий диапазон, диаметр трубы и требования объекта. Для каждой позиции сохраните проектный номер и перечислите необходимые документы.'),t('Start a project RFQ','Запросить предложение по проекту')]
+      ] : [
+        ['distributor',t('Distributor replenishment','Пополнение склада'),t('Give an order quantity for each SKU. If you are comparing price breaks, specify the quantities to quote separately. Mark any lines requiring the original brand only.','Укажите количество по каждому артикулу. Для сравнения цен обозначьте несколько вариантов объёма. Отметьте строки, где допустим только оригинал ASCO.'),t('Price a stock order','Запросить цены для склада')],
+        ['oem',t('Scheduled OEM orders','Серийное производство'),t('Separate the pilot order from the annual forecast. Add the quantity per release, planned dates and any fixed suffix or drawing revision.','Разделите пробную партию и прогноз на год. Укажите объём и дату каждой поставки, обязательный суффикс модели и ревизию чертежа.'),t('Quote a production schedule','Рассчитать поставки по графику')],
+        ['mro',t('Maintenance and shutdowns','Плановый ремонт'),t('Flag the items required before the shutdown. Separate complete valves from spare coils and repair kits. Include the existing valve code on each spare part line.','Отметьте позиции, необходимые до остановки оборудования. Клапаны в сборе, катушки и ремкомплекты укажите отдельно. Для запчастей добавьте код установленного клапана.'),t('Quote a spare parts list','Оценить перечень запчастей')]
+      ];
+      const scope = meter ? t('Flow measurement','Измерение расхода') : t('Industrial purchasing','Промышленные закупки');
+      const parent = meter ? '/products/detail/rosemount-8750w' : (isRu ? ru : en);
+      const parentName = meter ? t('8750W product details','Карточка 8750W') : t('ASCO model catalog','Каталог ASCO');
+      const actions = meter ? '<a class="btn" href="'+dataSheet+'" target="_blank" rel="noopener">'+t('Open Emerson PDF ↗','Открыть PDF Emerson ↗')+'</a>' :
+        '<a class="btn secondary" href="'+file+'" download>'+t('Download Excel template (.csv)','Скачать шаблон для Excel (.csv)')+'</a>';
+      const schema = {'@context':'https://schema.org','@type':'WebPage',name:h1,description,url:link(slug),inLanguage:lang,about:{'@type':'Thing',name:meter?'Rosemount 8750W':'ASCO solenoid valves'}};
+      const matrix = meter ? [
+        [t('Ordering code','Код заказа'),t('Copy every character from the nameplate, including option codes. For a remote assembly, photograph both tags.','Перепишите код со всеми суффиксами. Для раздельного исполнения сфотографируйте обе таблички.')],
+        [t('Mounting and output','Монтаж и выходной сигнал'),t('Use the selection guide on page 2 to compare mounting and communication options. Confirm which interface your plant requires.','На странице 2 сравните варианты монтажа и связи. Уточните, какой интерфейс нужен на объекте.')],
+        [t('Bid documents','Тендерная документация'),t('List any required drawing, calibration record or certificate by item. Ask for availability against the selected configuration.','Перечислите чертежи, свидетельства о калибровке и сертификаты по позициям. Запросите подтверждение для выбранного исполнения.')]
+      ] : [
+        [t('Part number and brand','Артикул и марка'),t('Use one row per full code. Keep prefixes and suffixes. Format the part number column as text in Excel.','Одна строка — один полный артикул с префиксом и суффиксом. Задайте текстовый формат столбца в Excel.')],
+        [t('Coil and configuration','Катушка и исполнение'),t('Record voltage and AC or DC. Include frequency for AC. Put different voltages on separate lines even when the valve body is the same.','Укажите напряжение, род тока и частоту для переменного тока. Для разных напряжений используйте отдельные строки, даже если корпус одинаковый.')],
+        [t('Delivery and terms','Поставка и условия'),t('Give the delivery city, postal code and required date. Specify the quotation currency and whether you want freight shown separately.','Укажите город, индекс и требуемый срок. Добавьте валюту предложения и уточните, нужно ли выделить стоимость перевозки отдельной строкой.')]
+      ];
+      const meterNote = t('Emerson product data sheet 00813-0300-4750, Rev. CG, September 2026. This is a family reference. Confirm the ordered options against the full code.','Техническое описание Emerson 00813-0300-4750, редакция CG, сентябрь 2026 г., на английском языке. Для конкретного прибора сверьте опции с полным кодом заказа.');
+      const valveNote = t('Open the CSV in Excel, fill one row per item and paste the rows into the quote form. Already have a list? Paste your own columns directly.','Откройте CSV в Excel, заполните строки и вставьте их в форму запроса. Если у вас готовая спецификация, вставьте строки в своём формате.');
+      const position = meter ? t('What do you need to price?','Что нужно рассчитать?') : t('Choose a purchasing plan','Выберите тип закупки');
+      const primary = meter ? t('Request 8750W pricing','Запросить цену 8750W') : t('Paste a parts list','Вставить список артикулов');
+      const referenceLinks = meter ? [
+        [dataSheet+'#page=2',t('Emerson selection guide · page 2 ↗','Руководство Emerson по выбору · стр. 2 ↗')],
+        ['/blog/rosemount-8750w-model-code-read-the-tag-before-the-data-sheet',t('Read an 8750W nameplate','Маркировка 8750W (EN)')],
+        ['/catalog/industrial-instruments',t('Industrial instruments','Промышленные приборы (EN)')]
+      ] : [
+        ['/asco-551-series',t('ASCO 551 actuator valves','Клапаны ASCO 551 (EN)')],
+        ['/asco-8210-series',t('ASCO 8210 two-way valves','Двухходовые клапаны ASCO 8210 (EN)')],
+        ['/asco-8320-series',t('ASCO 8320 three-way valves','Трёхходовые клапаны ASCO 8320 (EN)')]
+      ];
+      const label = meter ? '8750W' : 'ASCO';
+      const items = meter ? '' : models.filter(p=>/^(G551A001MS|M551A001)$/.test(String(p.model).toUpperCase().replace(/[^A-Z0-9]/g,''))).map(p=>{
+        const code = 'ASCO '+String(p.model).trim().toUpperCase();
+        return '<div class="row"><a href="'+e(productPath(p))+'">'+e(code)+'</a><a href="'+e(formUrl('distributor',code))+'">'+t('Quote by quantity','Запросить цену партии')+' →</a></div>';
+      }).join('');
+      const html = `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${e(title)} | SUNSHINE PARTS</title><meta name="description" content="${e(description)}">
+<link rel="canonical" href="${link(slug)}">${alternates(pair)}
+<meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${link(slug)}">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<style>${css}
+.grid>*{min-width:0}body{overflow-wrap:anywhere}.hero aside p{font-size:16px;color:#425662}.cards article{display:flex;flex-direction:column}.cards a{margin-top:auto}.row{display:grid;grid-template-columns:minmax(170px,1fr) 3fr;gap:22px;padding:18px 0;border-top:1px solid #d4dce1}.row :first-child{font-weight:bold}.hero aside h2{font-size:23px}.section .links{margin-top:24px}.eyebrow{text-transform:uppercase}
+@media(max-width:650px){.row{grid-template-columns:1fr;gap:5px}.hero .btn{width:100%}}
+</style></head><body>
+<header><nav class="wrap"><a class="logo" href="/"><img width="40" height="29" src="/assets/images/sunshine-parts-mark.webp" alt=""><b>SUNSHINE</b> PARTS</a>
+<div class="links"><a href="${parent}">${parentName}</a><a href="${pair[1-index]}" lang="${other}">${t('Русский','English')}</a></div></nav></header>
+<main><section class="hero"><div class="wrap grid"><div><div class="eyebrow">${scope} / ${label}</div>
+<h1>${e(h1)}</h1><p>${e(description)}</p><div class="actions"><a class="btn" href="${e(formUrl(meter?'epc':'distributor',ref))}">${primary} →</a>
+<a href="#options">${position}</a></div></div>
+<aside><h2>${meter?t('8750W product data sheet','Описание 8750W в PDF'):t('ASCO quotation template','Шаблон заявки ASCO')}</h2>
+<p>${e(meter?meterNote:valveNote)}</p>${actions}</aside></div></section>
+<section class="wrap section" id="options"><h2>${position}</h2><div class="cards">
+${cards.map(([buyer,name,copy,cta],i)=>{
+  const part = meter && i<2 ? ref+' — '+t(i?'transmitter only':'sensor only',i?'только преобразователь':'только датчик') : ref;
+  return '<article><div class="number">0'+(i+1)+'</div><h3>'+e(name)+'</h3><p>'+e(copy)+'</p><a href="'+e(formUrl(buyer,part))+'">'+e(cta)+' →</a></article>';
+}).join('')}</div></section>
+<section class="wrap section"><h2>${meter?t('Before you order an 8750W','Перед заказом 8750W'):t('How to prepare an ASCO parts list','Как подготовить спецификацию ASCO')}</h2>
+${matrix.map(([key,copy])=>'<div class="row"><strong>'+e(key)+'</strong><span>'+e(copy)+'</span></div>').join('')}
+${items?'<h2>'+t('Request a quantity price by model','Запрос цены по артикулу')+'</h2>'+items:''}
+<div class="actions"><a class="btn" href="${e(formUrl(meter?'epc':'distributor',ref))}">${primary} →</a><a href="${parent}">${parentName}</a></div>
+<div class="links">${referenceLinks.map(([url,name])=>'<a href="'+e(url)+'">'+e(name)+'</a>').join('')}</div></section></main>
+<footer><div class="wrap links"><b>SUNSHINE PARTS</b><a href="/contact">${t('Contact','Контакты')}</a><a href="/privacy">${t('Privacy','Конфиденциальность')}</a></div></footer>
+</body></html>`;
+      const folder = path.join(distDir,slug.slice(1));
+      fs.mkdirSync(folder,{recursive:true});
+      fs.writeFileSync(path.join(folder,'index.html'),html);
+    }
+  }
   for (const [slug,title,h1,description] of pages) {
     const russian = slug === ru;
     const hat = slug === red;
@@ -670,13 +773,13 @@ ${shown.length?'<a href="#models">'+t('Browse models','Модели')+'</a>':''}
 <div class="actions"><button class="btn" type="submit">${quote}</button><a id="chat" class="btn secondary" href="${wa+encodeURIComponent(chat+part+details)}">WhatsApp</a></div>
 <small>${t('No code? Attach a photo of the nameplate in WhatsApp. Include the quantity and delivery city.','Нет артикула? Прикрепите фото шильдика в WhatsApp и укажите количество и город доставки.')}</small>
 </form></aside></div></section>
-<nav class="wrap" aria-label="${t('Valve series','Серии клапанов')}"><strong>${t('Browse ASCO valves','Серии ASCO на английском')}</strong><div class="links">${related}</div></nav>
+<nav class="wrap" aria-label="${t('Valve series','Серии клапанов')}"><strong>${t('Browse ASCO valves','Серии ASCO на английском')}</strong><div class="links">${related}<a href="${volumePages[russian?1:0]}">${t('Bulk pricing & Excel list','Оптовые цены и шаблон Excel')}</a></div></nav>
 <section class="wrap section" id="selection"><h2>${guide?guide.heading:hat?'How to identify a RedHat replacement':t('Select by valve function','Подбор клапана по функции')}</h2>
 <div class="cards">${cards.map(([name,copy],i)=>'<article><div class="number">0'+(i+1)+'</div><h3>'+name+'</h3><p>'+copy+'</p></article>').join('')}</div></section>
 ${shown.length?'<section class="wrap section" id="models"><h2>'+t('Model references','Артикулы для запроса')+'</h2><div class="cards">'+productLinks+'</div></section>':''}
 <section class="wrap section"><h2>${t('Pricing and availability','Цена и срок поставки')}</h2>
 <p>${t('We check the exact configuration, quantity and destination before quoting. If you need the original brand only, please specify that in your request.','Цена и срок поставки зависят от исполнения, количества и места доставки. Если нужен только оригинал ASCO, укажите это в запросе.')}</p>
-<h3>${t('Project orders and recurring purchases','Проектные и регулярные закупки')}</h3>
+<h3><a href="${volumePages[russian?1:0]}">${t('Project orders and recurring purchases','Проектные и регулярные закупки')} →</a></h3>
 <p>${t('Paste your Excel rows with part numbers, coil voltages and quantities. For scheduled orders, include annual demand, delivery dates and the documents you need. You can request a separate quote for alternatives.','Вставьте строки из Excel с артикулами, напряжением катушек и количеством. Для регулярных поставок укажите годовой объём, график поставок и необходимые документы. Цены на аналоги можно запросить отдельно.')}</p>
 <div class="actions"><a class="btn" href="${russian?"/quote#lang=ru":"/quote"}">${t('Quote a parts list','Запросить цены по списку')} ↗</a><a class="btn secondary" href="${rfq(part, russian)}">${quote}</a></div></section></main>
 <footer><div class="wrap links"><b>SUNSHINE PARTS</b><a href="/products?brand=ASCO">${t('ASCO catalog','Каталог ASCO')}</a><a href="/contact">${t('Contact','Контакты')}</a><a href="/privacy">${t('Privacy','Конфиденциальность')}</a></div></footer>
@@ -698,7 +801,7 @@ document.getElementById('request').addEventListener('submit',function(event){
     fs.mkdirSync(folder,{recursive:true});
     fs.writeFileSync(path.join(folder,'index.html'),html);
   }
-  for (const [file,urls] of [['sitemap-core.xml',[en,red,...guides.map(g=>g.path)]],['sitemap-i18n.xml',[ru]]]) {
+  for (const [file,urls] of [['sitemap-core.xml',[en,red,...guides.map(g=>g.path),volumePages[0],meterPages[0]]],['sitemap-i18n.xml',[ru,volumePages[1],meterPages[1]]]]) {
     const target = path.join(distDir,file);
     const xml = fs.readFileSync(target,'utf8');
     const entries = urls.filter(u => !xml.includes('<loc>'+link(u)+'</loc>'))
