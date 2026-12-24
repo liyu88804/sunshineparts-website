@@ -536,6 +536,56 @@ function writeAscoGuides() {
   const rfq = part => '/quote#part=' + encodeURIComponent(part);
   const alt = [['en',en],['ru',ru],['x-default',en]].map(([lang,url]) =>
     '<link rel="alternate" hreflang="'+lang+'" href="'+link(url)+'">').join('\n');
+  const guides = [
+    {
+      path:'/asco-3-way-solenoid-valves', name:'ASCO 3-Way Solenoid Valves', label:'3-way valves',
+      title:'ASCO 3-Way Solenoid Valves | Selection & Quotes',
+      intro:'Choosing a 3-way valve? Compare general service and actuator applications, then send the port diagram and coil rating for a match.',
+      heading:'Which 3-way valve fits your application?', code:'ASCO 3-way valve',
+      match:p=>/^(?:ASCO)?[A-Z]*8320/.test(p),
+      cards:[
+        ['Three ports, two positions','A 3/2 valve switches between two flow paths. Send a photo of the symbol showing the supply, outlet and exhaust. Include the flow path required with the coil off.'],
+        ['General service','If the body is marked 320 or 8320, start with the 8320 guide. Tell us the fluid, operating pressure and port thread. The valve function must match the application.'],
+        ['Actuator control','If the valve mounts directly to a pneumatic actuator, compare the 551 series. Include the actuator type and a photo of the mounting face. A 5/2 valve is not a direct 3/2 replacement.']
+      ]
+    },
+    {
+      path:'/asco-8210-series', name:'ASCO 8210 Series 2-Way Solenoid Valves', label:'8210 · 2-way',
+      title:'ASCO 8210 Solenoid Valves | 210 Series Quotes',
+      intro:'Request a quote for a Series 210 (8210) valve for on/off flow control. Include the complete catalog number, medium and line size.',
+      heading:'What to check on an 8210 valve', code:'ASCO 8210',
+      match:p=>/^(?:ASCO)?[A-Z]*8210/.test(p),
+      cards:[
+        ['Body and connection','Copy all letters before and after 8210. Include the port size and thread standard, such as NPT or G. A nominal pipe size alone does not identify the valve.'],
+        ['Operating conditions','Specify the fluid, temperature and minimum and maximum differential pressure. Let us know if the pressure can equalize across the valve.'],
+        ['Normal position','Tell us whether the valve should be normally open or normally closed. Include a separate photo of the coil showing voltage, AC or DC, and frequency for AC.']
+      ]
+    },
+    {
+      path:'/asco-8320-series', name:'ASCO 8320 Series 3-Way Solenoid Valves', label:'8320 · 3-way',
+      title:'ASCO 8320 Solenoid Valves | 320 Series Quotes',
+      intro:'Identify a Series 320 (8320) replacement by the complete valve code, flow function and coil label. Send the quantity and destination for a quote.',
+      heading:'Match an existing 8320 valve', code:'ASCO 8320',
+      match:p=>/^(?:ASCO)?[A-Z]*8320/.test(p),
+      cards:[
+        ['Flow diagram','Send the diagram on the valve body and the catalog suffix. Include any normally open, normally closed or universal marking.'],
+        ['Medium and pressure','Specify the medium at each port, pressure range, thread and required flow. For a replacement, include the original equipment reference if available.'],
+        ['Valve or coil','For a coil request, provide both coil and valve codes. For a complete valve, add the electrical rating, connection type and any enclosure requirements.']
+      ]
+    },
+    {
+      path:'/asco-551-series', name:'ASCO 551 Series Pneumatic Solenoid Valves', label:'551 · actuator valves',
+      title:'ASCO 551 Solenoid Valves | Actuator Valve Quotes',
+      intro:'Find a 551 actuator valve by reference or mounting arrangement. Use the complete nameplate code to request pricing for your configuration.',
+      heading:'Compare 551 actuator valve configurations', code:'ASCO 551',
+      match:p=>/^(?:ASCO)?[A-Z]*551[A-Z0-9]/.test(p),
+      cards:[
+        ['Actuator and function','Identify the actuator as single acting or double acting. Send the 3/2 or 5/2 marking and a photo of the pneumatic symbol.'],
+        ['Mounting interface','Show the port face and mounting holes. Tell us if you need a NAMUR interface or a threaded connection and whether an adapter is fitted.'],
+        ['Complete assembly','Include any prefix, suffix and coil rating. Specify whether the request includes a connector, manual override or other accessories.']
+      ]
+    }
+  ];
   const pages = [
     [en, 'ASCO Solenoid Valves | Models & Quotes | SUNSHINE PARTS',
       'ASCO Solenoid Valves',
@@ -547,6 +597,7 @@ function writeAscoGuides() {
       'Электромагнитные клапаны ASCO',
       'Подбор клапанов ASCO по артикулу или фото шильдика. Укажите количество и город доставки, чтобы запросить цену и срок поставки.']
   ];
+  for (const g of guides) pages.push([g.path,g.title+' | SUNSHINE PARTS',g.name,g.intro]);
   const css = `
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;color:#18232b;background:#f5f6f7}
 header,footer{background:white}header{border-top:5px solid #ff801b}
@@ -571,13 +622,16 @@ footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bott
   for (const [slug,title,h1,description] of pages) {
     const russian = slug === ru;
     const hat = slug === red;
+    const guide = guides.find(g=>g.path===slug);
+    const related = guides.filter(g=>g!==guide).map(g=>'<a href="'+g.path+'">'+e(g.label)+'</a>').join('');
+    const modelKey = p => String(p.model).toUpperCase().replace(/[^A-Z0-9]/g,'');
     const t = (english, russianText) => russian ? russianText : english;
-    const part = hat ? 'ASCO RedHat' : 'ASCO';
+    const part = guide ? guide.code : hat ? 'ASCO RedHat' : 'ASCO';
     const quote = t('Request a quote','Запросить цену');
     const chat = t('Hello, please quote ', 'Здравствуйте! Прошу сообщить цену на ');
     const details = t('. Quantity: ___ . Destination: ___', '. Количество: ___ . Город доставки: ___');
     const wa = 'https://wa.me/8613382230654?text=';
-    const cards = hat ? [
+    const cards = guide ? guide.cards : hat ? [
       ['Valve or spare part?', 'For a complete valve, send the catalog number on the body. For a coil or repair kit, include the valve number and a photo of the part being replaced.'],
       ['Electrical rating', 'Copy the voltage and AC or DC marking from the coil. Include the frequency for AC and any suffix on the label. A coil code alone may fit several bodies.'],
       ['Ports and operation', 'Note the port size, thread and flow diagram. Include the medium, pressure range and normal position so we can check the requested configuration.']
@@ -586,36 +640,37 @@ footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bott
       [t('3-way solenoid valves','Трёхходовые клапаны'),t('For a 3-way valve such as an ASCO 8320, send the flow diagram, coil rating and full model suffix.','Для трёхходового клапана ASCO серии 8320 пришлите схему, напряжение катушки и полный код модели.')],
       [t('Pneumatic valves','Пневматические клапаны'),t('For an actuator valve, include the port layout and mounting style. A photo of the connections helps distinguish similar 551 configurations.','Для клапана управления приводом укажите схему портов и тип монтажа. Для серии 551 полезно фото подключений.')]
     ];
-    const chosen = hat ? models.filter(p => /red[ -]?hat/i.test([p.model,p.name,p.sourceTitle].join(' '))) : models;
-    const shown = chosen.slice(0,12);
+    const chosen = guide ? models.filter(p=>guide.match(modelKey(p))) : hat ? models.filter(p => /red[ -]?hat/i.test([p.model,p.name,p.sourceTitle].join(' '))) : models;
+    const shown = chosen.slice().sort((a,b)=>Number(guides.some(g=>g.match(modelKey(b))))-Number(guides.some(g=>g.match(modelKey(a))))).slice(0,12);
     const productLinks = shown.map(p => {
       const name = String(p.model).trim();
       const label = /^asco\b/i.test(name) ? name : 'ASCO ' + name;
       const img = /^\/assets\//.test(p.image || '') ? '<img loading="lazy" src="'+e(p.image)+'" alt="'+e(label)+'">' : '';
       return '<article><a href="'+e(productPath(p))+'">'+img+'<h3>'+e(label)+'</h3></a><a class="btn secondary" href="'+rfq(label)+'">'+quote+'</a></article>';
     }).join('');
-    const schema = {'@context':'https://schema.org','@type':'CollectionPage',name:h1,description,url:link(slug),inLanguage:t('en','ru')};
+    const schema = {'@context':'https://schema.org','@type':shown.length?'CollectionPage':'WebPage',name:h1,description,url:link(slug),inLanguage:t('en','ru')};
     if (shown.length) schema.mainEntity = {'@type':'ItemList',itemListElement:shown.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.model,url:link(productPath(p))}))};
     const html = `<!doctype html>
 <html lang="${t('en','ru')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(description)}">
-<link rel="canonical" href="${link(slug)}">${hat?'':alt}
+<link rel="canonical" href="${link(slug)}">${hat||guide?'':alt}
 <meta property="og:title" content="${e(title)}"><meta property="og:url" content="${link(slug)}"><meta property="og:description" content="${e(description)}">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script><style>${css}</style></head>
 <body><header><nav class="wrap"><a class="logo" href="/"><img width="40" height="29" src="/assets/images/sunshine-parts-mark.webp" alt=""><b>SUNSHINE</b> PARTS</a>
 <div class="links"><a href="/catalog/solenoid-valves">${t('Solenoid valves','Все электромагнитные клапаны')}</a>
-<a href="${hat?en:red}">${hat?'All ASCO valves':'ASCO RedHat'}</a>
+<a href="${hat||guide?en:red}">${hat||guide?'All ASCO valves':'ASCO RedHat'}</a>
 <a href="${russian?en:ru}" lang="${russian?'en':'ru'}">${t('Русский','English')}</a></div></nav></header>
 <main><section class="hero"><div class="wrap grid"><div><div class="eyebrow">${t('INDUSTRIAL VALVES','ПРОМЫШЛЕННЫЕ КЛАПАНЫ')}</div>
 <h1>${h1}</h1><p>${description}</p>
-<div class="links"><a href="#selection">${hat?'Read your nameplate':t('Select by function','Подбор по функции')}</a>
+<div class="links"><a href="#selection">${guide?'Selection checklist':hat?'Read your nameplate':t('Select by function','Подбор по функции')}</a>
 ${shown.length?'<a href="#models">'+t('Browse models','Модели')+'</a>':''}</div></div>
 <aside><form id="request" action="/quote"><label for="model">${t('Model or catalog number','Артикул или модель')}</label>
 <input id="model" maxlength="130" placeholder="${hat?'ASCO RedHat':t('Enter the full code','Введите полный код')}" autocomplete="off">
 <div class="actions"><button class="btn" type="submit">${quote}</button><a id="chat" class="btn secondary" href="${wa+encodeURIComponent(chat+part+details)}">WhatsApp</a></div>
 <small>${t('No code? Attach a photo of the nameplate in WhatsApp. Include the quantity and delivery city.','Нет артикула? Прикрепите фото шильдика в WhatsApp и укажите количество и город доставки.')}</small>
 </form></aside></div></section>
-<section class="wrap section" id="selection"><h2>${hat?'How to identify a RedHat replacement':t('Select by valve function','Подбор клапана по функции')}</h2>
+<nav class="wrap" aria-label="${t('Valve series','Серии клапанов')}"><strong>${t('Browse ASCO valves','Серии ASCO на английском')}</strong><div class="links">${related}</div></nav>
+<section class="wrap section" id="selection"><h2>${guide?guide.heading:hat?'How to identify a RedHat replacement':t('Select by valve function','Подбор клапана по функции')}</h2>
 <div class="cards">${cards.map(([name,copy],i)=>'<article><div class="number">0'+(i+1)+'</div><h3>'+name+'</h3><p>'+copy+'</p></article>').join('')}</div></section>
 ${shown.length?'<section class="wrap section" id="models"><h2>'+t('Model references','Артикулы для запроса')+'</h2><div class="cards">'+productLinks+'</div></section>':''}
 <section class="wrap section"><h2>${t('Pricing and availability','Цена и срок поставки')}</h2>
@@ -626,7 +681,7 @@ ${shown.length?'<section class="wrap section" id="models"><h2>'+t('Model referen
 const model = document.getElementById('model');
 function requestPart(){
   const value = model.value.trim();
-  return /^asco/i.test(value) ? value : ('${part} ' + value).trim();
+  return !value ? '${part}' : /^asco/i.test(value) ? value : 'ASCO ' + value;
 }
 model.addEventListener('input',function(){
   document.getElementById('chat').href='${wa}'+encodeURIComponent('${chat}'+requestPart()+'${details}');
@@ -640,7 +695,7 @@ document.getElementById('request').addEventListener('submit',function(event){
     fs.mkdirSync(folder,{recursive:true});
     fs.writeFileSync(path.join(folder,'index.html'),html);
   }
-  for (const [file,urls] of [['sitemap-core.xml',[en,red]],['sitemap-i18n.xml',[ru]]]) {
+  for (const [file,urls] of [['sitemap-core.xml',[en,red,...guides.map(g=>g.path)]],['sitemap-i18n.xml',[ru]]]) {
     const target = path.join(distDir,file);
     const xml = fs.readFileSync(target,'utf8');
     const entries = urls.filter(u => !xml.includes('<loc>'+link(u)+'</loc>'))
