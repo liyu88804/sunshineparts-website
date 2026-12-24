@@ -121,9 +121,13 @@ function productMeta(slug) {
   const modelHint = single ? MODEL_TITLE_HINTS.find((entry) => entry.match.test(model)) : null;
   const phrase = modelHint ? modelHint.phrase : (single ? FAMILY_TITLE_HINTS[product.family] : null);
   const hint = phrase ? { phrase } : null;
+  const ascoCode = single && product.family === 'Solenoid Valves' && /\bASCO\b/i.test(product.brand || '')
+    ? model.replace(/^ASCO\s+/i, '').toUpperCase() : '';
   return {
-    title: hint ? `${model} ${hint.phrase} | ${BRAND}` : `${label} · Quotation | ${BRAND}`,
-    description: hint
+    title: ascoCode ? `ASCO ${ascoCode} Solenoid Valve | Quote | ${BRAND}` : hint ? `${model} ${hint.phrase} | ${BRAND}` : `${label} · Quotation | ${BRAND}`,
+    description: ascoCode
+      ? `Request pricing and availability for the ASCO ${ascoCode} solenoid valve. Send the coil voltage, nameplate photo, quantity and destination for matching.`
+      : hint
       ? `${model} ${hint.phrase.toLowerCase()}. MOQ ${MOQ_DEFAULT}, ${LEAD_TIME}, reply within ${REPLY_WINDOW}.`
       : `Request a quotation for ${label} from SUNSHINE PARTS. Send the quantity, destination and a nameplate photo for model matching and availability.`,
     path: model ? `/products/detail/${productSlugOf(product)}` : `/products/item/${productSlugOf(product)}`,
