@@ -5,6 +5,9 @@
 //   INQUIRY_FROM_EMAIL  - verified sender, e.g. "SUNSHINE PARTS <inquiry@sphyd.com>"
 //   INQUIRY_AUTO_REPLY  - "true" to send the buyer a confirmation email
 
+import { randomUUID } from 'node:crypto';
+
+const MAX_MESSAGE_LENGTH = 12000;
 const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
 
 const escapeHtml = (value = '') =>
@@ -45,7 +48,7 @@ function buildHtml(body) {
       .filter(([, value]) => value)
       .map(
         ([label, value]) =>
-          `<tr><td style="border:1px solid #dbe3e8;background:#f6f9fb;width:170px"><strong>${label}</strong></td><td style="border:1px solid #dbe3e8">${escapeHtml(
+          `<tr><td style="border:1px solid #dbe3e8;background:#f6f9fb;width:170px"><strong>${label}</strong></td><td style="border:1px solid #dbe3e8;overflow-wrap:anywhere">${escapeHtml(
             value
           ).replace(/\n/g, '<br />')}</td></tr>`
       )
@@ -60,9 +63,9 @@ function buildAckHtml(body) {
   <p>Dear ${escapeHtml(body.name || 'buyer')},</p>
   <p>Thank you for contacting SUNSHINE PARTS. We have received your request${
     body.product ? ` for <strong>${escapeHtml(body.product)}</strong>` : ''
-  } and our team is reviewing it.</p>
-  <p>To speed up matching, you can reply with a photo of the nameplate, the machine model or a drawing.</p>
-  <p>We normally reply within one business day. For anything urgent, message us on WhatsApp: +86 133 8223 0654.</p>
+  }. Your reference is <strong>${escapeHtml(body.reference)}</strong>.</p>
+  <p>To speed up matching, send a nameplate photo or drawing to wxldpack@gmail.com and include your reference.</p>
+  <p>For urgent requests, include your reference when you contact us on WhatsApp at +86 133 8223 0654.</p>
   <p style="margin-top:24px">SUNSHINE PARTS<br />Sunshinepower (Wuxi) Co., Ltd.</p>
 </div>`;
 }
@@ -84,10 +87,11 @@ async function sendEmail({ to, subject, html, replyTo, attachments }) {
     })
   });
   if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Resend error ${response.status}: ${detail.slice(0, 300)}`);
+    throw new Error(`Mail provider status ${response.status}`);
   }
-  return response.json();
+  const result = await response.json();
+  if (typeof result?.id !== 'string' || !result.id.trim()) throw new Error('Missing mail provider ID');
+  return result;
 }
 
 export default async function handler(req, res) {
@@ -95,13 +99,15 @@ export default async function handler(req, res) {
 
   const body = typeof req.body === 'string' ? safeParse(req.body) : req.body || {};
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'INVALID_REQUEST' });
+
   // Honeypot: real users never fill this hidden field.
   if (body.website) return res.status(200).json({ ok: true, reference: 'ignored' });
 
   const name = String(body.name || '').trim();
   const email = String(body.email || '').trim();
   const message = String(body.message || '').trim();
-  const reference = `SP-${Date.now().toString().slice(-8)}`;
+  const reference = `SP-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${randomUUID().slice(0,8).toUpperCase()}`;
 
   if (!name || !email || !message) {
     return res.status(400).json({ error: 'Name, email and requirement are required.' });
@@ -109,7 +115,10 @@ export default async function handler(req, res) {
   if (!isEmail(email)) {
     return res.status(400).json({ error: 'Please provide a valid work email address.' });
   }
-  if (message.length > 5000) body.message = message.slice(0, 5000);
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    return res.status(413).json({ error: 'MESSAGE_TOO_LONG', limit: MAX_MESSAGE_LENGTH });
+  }
+  body.message = message;
 
   if (!process.env.RESEND_API_KEY || !process.env.INQUIRY_TO_EMAIL) {
     // The client falls back to mailto / WhatsApp so a lead is never silently lost.
@@ -121,10 +130,12 @@ export default async function handler(req, res) {
     return res.status(413).json({ error: 'ATTACHMENT_TOO_LARGE', reference });
   }
 
-  const subject = `[${reference}] ${body.product ? `${body.product} · ` : ''}${name}${body.company ? ` (${body.company})` : ''}`;
+  if (body.attachment && !attachment) return res.status(400).json({ error: 'INVALID_ATTACHMENT' });
+  const subject = [`[${reference}]`, body.product, body.company, name].filter(Boolean)
+    .map(value => String(value).replace(/[\r\n\t]+/g, ' ').trim()).join(' · ').slice(0, 220);
 
   try {
-    await sendEmail({
+    const accepted = await sendEmail({
       to: process.env.INQUIRY_TO_EMAIL,
       subject,
       html: buildHtml({ ...body, reference }),
@@ -132,17 +143,19 @@ export default async function handler(req, res) {
       attachments: attachment ? [attachment] : undefined
     });
 
+    // Keep a lookup for delivery troubleshooting without recording the buyer or the parts list.
+    console.info('inquiry accepted', reference, accepted.id);
     if (String(process.env.INQUIRY_AUTO_REPLY).toLowerCase() === 'true') {
       await sendEmail({
         to: email,
         subject: `We received your inquiry ${reference} · SUNSHINE PARTS`,
-        html: buildAckHtml(body)
+        html: buildAckHtml({ ...body, reference })
       }).catch(() => {});
     }
 
-    return res.status(200).json({ ok: true, reference });
+    return res.status(200).json({ ok: true, reference, status: 'accepted' });
   } catch (error) {
-    console.error('inquiry delivery failed', error && error.message);
+    console.error('inquiry delivery failed', reference, error?.message?.startsWith('Mail provider status ') ? error.message : 'No confirmation');
     return res.status(502).json({ error: 'DELIVERY_FAILED', reference });
   }
 }
