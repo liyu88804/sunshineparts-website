@@ -5,23 +5,103 @@ import { productPath } from './routing.js';
 import { categories, categoryPath } from './buyer-categories.js';
 import { guideFor } from './category-guides.js';
 import { POSTS, postHref } from './blog.js';
+import { trackEvent } from './analytics.js';
 import './buyer-tools.css';
 
 const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const quotePath = value => '/quote#part=' + encodeURIComponent(value);
-const reference = item => item.model || item.name + ' [' + item.key + ']';
+const ascoPart = item => /valve/i.test(item.family) && (/\bASCO\b/i.test(item.brand || '') || /^ASCO\b/i.test(item.model || ''));
+const byQuote = item => ascoPart(item) || /^Rosemount\s+8750W$/i.test(String(item.model || '').trim());
+const reference = item => ascoPart(item) && item.model
+  ? 'ASCO ' + String(item.model).trim().replace(/^ASCO\s+/i, '').toUpperCase()
+  : item.model || item.name + ' [' + item.key + ']';
+const brandCode = item => normalize(String(item.brand || '') + ' ' + String(item.model || ''));
+const eventFor = (event, placement) => {
+  try { trackEvent(event, { form_type: 'quick_rfq', placement }); } catch { /* Keep the form usable without analytics. */ }
+};
+
+export function QuickRFQ({ initial = '', placement, heading, hint, expanded = false, children }) {
+  const [model, setModel] = useState(null);
+  const [state, setState] = useState('');
+  const [receipt, setReceipt] = useState('');
+  const [copy, setCopy] = useState('');
+  const [started, setStarted] = useState(false);
+  const part = model ?? initial;
+  const busy = state === 'sending';
+  const collect = form => {
+    const values = new FormData(form);
+    const field = key => String(values.get(key) || '').trim();
+    const quantity = field('quantity'), destination = field('destination'), product = field('product');
+    const message = ['Please quote ' + product + ' with price and lead time.', quantity && 'Quantity: ' + quantity,
+      destination && 'Ship to: ' + destination, field('notes')].filter(Boolean).join('\n');
+    return { name: field('name'), email: field('email'), product, quantity, destination, message,
+      website: field('website'), page: window.location.origin + window.location.pathname };
+  };
+  const copyDetails = async form => {
+    const data = collect(form);
+    const summary = [data.message, data.name, data.email].filter(Boolean).join('\n');
+    try { await navigator.clipboard.writeText(summary); setCopy('Copied. You can paste your request into an email.'); }
+    catch { setCopy(summary); }
+  };
+  const send = async event => {
+    event.preventDefault();
+    if (busy || receipt) return;
+    const data = collect(event.currentTarget);
+    if (!data.product || !data.name || !data.email) { setState('missing'); return; }
+    setState('sending');
+    try {
+      const response = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true || result.status !== 'accepted' || !result.reference || result.reference === 'ignored') throw new Error('unconfirmed');
+      setReceipt(result.reference);
+      setState('sent');
+      eventFor('generate_lead', placement);
+    } catch {
+      setState('error');
+      eventFor('inquiry_error', placement);
+    }
+  };
+  return <details open={expanded} className="sp-fast">
+    <style>{".sp-fast{margin:20px auto;padding:clamp(15px,2vw,26px);border:1px solid #ccd5dd;border-left:4px solid #ed780b;border-radius:8px;background:#f6f8fa;color:#152535;text-align:left;max-width:1120px;box-sizing:border-box;min-width:0;overflow-wrap:anywhere;font:15px/1.5 Arial,sans-serif}.sp-fast summary{cursor:pointer;font-size:19px;font-weight:700;color:#152535}.sp-fast .sf-note{font-size:14px;color:#415468;margin:6px 0 14px}.sp-fast .sf-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;border:none;margin:0;padding:0;min-width:0}.sp-fast label{display:grid;gap:5px;min-width:0;font:600 14px/1.4 Arial,sans-serif;text-transform:none;letter-spacing:normal;color:#243647}.sp-fast .sf-fields input,.sp-fast .sf-fields textarea{width:100%;min-width:0;box-sizing:border-box;background:white;border:1px solid #a6b4c0;padding:11px;border-radius:5px;color:#172839;font:16px/1.4 Arial,sans-serif}.sp-fast .sf-wide{grid-column:1/-1}.sp-fast .sf-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.sp-fast .sf-foot button{padding:12px 16px;cursor:pointer;background:#172e42;color:white;border:none;border-radius:5px;font:700 15px/1.4 Arial,sans-serif}.sp-fast .sf-foot button[type=submit]{background:#ff8a16;color:#171e25}.sp-fast a{color:#164e77;font-weight:600;text-decoration:underline}.sp-fast .sf-alert{color:#92200a;margin-top:10px}.sp-fast .sf-info{margin-top:10px;white-space:pre-wrap}"}</style>
+    <summary>{heading || 'Request a quote on this page'}</summary>
+    {receipt ? <div className="sf-info" role="status">Thank you. Your request for {part} was accepted. Reference <strong>{receipt}</strong>.</div> :
+      <form onSubmit={send} onChange={() => { setCopy(''); if (!busy) setState(''); }}
+        onFocus={() => { if (!started) { setStarted(true); eventFor('rfq_start', placement); } }}>
+        <div className="sf-note">{hint || 'Request pricing and lead time. Include the full code if available.'} {children}</div>
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" hidden />
+        <fieldset className="sf-fields" disabled={busy}>
+          <label className="sf-wide">Model or part needed *<input name="product" required maxLength={160} value={part} onChange={e => setModel(e.target.value)} placeholder="Brand and part number or description" /></label>
+          <label>Name or company *<input name="name" autoComplete="name" required maxLength={90} /></label>
+          <label>Work email *<input name="email" type="email" autoComplete="email" required maxLength={160} /></label>
+          <label>Quantity<input name="quantity" maxLength={50} placeholder="e.g. 30 pcs per month" /></label>
+          <label>Ship to<input name="destination" maxLength={90} placeholder="City, country" /></label>
+          <label className="sf-wide">Specifications or documents needed<textarea name="notes" rows={2} maxLength={2000} placeholder="Options, required date, data sheet or annual demand" /></label>
+        </fieldset>
+        <div className="sf-foot">
+          <button type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send quote request'}</button>
+          <button type="button" onClick={e => copyDetails(e.currentTarget.form)}>Copy details</button>
+          <Link to={quotePath(part.trim())}>Photo or parts list →</Link>
+          <Link to={'/quote#lang=ru&part=' + encodeURIComponent(part.trim())}>Запросить цену</Link>
+        </div>
+        {copy && <div role="status" className="sf-info">{copy}</div>}
+        {state === 'missing' && <div className="sf-alert" role="alert">Enter your part, name or company and email.</div>}
+        {state === 'error' && <div className="sf-alert" role="alert">Delivery unconfirmed. Retry or copy your request and email <a href="mailto:wxldpack@gmail.com">wxldpack@gmail.com</a>.</div>}
+      </form>}
+  </details>;
+}
+
 
 export function ModelLookup() {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const search = normalize(query);
-  const matches = search ? productsWithImages.filter(p => normalize(p.model).includes(search))
+  const matches = search ? productsWithImages.filter(p => p.model && (normalize(p.model).includes(search) || brandCode(p).includes(search) || (ascoPart(p) && normalize(reference(p)).includes(search))))
     .sort((a, b) => a.model.length - b.model.length).slice(0, 3) : [];
   const submit = event => {
     event.preventDefault();
     if (!search) return;
-    const exact = matches.find(p => normalize(p.model) === search);
+    const exact = matches.find(p => normalize(p.model) === search || brandCode(p) === search || normalize(reference(p)) === search);
     if (exact) navigate(productPath(exact));
     else if (matches.length) setOpen(true);
     else navigate(quotePath(query.trim()));
@@ -30,14 +110,14 @@ export function ModelLookup() {
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
     onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
     <div>
-      <input type="search" aria-label="Find a part by model number" placeholder="Enter a model, e.g. K5V80"
+      <input type="search" aria-label="Find a part by model number" placeholder="Enter a model, e.g. ASCO G551A001MS"
         maxLength={90} required autoComplete="off" value={query} onFocus={() => setOpen(true)}
         onChange={e => { setQuery(e.target.value); setOpen(true); }} />
       <button type="submit">Find part</button>
     </div>
     {open && search && <section aria-label="Model matches">
       {matches.map(item => <Link key={productPath(item)} to={productPath(item)} className="sp-match">
-        {item.model} · {item.name}
+        {reference(item)} · {item.name}
       </Link>)}
       <Link className="sp-match sp-direct" to={quotePath(query.trim())}>
         {matches.length ? 'Request a quote for ' : 'No matching model. Ask us to identify '}{query.trim()} →
@@ -72,8 +152,11 @@ export function SampleRequest({ text }) {
 export function CategoryGuide({ group, phone }) {
   const [query, setQuery] = useState('');
   const rows = productsWithImages.filter(item => item.family === group.family);
-  const featured = rows.find(item => item.model === group.featured) || rows.find(item => item.image);
-  const result = rows.filter(item => normalize([item.model, item.name, item.key, item.brand].join(' ')).includes(normalize(query)));
+  const valves = group.slug === 'solenoid-valves';
+  const meters = group.slug === 'industrial-instruments';
+  const focus = valves ? 'g551a001ms' : meters ? 'rosemount8750w' : '';
+  const featured = (focus && rows.find(item => normalize(item.model) === focus)) || rows.find(item => item.model === group.featured) || rows.find(item => item.image);
+  const result = rows.filter(item => normalize([item.model, item.name, item.key, item.brand].join(' ')).includes(normalize(query)) || normalize(reference(item)).includes(normalize(query)) || brandCode(item).includes(normalize(query)));
   const message = 'Hello SUNSHINE PARTS, please quote ' + group.title + '.\nFull code: \nQuantity: \nDestination: \nApplication: ';
   const guide = guideFor(group);
   const reads = (guide?.reads || []).map(slug => POSTS.find(post => post.slug === slug)).filter(Boolean);
@@ -92,6 +175,13 @@ export function CategoryGuide({ group, phone }) {
         <span>View {featured.model} <b>→</b></span>
       </Link></figure>}
     </div></section>
+    {(valves || meters) && <div className="sp-wrap">
+      <QuickRFQ placement={group.slug} expanded
+        heading={valves ? 'Get a solenoid valve quote' : 'Get an instrument quote or request a data sheet'}
+        hint={valves ? 'For ASCO valves, include the complete suffix and coil voltage if known.' : 'For a Rosemount 8750W, include the order code, line size and connection if known.'}>
+        {featured && <Link to={productPath(featured)}>View {reference(featured)} →</Link>}
+      </QuickRFQ>
+    </div>}
     <section className="sp-check sp-wrap">
       <h2>For an accurate quote</h2>
       {group.checks.map((item, index) => <div key={item}><small>0{index + 1}</small> {item}</div>)}
@@ -144,8 +234,8 @@ export function CategoryGuide({ group, phone }) {
       </div>
       <p role="status" className="sp-count">{result.length} {result.length === 1 ? 'listing' : 'listings'}</p>
       <ul>{result.map(item => <li key={productPath(item)}>
-        <Link to={productPath(item)}><b>{item.model || 'Photo reference · ' + item.key}</b><span>{item.name}</span>
-          <em className="sp-row-meta">{item.price || 'Price on request'}{item.moq ? ' · MOQ ' + item.moq : ' · MOQ on request'}</em></Link>
+        <Link to={productPath(item)}><b>{item.model ? reference(item) : 'Photo reference · ' + item.key}</b><span>{item.name}</span>
+          <em className="sp-row-meta">{byQuote(item) ? 'Price, minimum order and lead time on request' : item.price || 'Price on request'}{byQuote(item) ? null : item.moq ? ' · MOQ ' + item.moq : ' · MOQ on request'}</em></Link>
         <Link to={quotePath(reference(item))} aria-label={'Quote ' + reference(item)}>Quote →</Link>
       </li>)}</ul>
       {!result.length && <p id="sp-empty">Can’t find a match? <Link to={quotePath(query.trim())}>Send a nameplate photo for identification.</Link></p>}
