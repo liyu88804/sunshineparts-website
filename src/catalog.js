@@ -48,6 +48,24 @@ function normalizePumpName(product) {
   return { ...product, name: name.replace(/^(Mobile )?Hydraulic Pump/, (whole, mobile) => `${mobile || ''}${match[1]} Pump`) };
 }
 
+// Normalize before the category, detail, and JSON-LD renderers read the same row.
+// Imported indicative ranges are not quotes for a particular coil or assembly.
+function publicTerms(row, family = row.family, inherited = false) {
+  const requestOnly = inherited ||
+    (/valve/i.test(family) && (/\bASCO\b/i.test(row.brand || '') || /^ASCO\b/i.test(row.model || ''))) ||
+    /^Rosemount\s+8750W$/i.test(String(row.model || '').trim());
+  const genericRange = family === 'Solenoid Valves' &&
+    /\$\s*2\.85\s*[-–]\s*4\.55(?!\d)/.test(row.price || '');
+  if (!requestOnly && !genericRange && !row.variants?.length) return row;
+  const result = { ...row };
+  if (requestOnly || genericRange) result.price = '';
+  if (requestOnly) result.moq = '';
+  if (row.variants?.length) {
+    result.variants = row.variants.map(variant => publicTerms(variant, family, requestOnly));
+  }
+  return result;
+}
+
 function applyCatalog(importedProducts) {
   const importedByKey = new Map(importedProducts.map((product) => [productKey(product), product]));
   const enrichedProducts = products.map((product) => {
@@ -71,7 +89,7 @@ function applyCatalog(importedProducts) {
   const additionalProducts = importedProducts.filter((product) => !importedKeys.has(productKey(product)));
   const nextAllProducts = [...enrichedProducts, ...additionalProducts].map(normalizePumpName).map((product) => (
     product.brand ? product : { ...product, brand: brandForModel(product.family, product.model) }
-  ));
+  )).map(row => publicTerms(row));
 
   const verifiedImagesByFamily = new Map();
   nextAllProducts.forEach((product) => {
