@@ -293,7 +293,8 @@ function structuredDataFor(meta, lang, bodyHtml, canonical, description) {
     // Product snippets are only valid with offers, review or aggregateRating.
     // The catalog already carries the listed FOB range, so it is reused verbatim:
     // a single value becomes an Offer, a range becomes an AggregateOffer.
-    const priceRange = parsePriceRange(product.price);
+    const byRequest = /valve/i.test(product.family) && (/\bASCO\b/i.test(product.brand || '') || /^ASCO\b/i.test(product.model || ''));
+    const priceRange = byRequest ? null : parsePriceRange(product.price);
     const offers = priceRange ? (priceRange.low === priceRange.high
       ? {
           '@type': 'Offer',
@@ -533,7 +534,7 @@ function writeAscoGuides() {
   const byPath = new Map(rows.map(p => [productPath(p),p]));
   const models = Array.from(byPath.values()).sort((a,b) =>
     String(a.model).localeCompare(String(b.model),'en',{numeric:true}));
-  const rfq = part => '/quote#part=' + encodeURIComponent(part);
+  const rfq = (part, russian = false) => '/quote#' + (russian ? 'lang=ru&' : '') + 'part=' + encodeURIComponent(part);
   const alt = [['en',en],['ru',ru],['x-default',en]].map(([lang,url]) =>
     '<link rel="alternate" hreflang="'+lang+'" href="'+link(url)+'">').join('\n');
   const guides = [
@@ -646,7 +647,7 @@ footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bott
       const name = String(p.model).trim();
       const label = /^asco\b/i.test(name) ? name : 'ASCO ' + name;
       const img = /^\/assets\//.test(p.image || '') ? '<img loading="lazy" src="'+e(p.image)+'" alt="'+e(label)+'">' : '';
-      return '<article><a href="'+e(productPath(p))+'">'+img+'<h3>'+e(label)+'</h3></a><a class="btn secondary" href="'+rfq(label)+'">'+quote+'</a></article>';
+      return '<article><a href="'+e(productPath(p))+'">'+img+'<h3>'+e(label)+'</h3></a><a class="btn secondary" href="'+rfq(label, russian)+'">'+quote+'</a></article>';
     }).join('');
     const schema = {'@context':'https://schema.org','@type':shown.length?'CollectionPage':'WebPage',name:h1,description,url:link(slug),inLanguage:t('en','ru')};
     if (shown.length) schema.mainEntity = {'@type':'ItemList',itemListElement:shown.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.model,url:link(productPath(p))}))};
@@ -662,7 +663,7 @@ footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bott
 <a href="${russian?en:ru}" lang="${russian?'en':'ru'}">${t('Русский','English')}</a></div></nav></header>
 <main><section class="hero"><div class="wrap grid"><div><div class="eyebrow">${t('INDUSTRIAL VALVES','ПРОМЫШЛЕННЫЕ КЛАПАНЫ')}</div>
 <h1>${h1}</h1><p>${description}</p>
-<div class="links"><a href="#selection">${guide?'Selection checklist':hat?'Read your nameplate':t('Select by function','Подбор по функции')}</a>
+<div class="links"><a class="btn" href="${russian?"/quote#lang=ru":"/quote"}">${t('Quote a parts list','Запросить цены по списку')} ↗</a><a href="#selection">${guide?'Selection checklist':hat?'Read your nameplate':t('Select by function','Подбор по функции')}</a>
 ${shown.length?'<a href="#models">'+t('Browse models','Модели')+'</a>':''}</div></div>
 <aside><form id="request" action="/quote"><label for="model">${t('Model or catalog number','Артикул или модель')}</label>
 <input id="model" maxlength="130" placeholder="${hat?'ASCO RedHat':t('Enter the full code','Введите полный код')}" autocomplete="off">
@@ -675,7 +676,9 @@ ${shown.length?'<a href="#models">'+t('Browse models','Модели')+'</a>':''}
 ${shown.length?'<section class="wrap section" id="models"><h2>'+t('Model references','Артикулы для запроса')+'</h2><div class="cards">'+productLinks+'</div></section>':''}
 <section class="wrap section"><h2>${t('Pricing and availability','Цена и срок поставки')}</h2>
 <p>${t('We check the exact configuration, quantity and destination before quoting. If you need the original brand only, please specify that in your request.','Цена и срок поставки зависят от исполнения, количества и места доставки. Если нужен только оригинал ASCO, укажите это в запросе.')}</p>
-<a class="btn" href="${rfq(part)}">${quote}</a></section></main>
+<h3>${t('Project orders and recurring purchases','Проектные и регулярные закупки')}</h3>
+<p>${t('Paste your Excel rows with part numbers, coil voltages and quantities. For scheduled orders, include annual demand, delivery dates and the documents you need. You can request a separate quote for alternatives.','Вставьте строки из Excel с артикулами, напряжением катушек и количеством. Для регулярных поставок укажите годовой объём, график поставок и необходимые документы. Цены на аналоги можно запросить отдельно.')}</p>
+<div class="actions"><a class="btn" href="${russian?"/quote#lang=ru":"/quote"}">${t('Quote a parts list','Запросить цены по списку')} ↗</a><a class="btn secondary" href="${rfq(part, russian)}">${quote}</a></div></section></main>
 <footer><div class="wrap links"><b>SUNSHINE PARTS</b><a href="/products?brand=ASCO">${t('ASCO catalog','Каталог ASCO')}</a><a href="/contact">${t('Contact','Контакты')}</a><a href="/privacy">${t('Privacy','Конфиденциальность')}</a></div></footer>
 <script>
 const model = document.getElementById('model');
@@ -688,7 +691,7 @@ model.addEventListener('input',function(){
 });
 document.getElementById('request').addEventListener('submit',function(event){
   event.preventDefault();
-  location.assign('/quote#part='+encodeURIComponent(requestPart()));
+  location.assign('/quote#'+(document.documentElement.lang==='ru'?'lang=ru&':'')+'part='+encodeURIComponent(requestPart()));
 });
 </script></body></html>`;
     const folder = path.join(distDir,slug.slice(1));
