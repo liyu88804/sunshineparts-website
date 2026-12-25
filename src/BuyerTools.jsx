@@ -97,19 +97,54 @@ export function QuickRFQ({ initial = '', placement, heading, hint, expanded = fa
 }
 
 
+export const abbMotorPage = '/abb-flameproof-motors';
+export const ruMotorPage = '/vzryvozashchishchennye-elektrodvigateli-abb';
+export const abbLabel = 'ABB M3JP / M3KP';
+const motorKeys = ['abb', 'abbm3jp', 'abbm3kp', '3gjp311220adk', '3gkp311240adl', 'electricmotors', 'abbmotor', 'flameproofmotor', 'explosionproofmotor', 'hazardousareamotor', 'threephasemotor', '3phasemotor', 'exdbmotor', 'exdbebmotor', 'threephaseflameproofmotor', 'abbthreephaseflameproofmotor'];
+export function motorSearch(value) {
+  const q = String(value || '').toLowerCase().trim();
+  const key = normalize(q);
+  if (!q) return false;
+  if (/взрывозащи[щш]|взрывонепроницаем|электродвигател|двигател[ьяи]\s*abb|隔爆电机|防爆电机/.test(q)) return true;
+  if (!key) return false;
+  return /m3[jk]p|3g[jk]p|flameproof|explosionproof|hazardousarea|electricmotor|abbmotor|exdb/.test(key) ||
+    (key.length>=3 && motorKeys.some(term=>term.includes(key)));
+}
+export const motorHref = (q, russian=false) =>
+  (russian || /[а-яё]/i.test(q) ? ruMotorPage : abbMotorPage) +
+  (/m3kp|3gkp/i.test(normalize(q)) ? '#M3KP' : /m3jp|3gjp/i.test(normalize(q)) ? '#M3JP' : '');
+
+export function MotorCard({ query, russian }) {
+  const ru = russian || /[а-яё]/i.test(query);
+  return <a className="product-card" href={motorHref(query,ru)}>
+    <div className="product-media" style={{overflow:'hidden',background:'#eee'}}>
+      <img src={/m3kp|3gkp/i.test(normalize(query)) ? '/assets/abb-motors/abb-m3kp-flameproof-motor.webp' : '/assets/abb-motors/abb-m3jp-flameproof-motor.webp'} width="680" height="680" style={{objectFit:'contain',width:'100%',height:'100%',maxWidth:'none'}} alt={(ru?'Взрывозащищённый двигатель ABB ':'ABB flameproof motor ') + (/m3kp|3gkp/i.test(normalize(query))?'M3KP':'M3JP')} />
+
+    </div>
+    <div className="product-content">
+      <div className="product-family">{ru?'Электродвигатели':'Electric Motors'}</div>
+      <h3>{abbLabel}</h3>
+      <p>{ru?'Трёхфазные взрывозащищённые электродвигатели':'Three-phase flameproof motors'}<br/><span>IEC · Ex db / Ex db eb</span></p>
+      <span className="product-card-cta">{ru?'Подбор и запрос КП':'Compare motors & request a quote'} ↗</span>
+    </div>
+  </a>;
+}
+
 export function ModelLookup() {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const search = normalize(query);
+  const motor = motorSearch(query);
   const matches = search ? productsWithImages.filter(p => p.model && (normalize(p.model).includes(search) || brandCode(p).includes(search) || (ascoPart(p) && normalize(reference(p)).includes(search))))
     .sort((a, b) => a.model.length - b.model.length).slice(0, 3) : [];
   const submit = event => {
     event.preventDefault();
-    if (!search) return;
+    if (motor && (!matches.length || /m3[jk]p|3g[jk]p|flameproof|explosionproof|exdb/.test(search))) { window.location.assign(motorHref(query)); return; }
+    if (!search && !motor) return;
     const exact = matches.find(p => normalize(p.model) === search || brandCode(p) === search || normalize(reference(p)) === search);
     if (exact) navigate(productPath(exact));
-    else if (matches.length) setOpen(true);
+    else if (matches.length || motor) setOpen(true);
     else navigate(quotePath(query.trim()));
   };
   return <form role="search" className="sp-lookup" onSubmit={submit}
@@ -121,12 +156,13 @@ export function ModelLookup() {
         onChange={e => { setQuery(e.target.value); setOpen(true); }} />
       <button type="submit">Find part</button>
     </div>
-    {open && search && <section aria-label="Model matches">
+    {open && (search || motor) && <section aria-label="Model matches">
+      {motor && <a className="sp-match" href={motorHref(query)}>{abbLabel} · {/[а-яё]/i.test(query)?'Взрывозащищённые электродвигатели':'Three-phase flameproof motors'}</a>}
       {matches.map(item => <Link key={productPath(item)} to={productPath(item)} className="sp-match">
         {reference(item)} · {item.name}
       </Link>)}
       <Link className="sp-match sp-direct" to={quotePath(query.trim())}>
-        {matches.length ? 'Request a quote for ' : 'No matching model. Ask us to identify '}{query.trim()} →
+        {matches.length || motor ? 'Request a quote for ' : 'No matching model. Ask us to identify '}{query.trim()} →
       </Link>
     </section>}
   </form>;
@@ -135,6 +171,8 @@ export function ModelLookup() {
 export function BuyerLinks() {
   return <nav className="sp-dir" aria-label="Sourcing guides">
     <div><strong>Browse by component</strong><div>
+      <a href={abbMotorPage}>ABB flameproof motors</a>
+      <a lang="ru" href={ruMotorPage}>Электродвигатели ABB</a>
       {categories.map(g => <Link key={g.slug} to={categoryPath(g)}>{g.linkLabel || g.title}</Link>)}
     </div></div>
     <div><strong>Buyer guides</strong><div>
