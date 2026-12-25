@@ -628,6 +628,87 @@ footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bott
   const dataSheet = 'https://www.emerson.com/is/content/emerson/en/measurement-instrumentation/technical/products/flow-magnetic/documents/doc-rosemount-8750w-00813-0300-4750.pdf';
   const alternates = pair => [['en',pair[0]],['ru',pair[1]],['x-default',pair[0]]]
     .map(([locale,p]) => '<link rel="alternate" hreflang="'+locale+'" href="'+link(p)+'">').join('\n');
+  const motors = ['/abb-flameproof-motors','/vzryvozashchishchennye-elektrodvigateli-abb'];
+  const abbImage = 'https://resources.news.e.abb.com/images/2019/6/12/0/Press_release_image_JP132.jpg';
+  const abbStory = 'https://new.abb.com/news/detail/25261/abbs-new-smaller-flameproof-motors-offer-safety-and-reliability';
+  const abbGuide = 'https://library.e.abb.com/public/9b2f963491d447cbb792b402ade44f86/9AKK107668%20EN%2003-2024%20IEC%20LVM%20Line%20card_A4.pdf#page=3';
+  for (const [idx,slug] of motors.entries()) {
+    const rus = idx === 1;
+    const lang = rus ? 'ru' : 'en';
+    const t = (en,ru) => rus ? ru : en;
+    const title = t('ABB M3JP & M3KP Three-Phase Flameproof Motors | SUNSHINE PARTS','Взрывозащищённые электродвигатели ABB M3JP и M3KP | SUNSHINE PARTS');
+    const heading = t('ABB three-phase flameproof motors','Трёхфазные взрывозащищённые электродвигатели ABB');
+    const category = t('Electric motors','Электродвигатели');
+    const description = t('Request a project quote for ABB M3JP or M3KP flameproof motors. Compare terminal boxes and send a motor list or nameplate for OEM orders and plant replacements.','Подбор трёхфазных двигателей ABB M3JP и M3KP по коду или шильдику. Запросите коммерческое предложение по спецификации для проекта, серийной закупки или ремонта.');
+    const intro = t('ABB M3JP and M3KP are low-voltage, three-phase induction motors with flameproof enclosures. For a replacement, start with the full order code. For a project, send one line per motor tag.','ABB M3JP и M3KP — низковольтные трёхфазные асинхронные двигатели с взрывонепроницаемой оболочкой. Для замены укажите полный код заказа. Для проекта пришлите перечень двигателей с позиционными номерами.');
+    const common = t('ABB three-phase flameproof motor','ABB трёхфазный взрывозащищённый электродвигатель');
+    const quote = (buyer,part=common) => '/quote#'+(rus?'lang=ru&':'')+'buyer='+buyer+'&part='+encodeURIComponent(part);
+    const cards = [
+      ['M3JP','Ex db',t('Flameproof enclosure with a flameproof terminal box. Record the complete Ex marking, including the gas group and temperature class.','Взрывонепроницаемая оболочка и коробка выводов во взрывонепроницаемом исполнении. Перепишите полную маркировку Ex, группу газа и температурный класс.'),'3GJP311220-ADK',110],
+      ['M3KP','Ex db eb',t('Flameproof motor enclosure with an increased-safety terminal box. Include the terminal box position and cable entry details in a replacement request.','Взрывонепроницаемая оболочка двигателя и коробка выводов с повышенной защитой вида «е». Для замены укажите положение коробки и параметры кабельных вводов.'),'3GKP311240-ADL',160]
+    ].map(([model,ex,text,code,power])=>({model,ex,text,code,power,url:'https://www.abb.com/global/en/products/'+code.toLowerCase()+'/'+code.toLowerCase()}));
+    const fields = [
+      [t('Nameplate','Шильдик'),t('ABB type, complete product code with suffix, quantity and equipment tag. For mixed orders, keep each code on a separate line.','Тип ABB, полный код изделия с суффиксом, количество и номер позиции. Для каждого кода используйте отдельную строку.')],
+      [t('Supply and load','Питание и нагрузка'),t('Rated power in kW or hp, voltage, frequency, speed or pole count, duty and drive type. Note any variable-frequency drive.','Мощность в кВт, напряжение, частота, обороты или число полюсов, режим работы и наличие частотного преобразователя.')],
+      [t('Mechanical fit','Установочные размеры'),t('IEC frame, mounting code, shaft and flange dimensions, terminal box position and the driven equipment, such as a pump, fan or compressor.','Габарит IEC, монтажное исполнение, размеры вала и фланца, положение коробки выводов и тип привода, например насос, вентилятор или компрессор.')],
+      [t('Hazardous area','Взрывоопасная зона'),t('Provide the site classification, required Ex marking, gas group, temperature class, ambient range and the approvals specified by the project.','Укажите классификацию зоны, требуемую маркировку Ex, подгруппу газа, температурный класс, температуру окружающей среды и требования к сертификации.')],
+      [t('Commercial requirements','Условия поставки'),t('Ship-to city and country, quantities per release, required dates, tender deadline and documents to include with the quotation.','Город и страна доставки, объём каждой партии, график поставок, срок подачи предложения и перечень необходимых документов.')]
+    ];
+    const faq = [
+      [t('Can I use the same kW rating to select a replacement?','Достаточно ли совпадения мощности для замены?'),t('No. Two motors of the same power may have different speeds, mounting dimensions and explosion protection. Send the motor and Ex plates and the original drawing if available. Your site engineer should verify the proposed configuration before use.','Нет. При одинаковой мощности могут различаться обороты, присоединительные размеры и взрывозащита. Пришлите данные обеих табличек и чертёж, если он есть. Выбор исполнения должен подтвердить ответственный инженер объекта.')],
+      [t('Can I specify an ABB explosion-proof motor for a US or Canadian project?','Что проверить перед закупкой взрывозащищённого электродвигателя ABB?'),t('The series name alone cannot establish approval. For US and Canadian projects, include the specified Class/Division or Zone and required listing. If ATEX, IECEx or EAC Ex documentation is required, identify it in the RFQ. Verify the certificate scope and marking for the exact ordered motor.','Серия сама по себе не подтверждает допуск. Укажите требуемую маркировку, зону и документы, например EAC Ex, ATEX или IECEx. Проверьте применимость сертификата к конкретному коду заказа и условиям объекта.')],
+      [t('How do I request a quote for multiple motors?','Как купить двигатели ABB M3JP и M3KP оптом по спецификации?'),t('Paste your spreadsheet rows in the project form. Include a tag, full code and quantity per line. For recurring orders, separate the first batch from the annual estimate and note whether substitutions are allowed.','Скопируйте строки из Excel в форму заявки. Укажите позицию, код и количество для каждой строки. Для регулярных поставок разделите первую партию и годовую потребность. Уточните, допускаются ли аналоги.')]
+    ];
+    const paths = [
+      ['epc',t('EPC and tender RFQ','Тендер или проект EPC'),t('Send the motor schedule, document requirements and bid deadline.','Пришлите спецификацию, требования к документам и срок подачи заявки.')],
+      ['mro',t('Plant replacement','Замена на предприятии'),t('Attach a clear nameplate photo and specify the planned shutdown date.','Приложите фото шильдика и укажите дату плановой остановки.')],
+      ['oem',t('OEM production','Серийные поставки'),t('List the quantity per machine, first release and annual volume.','Укажите количество на единицу оборудования, первую партию и объём на год.')],
+      ['distributor',t('Distributor orders','Оптовая закупка'),t('Group quantities by complete ABB code and delivery location.','Сгруппируйте объёмы по полным кодам ABB и адресам поставки.')]
+    ];
+    const canonical = link(slug);
+    const csv = '/abb-motor-rfq-'+lang+'.csv';
+    fs.writeFileSync(path.join(distDir,csv.slice(1)), '\uFEFF'+t('Tag,ABB type,Order code,Quantity,kW,Voltage,Hz,RPM,Frame,Mounting,Ex marking,Site approvals,Destination,Required date,Notes','Позиция,Тип ABB,Код заказа,Количество,кВт,В,Гц,об/мин,Габарит,Монтаж,Маркировка Ex,Сертификаты,Место поставки,Дата,Примечания')+'\r\n');
+    const schema = {'@context':'https://schema.org','@graph':[
+      {'@type':'WebPage','@id':canonical+'#page',url:canonical,inLanguage:lang,name:title,description,mainEntity:{'@id':canonical+'#group'},citation:[abbGuide,abbStory,...cards.map(c=>c.url)]},
+      {'@type':'ProductGroup','@id':canonical+'#group',name:heading,description:intro,brand:{'@type':'Brand',name:'ABB'},category,image:abbImage,url:canonical,productGroupID:'ABB-M3JP-M3KP',variesBy:'https://schema.org/model',hasVariant:cards.map(c=>({'@type':'Product',name:'ABB '+c.model+' '+c.ex,model:c.model,description:c.text,brand:{'@type':'Brand',name:'ABB'},url:canonical+'#'+c.model}))},
+      {'@type':'BreadcrumbList',itemListElement:[['SUNSHINE PARTS','/'],[category,'/products?family=Electric%20Motors'],[heading,slug]].map(([name,p],i)=>({'@type':'ListItem',position:i+1,name,item:link(p)}))},
+      {'@type':'FAQPage',inLanguage:lang,mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
+    ]};
+    const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${e(title)}</title><meta name="description" content="${e(description)}"><link rel="canonical" href="${canonical}">${alternates(motors)}
+<meta property="og:type" content="website"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${abbImage}">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<style>${css}
+body{overflow-wrap:anywhere}.grid>*{min-width:0}.hero h1{font-size:clamp(32px,4vw,52px)}.hero .eyebrow{text-transform:uppercase}
+figure{margin:0;border-radius:10px;overflow:hidden;background:#eee;color:#19323d}figure img{width:100%;height:clamp(210px,25vw,320px);object-fit:cover;display:block}figcaption{background:#fff;padding:14px 20px;font-size:14px}
+.duo,.route{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(4,minmax(0,1fr))}.route article,.duo article{display:flex;flex-direction:column}.route a,.duo .actions{margin-top:auto}.duo h3{font-size:26px}.duo h3 span{font:700 16px monospace;color:#944300;background:#fff1e2;border-radius:4px;padding:5px 9px;display:inline-block}.duo p{margin-bottom:18px}
+dl{margin:20px 0}dl div{display:grid;gap:16px;grid-template-columns:1fr 3fr;border-top:1px solid #c9d4db;padding:16px 0}dt{font-weight:bold}dd{margin:0}
+details{border-top:1px solid #c9d4db;padding:15px 0}summary{font-weight:bold;cursor:pointer}details p{max-width:85ch;margin:12px 0 0}.route a{font-weight:bold}.ref{font-size:14px}.section .links{margin-top:18px}
+@media(max-width:950px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.duo,.route,dl div{grid-template-columns:1fr;gap:8px}.actions .btn{width:100%}nav .links{font-size:14px}.section{padding:24px 0}figure img{height:205px}}
+</style></head><body>
+<header><nav class="wrap"><a class="logo" href="/"><img width="40" height="29" src="/assets/images/sunshine-parts-mark.webp" alt=""><b>SUNSHINE</b> PARTS</a>
+<div class="links"><a href="/products?family=Electric%20Motors">${category}</a><a href="#requirements">${t('RFQ checklist','Данные для заявки')}</a><a href="${motors[1-idx]}" lang="${rus?'en':'ru'}">${t('Русский','English')}</a></div></nav></header>
+<main><section class="hero"><div class="wrap grid"><div><div class="eyebrow">${t('Electric motors','Электродвигатели')} / M3JP · M3KP</div>
+<h1>${heading}</h1><p>${intro}</p><div class="actions"><a class="btn" href="${e(quote('epc'))}">${t('Request a project quote','Запросить КП на партию')} →</a><a class="btn secondary" href="${e(quote('mro'))}">${t('Send a nameplate photo','Отправить фото шильдика')}</a></div></div>
+<figure><img width="800" height="300" referrerpolicy="no-referrer" fetchpriority="high" src="${abbImage}" alt="${t('ABB M3JP three-phase flameproof motor, IEC frame 132','Трёхфазный взрывозащищённый двигатель ABB M3JP, габарит 132')}"><figcaption>ABB M3JP · IEC 132 &nbsp; <a href="${abbStory}" target="_blank" rel="noopener">${t('Reference photo from ABB','Фото для справки, источник ABB')} ↗</a></figcaption></figure></div></section>
+<section class="section wrap"><h2>${t('ABB M3JP vs M3KP','Чем отличаются ABB M3JP и M3KP?')}</h2>
+<p>${t('The terminal box is a key difference. The order codes below are manufacturer examples. Verify the complete marking and certificate for your site before ordering.','Главное отличие — исполнение коробки выводов. Ниже приведены примеры из каталога ABB. Перед заказом проверьте полную маркировку и сертификат для вашего объекта.')}</p>
+<div class="duo">${cards.map(c=>`<article id="${c.model}"><h3>ABB ${c.model} <span>${c.ex}</span></h3><p>${c.text}</p>
+<p><a href="${c.url}" target="_blank" rel="noopener">${c.code} ↗</a> · ${c.power} ${t('kW','кВт')} · 400 ${t('V','В')} · IE3</p>
+<div class="actions"><a class="btn" href="${e(quote('epc','ABB '+c.model+' '+c.ex))}">${t('Request a quote','Запросить КП')} · ${c.model}</a><a href="${e(quote('mro','ABB '+c.model+' '+c.code))}">${t('Quote this exact code','Запрос по этому коду')} →</a></div></article>`).join('')}</div>
+<div class="links ref"><a href="${abbGuide}" target="_blank" rel="noopener">${t('ABB IEC low-voltage motor guide (PDF)','Двигатели IEC низкого напряжения ABB (PDF, EN)')} ↗</a></div></section>
+<section class="section wrap" id="requirements"><h2>${t('What to include in a motor RFQ','Какие данные нужны для подбора?')}</h2>
+<dl>${fields.map(([key,text])=>`<div><dt>${key}</dt><dd>${text}</dd></div>`).join('')}</dl>
+<div class="actions"><a class="btn" href="${e(quote('epc'))}">${t('Paste a motor list','Вставить список двигателей')} →</a><a href="${csv}" download>${t('Motor schedule for Excel (.csv)','Шаблон для Excel (.csv)')}</a></div></section>
+<section class="section wrap"><h2>${t('Project and volume orders','Проектные и оптовые поставки')}</h2><div class="route">${paths.map(([id,name,text])=>`<article><h3>${name}</h3><p>${text}</p><a href="${e(quote(id))}">${t('Start RFQ','Оформить заявку')} →</a></article>`).join('')}</div></section>
+<section class="section wrap"><h2>${t('Hazardous area motor questions','Вопросы о взрывозащищённых двигателях')}</h2>
+${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+<div class="actions"><a class="btn" href="${e(quote('epc'))}">${t('Request a quotation','Запросить предложение')} →</a><a href="https://wa.me/8613382230654?text=${encodeURIComponent(t('Please quote ABB M3JP / M3KP motors.','Прошу направить КП на электродвигатели ABB M3JP / M3KP.'))}" target="_blank" rel="noopener">WhatsApp ↗</a></div></section></main>
+<footer><div class="wrap links"><b>SUNSHINE PARTS</b><a href="/products">${t('All products','Каталог')}</a><a href="/contact">${t('Contact','Контакты')}</a><a href="/privacy">${t('Privacy','Конфиденциальность')}</a></div></footer></body></html>`;
+    const folder = path.join(distDir,slug.slice(1));
+    fs.mkdirSync(folder,{recursive:true});
+    fs.writeFileSync(path.join(folder,'index.html'),html);
+  }
   for (const pair of [volumePages,meterPages]) {
     for (const [index,slug] of pair.entries()) {
       const isRu = index === 1;
@@ -803,7 +884,7 @@ document.getElementById('request').addEventListener('submit',function(event){
     fs.mkdirSync(folder,{recursive:true});
     fs.writeFileSync(path.join(folder,'index.html'),html);
   }
-  for (const [file,urls] of [['sitemap-core.xml',[en,red,...guides.map(g=>g.path),volumePages[0],meterPages[0]]],['sitemap-i18n.xml',[ru,volumePages[1],meterPages[1]]]]) {
+  for (const [file,urls] of [['sitemap-core.xml',[en,red,...guides.map(g=>g.path),volumePages[0],meterPages[0],motors[0]]],['sitemap-i18n.xml',[ru,volumePages[1],meterPages[1],motors[1]]]]) {
     const target = path.join(distDir,file);
     const xml = fs.readFileSync(target,'utf8');
     const entries = urls.filter(u => !xml.includes('<loc>'+link(u)+'</loc>'))
