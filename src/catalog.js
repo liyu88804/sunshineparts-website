@@ -51,16 +51,19 @@ function normalizePumpName(product) {
 // Normalize before the category, detail, and JSON-LD renderers read the same row.
 // Imported indicative ranges are not quotes for a particular coil or assembly.
 function publicTerms(row, family = row.family, inherited = false) {
+  const listingId = [row.image, ...(Array.isArray(row.gallery) ? row.gallery : [])]
+    .map(url => String(url || '').split('/product-gallery/')[1]?.split('/')[0])
+    .find(Boolean) || row.productId;
   // Corrections are keyed by listing ID. Model strings alone can identify multiple offers.
-  if (row.productId === 'XavRzAdJZCpO') {
+  if (String(listingId || '').toLowerCase() === 'xavrzadjzcpo') {
     family = 'Air Springs';
     row = { ...row, family, name: 'Air suspension bellows', brand: '', fit: 'Air suspension', sourceTitle: 'Air suspension bellows' };
   }
-  const disputed = /4V310-10\b/i.test(row.model || '') || ['RGKYUBsEXjry','rABYpdsvlNUj'].includes(row.productId);
+  const disputed = /4V310-10\b/i.test(row.model || '') || ['RGKYUBsEXjry','rABYpdsvlNUj'].includes(listingId);
   if (disputed) row = { ...row, brand: '', sourceTitle: '4V310-10 pneumatic valve', name: '4V310-10 pneumatic valve' };
   const requestOnly = inherited || disputed || family === 'Air Springs' ||
     /4V310-08|3051SF|EVR20|TB2568|CT12B|compact short stroke|^M8$/i.test(row.model || '') ||
-    ['KTHRWlEDhNpj','CGPUcRZgHjpA','qaBYpcsVLNUw'].includes(row.productId) ||
+    ['KTHRWlEDhNpj','CGPUcRZgHjpA','qaBYpcsVLNUw'].includes(listingId) ||
     (/valve/i.test(family) && (/\bASCO\b/i.test(row.brand || '') || /^ASCO\b/i.test(row.model || ''))) ||
     /^Rosemount\s+8750W$/i.test(String(row.model || '').trim());
   const genericRange = family === 'Solenoid Valves' &&
