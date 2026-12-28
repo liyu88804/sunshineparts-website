@@ -674,7 +674,7 @@ footer{padding:24px 0}.number{color:#a34200;font:bold 13px monospace;margin-bott
     fs.writeFileSync(path.join(distDir,csv.slice(1)), '\uFEFF'+t('Tag,ABB type,Order code,Quantity,kW,Voltage,Hz,RPM,Frame,Mounting,Ex marking,Site approvals,Destination,Required date,Notes','Позиция,Тип ABB,Код заказа,Количество,кВт,В,Гц,об/мин,Габарит,Монтаж,Маркировка Ex,Сертификаты,Место поставки,Дата,Примечания')+'\r\n');
     const schema = {'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','@id':canonical+'#page',url:canonical,inLanguage:lang,name:title,description,mainEntity:{'@id':canonical+'#group'},citation:[abbGuide,abbStory,...cards.map(c=>c.url)]},
-      {'@type':'ProductGroup','@id':canonical+'#group',name:heading,description:intro,brand:{'@type':'Brand',name:'ABB'},category,image:abbPhotos.map(link),url:canonical,productGroupID:'ABB-M3JP-M3KP',variesBy:'https://schema.org/model',hasVariant:cards.map(c=>({'@type':'Product',name:'ABB '+c.model+' '+c.ex,model:c.model,image:link(abbPhotos[c.model==="M3JP"?0:1]),description:c.text,brand:{'@type':'Brand',name:'ABB'},url:canonical+'#'+c.model}))},
+      {'@type':'ItemList','@id':canonical+'#group',name:heading,description:intro,url:canonical,numberOfItems:cards.length,itemListElement:cards.map((c,i)=>({'@type':'ListItem',position:i+1,name:'ABB '+c.model+' '+c.ex,url:canonical+'#'+c.model}))},
       {'@type':'BreadcrumbList',itemListElement:[['SUNSHINE PARTS','/'],[category,'/products?family=Electric%20Motors'],[heading,slug]].map(([name,p],i)=>({'@type':'ListItem',position:i+1,name,item:link(p)}))},
       {'@type':'FAQPage',inLanguage:lang,mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}
     ]};
