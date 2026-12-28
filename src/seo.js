@@ -146,6 +146,10 @@ function resolveMeta(pathname, search = '') {
     return { title,
       description: group.seoDescription || group.description, path: clean, lang };
   }
+  if (lang === 'es' && clean === '/products/detail/g551a001ms') {
+    const base = productMeta('g551a001ms');
+    if (base) return { ...base, lang, title: 'Electroválvula ASCO G551A001MS | Cotización | ' + BRAND, description: 'Solicite una cotización de la válvula completa o de la bobina. Envíe la referencia completa, tensión, cantidad y ciudad de entrega.' };
+  }
   if (STATIC_META[clean]) return { ...STATIC_META[clean], path: clean, lang };
   if (clean === '/') return { ...STATIC_META['/'], path: '/', lang };
 
