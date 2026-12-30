@@ -146,6 +146,14 @@ function resolveMeta(pathname, search = '') {
     return { title,
       description: group.seoDescription || group.description, path: clean, lang };
   }
+  if (lang === 'es' && clean === '/products/item/XavRzAdJZCpO') {
+    const base = productMeta('XavRzAdJZCpO');
+    if (base) return {
+      ...base, lang,
+      title: 'Fuelle de suspensión neumática | Cotización | ' + BRAND,
+      description: 'Solicite una cotización del fuelle de suspensión neumática. Envíe fotos de la etiqueta y de los puntos de montaje, la cantidad y la ciudad de entrega.'
+    };
+  }
   if (lang === 'es' && clean === '/products/detail/g551a001ms') {
     const base = productMeta('g551a001ms');
     if (base) return { ...base, lang, title: 'Electroválvula ASCO G551A001MS | Cotización | ' + BRAND, description: 'Solicite una cotización de la válvula completa o de la bobina. Envíe la referencia completa, tensión, cantidad y ciudad de entrega.' };
