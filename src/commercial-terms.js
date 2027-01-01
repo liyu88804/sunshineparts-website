@@ -4,7 +4,7 @@
 export const MOQ_DEFAULT = '1 pc';
 export const LEAD_TIME = '18–30 days after order confirmation';
 export const REPLY_WINDOW = '2 working hours (08:30–18:00 GMT+8)';
-export const REPLY_NOTE = `Replies within ${REPLY_WINDOW}. Lead time is confirmed per model in the quotation.`;
+export const REPLY_NOTE = 'Include your required delivery date, if known. Lead time is confirmed per model in the quotation.';
 
 // Same commitment, written out for every language the product pages are rendered in.
 export const LEAD_TIME_BY_LANGUAGE = {
